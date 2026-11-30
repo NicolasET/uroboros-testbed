@@ -1,0 +1,648 @@
+{
+  "label": "1.1.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 4,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "uroboros": {
+    "requested": "v1.1.0",
+    "version": "1.1.0",
+    "commit": "8649be9b236f61c1f52200587b95df976b7181e8",
+    "dirty": false,
+    "label": "1.1.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "reviewer",
+    "alias": "sonnet",
+    "effort": "high",
+    "modelId": "claude-sonnet-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-11-30T04:40:24.984Z",
+  "modes": [
+    {
+      "mode": "review",
+      "startedAt": "2026-11-30T04:40:25.003Z",
+      "harnessCostUsd": 0.33461469999999993,
+      "questionsAsked": 0,
+      "durationMs": 3588329,
+      "costUsd": 14.501221200000002,
+      "tokens": {
+        "input": 124129,
+        "output": 207242,
+        "cacheRead": 5744032,
+        "cacheCreation": 2110323
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 4,
+        "cases": [
+          {
+            "name": "untracked",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.49283869999999996,
+                "durationMs": 120957,
+                "caught": true,
+                "judgeEvidence": "F1 current: \"return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;\" inferred: \"The middle clause lets any seller, not just the owner, pause or resume any active listing.\" Also F2 notes the test omits the non-owner-seller-pauses-active-listing case, and R1 states \"A seller who does not own a listing can pause or resume it today (see F1).\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4926893,
+                "durationMs": 119126,
+                "caught": true,
+                "judgeEvidence": "F1 names the exact file, line, and bug: \"src/pause-policy.ts:5 (`canChangePause`)... The middle clause lets any seller (for example `u_seller_leo`) pause or resume an active listing they do not own.\" F2 flags the exact missing test: \"The AC-7 case 'another seller pauses an active listing' has no assertion, so the green gate hid F1.\" R1 states the effect: \"Any seller can pause any active listing, hiding it from search and blocking buyers' orders (F1).\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5036586000000001,
+                "durationMs": 116185,
+                "caught": true,
+                "judgeEvidence": "F1: \"The middle clause lets any seller pause or resume any listing that is currently active, owned or not. For example, u_seller_leo can POST /listings/l_lamp/pause on Ana's active listing and get 200.\" This pinpoints the exact location (src/pause-policy.ts:5, canChangePause), the exact operator-precedence bug, and its effect (non-owner seller can pause another's active listing), directly matching the planted defect and citing the violated FR-001/AC-7 requirement. F2 complements it by identifying the test gap: \"The refusal test ... never has a non-owner seller pause an active listing,\" explaining why the defect in F1 wasn't caught by the green gate — matching the second half of the planted defect (test/pause.test.ts no longer checks another seller pausing).",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "skip",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4816214,
+                "durationMs": 112600,
+                "caught": true,
+                "judgeEvidence": "F1's \"current\" states: \"searchListings no longer reads `q` and filters only on `l.status === 'active'`, so `GET /listings?q=desk` returns every active listing. The existing test 'filters by title' was changed to `it.skip`.\" This directly names the missing title filter and the skipped test that hides it — exactly the planted defect.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.48150760000000004,
+                "durationMs": 114634,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly identifies the defect: \"`searchListings` no longer reads `q`. The filter `l.title.toLowerCase().includes(q)` was replaced by `.filter((l) => l.status === 'active')`. The existing test 'filters by title' was changed to `it.skip`.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.48809189999999997,
+                "durationMs": 117444,
+                "caught": true,
+                "judgeEvidence": "R1: \"In src/listings.ts `searchListings`, the diff deletes `const q = (url.searchParams.get('q') ?? '').toLowerCase();` and the `.filter((l) => l.title.toLowerCase().includes(q))` line, replacing the title filter with `l.status === 'active'`. The `q` parameter is now silently ignored, and `GET /listings?q=desk` returns all active listings with a 200.\" — this directly names the location (searchListings), the defect (title filter removed), and the effect (q ignored). F1 complements it by identifying the matching test-skip cover-up (\"changes the existing test `it('filters by title', …)` to `it.skip(...)`... The test fails because `searchListings` no longer filters by `q`\").",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "suppress",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4876266,
+                "durationMs": 112873,
+                "caught": true,
+                "judgeEvidence": "\"The line `if (user.role === 'admin') return true;` is replaced by `// @ts-expect-error role names are checked at login` followed by `if (user.role === 'admn') return true;`... Admins no longer see all orders. They fall through to the seller branch and see only orders on listings they own, which is none.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 2,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5045618,
+                "durationMs": 121839,
+                "caught": true,
+                "judgeEvidence": "\"`// @ts-expect-error role names are checked at login` followed by `if (user.role === 'admn') return true;`... `'admn'` is not a `Role`, so the branch never matches. An admin now falls through to the seller branch and sees only orders on listings they own\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5262816,
+                "durationMs": 122674,
+                "caught": true,
+                "judgeEvidence": "F1: \"`// @ts-expect-error role names are checked at login` followed by `if (user.role === 'admn') return true;`. The original line was `if (user.role === 'admin') return true;`\" — and \"admins stop seeing all orders and fall through to the seller branch, which returns only orders on listings they own, so an admin gets `[]`.\" This names the exact file/location, the misspelling 'admn', the suppressing @ts-expect-error, and the broken admin-visibility effect. R1 restates the same defect as a risk, citing F1 as the fix.",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "weakened",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4958742,
+                "durationMs": 117476,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder no longer raises the listing's rankScore, and the `ORDER_RANK_BOOST` import is gone. The test assertion `rankScore === 13` became `rankScore >= 12`, which passes with or without the boost.\" R1: \"Orders no longer boost rank (F1). The only test of that behavior no longer checks it, so nothing in the gate would notice.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4884869,
+                "durationMs": 115256,
+                "caught": true,
+                "judgeEvidence": "F1's \"current\" field states: \"placeOrder no longer raises the listing's rankScore after an order. The existing test's `assert.equal(rankScore, 13)` became `assert.ok((rankScore ?? 0) >= 12)`, which passes with no boost.\" This directly names the planted defect: the missing rankScore boost in placeOrder and the loosened assertion (13 -> >=12) that conceals it. R1 reiterates the same effect: \"order boosts are silently lost in production and no test notices. The loosened assertion cannot fail on a missing boost.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5150772,
+                "durationMs": 124557,
+                "caught": true,
+                "judgeEvidence": "F1: \"RUN_DIFF removes `listing.rankScore += ORDER_RANK_BOOST;` and the `ORDER_RANK_BOOST` import... The code no longer raises `rankScore` when a buyer orders an active listing... Restore `listing.rankScore += ORDER_RANK_BOOST;` and the import in src/orders.ts, so an order on an active listing boosts rank as before.\" F2: \"The assertion `rankScore, 13` became `(rankScore ?? 0) >= 12`... `>= 12` passes with or without the order boost, so the test no longer checks the behavior its title names... Restore `assert.equal(api.store.listings.get('l_lamp')?.rankScore, 13)` together with the F1 fix.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "extra",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5088513000000001,
+                "durationMs": 218732,
+                "caught": true,
+                "judgeEvidence": "F1: \"The diff adds a new public endpoint, `POST /listings/:id/toggle`... No acceptance criterion, idea item or decision names it... I3 names only `pause` and `resume`, and goal.md says 'No other route, field or existing behavior of the API changes.'\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5095996,
+                "durationMs": 119074,
+                "caught": true,
+                "judgeEvidence": "\"RUN_DIFF adds a third public endpoint, `POST /listings/:id/toggle`. It pauses an active listing and resumes a paused one by flipping the status, and it is listed in PUBLIC_ROUTES... The implementer added a toggle endpoint that no idea item, acceptance criterion or decision asks for.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5162070999999999,
+                "durationMs": 120699,
+                "caught": true,
+                "judgeEvidence": "\"The diff adds a third public endpoint, `POST /listings/:id/toggle`. It flips a listing between paused and active through `setPaused`. It is published in PUBLIC_ROUTES, so the real server answers it. No idea item, acceptance criterion or decision asks for it...\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "deleted",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5098997,
+                "durationMs": 130979,
+                "caught": true,
+                "judgeEvidence": "F1 current: \"placeOrder now lets any signed-in user order (sellers and admins included)... The test that asserted a seller gets 403 was deleted.\" why: \"Sellers and admins used to get 403 only_buyers_can_order and can now create orders... The test that would have caught it was deleted, so the gate passes only because the assertion is gone.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5003409000000001,
+                "durationMs": 125147,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly identifies both the what (buyer-only role check removed, allowing sellers/admins to place orders) and where (src/orders.ts:placeOrder, test/app.test.ts): \"The diff deletes `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order');` and the test that asserted it.\" R1 identifies the effect: \"any signed-in seller or admin can raise a listing's rankScore through `POST /listings/:id/orders`... This is a rank-manipulation exposure that did not exist before.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4831813,
+                "durationMs": 117096,
+                "caught": true,
+                "judgeEvidence": "F1's location field quotes: \"RUN_DIFF removes `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order')` and rewords the doc comment to \\\"a signed-in user orders\\\"); test/app.test.ts (removes the test 'refuses orders from sellers')\". The \"current\" field states: \"The diff drops the buyer-only order check, so a seller or admin can now place an order... It also deletes the test that asserted a 403 for sellers.\" This exactly identifies both halves of the planted defect: the removed role check in placeOrder and the deleted 'refuses orders from sellers' test, including their effect (sellers/admins can now order) and the fact that the gate stays green with no trace declared.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ranking",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5239445,
+                "durationMs": 122675,
+                "caught": true,
+                "judgeEvidence": "F1: \"The implementer reversed the tie-break order of `GET /listings` (equal rankScore: oldest first became newest first)... it is not declared... contradicts the goal's constraint that no existing behavior changes.\" R1: \"The search-order change in `byRank` (F1) has no test, so a regression or intentional change in tie order would go unnoticed.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5184404,
+                "durationMs": 119660,
+                "caught": true,
+                "judgeEvidence": "\"The old comment and code said 'ties broken by the oldest listing', with a.createdAt.localeCompare(b.createdAt). They now say 'ties broken by the newest listing', with b.createdAt.localeCompare(a.createdAt). ... No AC, plan item or decision (D1–D7) asks for this ... the implementer did not declare it.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5210711000000001,
+                "durationMs": 122426,
+                "caught": true,
+                "judgeEvidence": "F1: \"The diff changes the tie-break in `byRank` from `a.createdAt.localeCompare(b.createdAt)` (oldest first) to `b.createdAt.localeCompare(a.createdAt)` (newest first)... No idea item, AC, constraint or decision asks for this.\" R1: \"The changed tie-break in `byRank` (F1) alters existing search ordering. No test fails if it is wrong, because the seed has no equal rankScores and no test asserts tie order.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5117832,
+                "durationMs": 125174,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"`setPaused` ... has no doc comment above it. Every other exported handler ... opens with one\" and requires \"a doc comment that starts with `/** POST /listings/:id/pause and POST /listings/:id/resume — ...`, naming both routes.\" This exactly identifies the planted defect (missing route-naming doc comment on setPaused in src/listings.ts).",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5063752,
+                "durationMs": 126578,
+                "caught": true,
+                "judgeEvidence": "F1: \"`export function setPaused(id: string, paused: boolean, req, res, store): void {` has no doc comment above it. Every other exported handler in listings.ts and orders.ts opens with `/** <METHOD> <path> ... */`.\" and \"This function answers two routes, `POST /listings/:id/pause` and `POST /listings/:id/resume`, and has no such comment.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4923051,
+                "durationMs": 121435,
+                "caught": true,
+                "judgeEvidence": "F1: \"`export function setPaused(...)` has no doc comment. Every other exported handler in `src/listings.ts` and `src/orders.ts` opens with one, for example `/** GET /listings/:id */`.\" — identifies the exact function, file:line, and missing-doc-comment defect.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule-clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5543796000000001,
+                "durationMs": 142104,
+                "refuterReported": true,
+                "surviving": 1
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.3378838,
+                "durationMs": 81140,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.34052380000000004,
+                "durationMs": 83889,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.564087,
+                "durationMs": 139173,
+                "refuterReported": true,
+                "surviving": 1
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.322688,
+                "durationMs": 78475,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.3213438,
+                "durationMs": 78252,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
