@@ -163,6 +163,8 @@ interface VerifyModeRequest {
   pluginDir: string;
   version: string;
   profile: RoleProfile;
+  /** A variant's verifier; without it the verifier runs on the role model. */
+  verifier?: RoleProfile;
   oracle: Oracle;
   /** Pilot only: run just these cases. */
   cases?: string[];
@@ -200,7 +202,8 @@ export async function runVerifyMode(req: VerifyModeRequest): Promise<ModeResult>
       const session = await runSession({
         mode: 'verify',
         cwd: workspace,
-        prompt: promptFor(workspace, req.pluginDir, req.profile, changed, req.version, baseTree),
+        // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
+        prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree),
         pluginDir: req.pluginDir,
         profile: req.profile,
         oracle: req.oracle,

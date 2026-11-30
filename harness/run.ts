@@ -7,7 +7,8 @@ import { EVAL_MODES, IMPLEMENT_EVAL_VERSION, MODES, RESULTS_DIR, REVIEW_EVAL_VER
 import { readFlow } from './flow.ts';
 import { runImplementMode } from './implement-eval.ts';
 import { judgeRun } from './judge.ts';
-import { modelFlags, resolveRoleProfile, type RoleProfile } from './model-profile.ts';
+import { modelFlags, resolveRoleProfile, resolveVariantProfile, type RoleProfile } from './model-profile.ts';
+import { variantName, type VariantRole } from './role-variant.ts';
 import { Oracle, type OracleExchange } from './oracle.ts';
 import { previousModes, renderSummary } from './report.ts';
 import { sumTokens, usageLimitError, type ModeResult, type RunResult } from './results.ts';
@@ -24,8 +25,8 @@ import { scoreVerifier } from './verifier.ts';
 import { runVerifyMode } from './verify-eval.ts';
 import { assertIsolatedRoot, createWorkspace } from './workspace.ts';
 
-function promptFor(mode: Mode, profile: RoleProfile, idea: string): string {
-  const models = modelFlags(profile);
+function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: string): string {
+  const models = modelFlags(version, profile);
   switch (mode) {
     case 'default':
       return `/uroboros:run ${models} ${idea}`;
@@ -74,7 +75,7 @@ async function runMode(mode: Mode, runDir: string, pluginDir: string, version: s
   const session = await runSession({
     mode,
     cwd: workspace,
-    prompt: promptFor(mode, profile, idea),
+    prompt: promptFor(mode, version, profile, idea),
     pluginDir,
     profile,
     oracle,
@@ -155,7 +156,10 @@ async function main(): Promise<void> {
   const runDir = join(RUNS_DIR, `${uroboros.label}-${stamp}`);
   mkdirSync(runDir, { recursive: true });
   const profile = await resolveRoleProfile();
-  console.log(`uroboros ${uroboros.label} · ${profile.modelId} at ${profile.effort} · modes: ${args.modes.join(', ')}`);
+  const variantProfile = args.variant && (await resolveVariantProfile(args.variant, profile));
+  const roleOf = (role: VariantRole): RoleProfile | undefined => (args.variant?.role === role ? variantProfile : undefined);
+  const variantNote = args.variant && variantProfile ? ` · ${args.variant.role} on ${variantProfile.modelId} at ${variantProfile.effort}` : '';
+  console.log(`uroboros ${uroboros.label} · ${profile.modelId} at ${profile.effort}${variantNote} · modes: ${args.modes.join(', ')}`);
 
   const oracleLog = join(runDir, 'oracle-log.jsonl');
   const oracle = new Oracle(readFileSync(join(SCENARIO_DIR, 'truth.md'), 'utf8'), oracleLog);
@@ -163,10 +167,11 @@ async function main(): Promise<void> {
   const sdkManifest = join(ROOT, 'node_modules', '@anthropic-ai', 'claude-agent-sdk', 'package.json');
   const sdkVersion = (JSON.parse(readFileSync(sdkManifest, 'utf8')) as { version: string }).version;
   const { dir: _dir, ...source } = uroboros;
-  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, uroboros: source, profile, sdkVersion, startedAt: new Date().toISOString(), modes: [] };
+  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, uroboros: source, profile, ...(args.variant && variantProfile ? { variant: { ...args.variant, modelId: variantProfile.modelId } } : {}), sdkVersion, startedAt: new Date().toISOString(), modes: [] };
 
-  // A pilot (--cases) measures part of an eval: it never lands in results/.
-  const resultDir = args.cases ? join(runDir, 'pilot-result') : join(RESULTS_DIR, uroboros.label);
+  // A pilot (--cases) measures part of an eval: it never lands in results/. A variant lands beside its version's result, never in its place.
+  const versionDir = join(RESULTS_DIR, uroboros.label);
+  const resultDir = args.cases ? join(runDir, 'pilot-result') : args.variant ? join(versionDir, 'variants', variantName(args.variant)) : versionDir;
   mkdirSync(resultDir, { recursive: true });
   const metricsPath = join(resultDir, 'metrics.json');
   // A partial run (--modes) replaces only the modes it ran. Earlier modes of the same version stay when they measured the same
@@ -185,11 +190,11 @@ async function main(): Promise<void> {
     const result =
       retired(mode) ??
       (mode === 'verify'
-        ? await runVerifyMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracle, cases: args.cases })
+        ? await runVerifyMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, verifier: roleOf('verifier'), oracle, cases: args.cases })
         : mode === 'review'
-          ? await runReviewMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracle, cases: args.cases })
+          ? await runReviewMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, reviewer: roleOf('reviewer'), oracle, cases: args.cases })
           : mode === 'implement'
-            ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
+            ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog })
             : mode === 'parts'
               ? await runPartsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
             : mode === 'resume'

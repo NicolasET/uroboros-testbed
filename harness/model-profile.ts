@@ -3,27 +3,35 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { query, type EffortLevel, type SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
 import { PROBE_PLUGIN_DIR, ROLE_MODEL_ALIAS } from './config.ts';
+import { EFFORTS, type RoleVariant } from './role-variant.ts';
+import { atLeast, EVERY_ROLE_ASKED_FROM } from './versions.ts';
 
 export interface RoleProfile {
-  /** Passed to uroboros and to the orchestrator session: resolves to the latest Opus. */
+  /** Passed to uroboros and to the orchestrator session: resolves to the latest release of its family. */
   alias: string;
   /** The exact model the alias resolved to at run start. */
   modelId: string;
-  /** The model's own default effort (what Claude Code uses interactively), not the SDK's `high` fallback. */
+  /** The role model's own default effort (what Claude Code uses interactively), not the SDK's `high` fallback; a variant's is the one it names. */
   effort: EffortLevel;
   claudeCodeVersion: string;
 }
 
-const EFFORTS: readonly EffortLevel[] = ['low', 'medium', 'high', 'xhigh', 'max'];
-
-/** The run flags that hand uroboros the role model for the reviewer and the implementer, so it asks no model question. */
-export const modelFlags = (profile: RoleProfile): string => `--reviewer=${profile.alias}:${profile.effort} --implementer=${profile.alias}:${profile.effort}`;
+/**
+ * The run flags that hand uroboros every model it would otherwise ask about, for the measured version: the reviewer and the
+ * implementer, and from 1.2.0 the refuter and the verifier, which until then followed the reviewer without a flag and
+ * here still run on its model. A variant of the implementer names its own.
+ */
+export function modelFlags(version: string, profile: RoleProfile, implementer: RoleProfile = profile): string {
+  const choice = (p: RoleProfile): string => `${p.alias}:${p.effort}`;
+  const asked = `--reviewer=${choice(profile)} --implementer=${choice(implementer)}`;
+  return atLeast(version, EVERY_ROLE_ASKED_FROM) ? `${asked} --refuter=${choice(profile)} --verifier=${choice(profile)}` : asked;
+}
 
 /**
- * Opens a throwaway session on the role model, resets its effort to the model default
- * (`effortLevel: null`), and reads back the effort it runs at through the probe skill.
+ * Opens a throwaway session on a model alias, resets its effort to the model default
+ * (`effortLevel: null`), and reads back the exact model and the effort it runs at through the probe skill.
  */
-export async function resolveRoleProfile(): Promise<RoleProfile> {
+async function probe(alias: string): Promise<RoleProfile> {
   let release!: () => void;
   const ready = new Promise<void>((resolve) => (release = resolve));
   async function* input(): AsyncGenerator<SDKUserMessage> {
@@ -35,7 +43,7 @@ export async function resolveRoleProfile(): Promise<RoleProfile> {
     prompt: input(),
     options: {
       cwd: mkdtempSync(join(tmpdir(), 'uro-testbed-probe-')),
-      model: ROLE_MODEL_ALIAS,
+      model: alias,
       plugins: [{ type: 'local', path: PROBE_PLUGIN_DIR }],
       settingSources: [],
       maxTurns: 2,
@@ -58,5 +66,14 @@ export async function resolveRoleProfile(): Promise<RoleProfile> {
 
   const effort = /EFFORT=(\w+)/.exec(text)?.[1] as EffortLevel | undefined;
   if (!effort || !EFFORTS.includes(effort)) throw new Error(`effort probe answered "${text}"`);
-  return { alias: ROLE_MODEL_ALIAS, modelId, effort, claudeCodeVersion };
+  return { alias, modelId, effort, claudeCodeVersion };
+}
+
+/** The role model: the latest Opus at its own default effort. */
+export const resolveRoleProfile = (): Promise<RoleProfile> => probe(ROLE_MODEL_ALIAS);
+
+/** The profile a variant's role runs on: the exact model its alias resolves to, at the effort the variant names. */
+export async function resolveVariantProfile(variant: RoleVariant, roleModel: RoleProfile): Promise<RoleProfile> {
+  const resolved = variant.alias === roleModel.alias ? roleModel : await probe(variant.alias);
+  return { ...resolved, effort: variant.effort };
 }

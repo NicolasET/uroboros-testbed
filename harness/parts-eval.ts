@@ -138,7 +138,7 @@ export async function runPartsMode(req: PartsRequest): Promise<ModeResult> {
   const workspace = await createWorkspace(mode);
   mkdirSync(join(req.runDir, mode), { recursive: true });
   const transcriptPath = join(req.runDir, mode, 'transcript.jsonl');
-  const models = modelFlags(req.profile);
+  const models = modelFlags(req.version, req.profile);
 
   console.log(`[${mode}] main session in ${workspace}`);
   let mainDone = false;

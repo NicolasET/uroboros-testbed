@@ -14,6 +14,9 @@ export const SINGLE_FLOW_FROM = '1.0.0';
 /** From this uroboros version each role is one agent and the effort travels on the Agent call; before it, one agent variant per effort. */
 export const ONE_AGENT_FROM = '0.32.0';
 
+/** From this uroboros version every role — the refuter and the verifier too — is asked its model when it is first used, so a run names all four by flag to be asked none. */
+export const EVERY_ROLE_ASKED_FROM = '1.2.0';
+
 /** How a dispatch names a role's agent for the measured version: the agent type and the model, and from 0.32.0 the effort on the call. */
 export function agentCall(role: 'reviewer' | 'implementer' | 'verifier', profile: { alias: string; effort: string }, version: string): string {
   return atLeast(version, ONE_AGENT_FROM)

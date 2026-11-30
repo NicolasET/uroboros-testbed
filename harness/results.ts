@@ -9,6 +9,7 @@ import type { EarlierScore } from './earlier.ts';
 import type { FlowShape } from './flow.ts';
 import type { PartsEval } from './parts-eval.ts';
 import type { ResumeEval } from './resume-eval.ts';
+import type { RoleVariant } from './role-variant.ts';
 import type { UroborosSource } from './uroboros-source.ts';
 import type { GateResult, HiddenTestsResult } from './verify.ts';
 import type { VerifierEval } from './verify-eval.ts';
@@ -79,6 +80,8 @@ export interface RunResult {
   partsEvalVersion?: number;
   uroboros: Omit<UroborosSource, 'dir'>;
   profile: RoleProfile;
+  /** Set when one role ran on another model and effort: the result is that variant's, stored under the version's `variants/`. */
+  variant?: RoleVariant & { modelId: string };
   sdkVersion: string;
   startedAt: string;
   modes: ModeResult[];

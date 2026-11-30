@@ -90,7 +90,7 @@ ${TAKE_OVER}
   mkdirSync(join(req.runDir, mode), { recursive: true });
   const firstTranscript = join(req.runDir, mode, 'first-transcript.jsonl');
   const transcriptPath = join(req.runDir, mode, 'transcript.jsonl');
-  const models = modelFlags(req.profile);
+  const models = modelFlags(req.version, req.profile);
 
   console.log(`[${mode}] first session in ${workspace}, cut when its implementer starts`);
   const first = await runSession({ mode, cwd: workspace, prompt: `/uroboros:run ${models} ${idea}`, pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath: firstTranscript, stopWhen: implementerStarted });

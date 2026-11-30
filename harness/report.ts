@@ -103,15 +103,18 @@ function sameMeasure(older: RunResult, result: ModeResult, current: RunResult): 
 /**
  * For each mode, the most recent earlier result (a lower uroboros version) that measured that mode the same way.
  * Per mode, not per run: a result that measured only some modes must not hide an older one for the others.
+ * A variant is compared with the role model's result instead, so its own version counts too; variants are stored
+ * one level down and are never what a result is compared with.
  */
 export function previousModes(current: RunResult): Map<Mode, PreviousMode> {
   const previous = new Map<Mode, PreviousMode>();
   if (!existsSync(RESULTS_DIR)) return previous;
+  const newest = current.variant ? 1 : 0;
   const older = readdirSync(RESULTS_DIR)
     .map((name) => join(RESULTS_DIR, name, 'metrics.json'))
     .filter((path) => existsSync(path))
     .map((path) => JSON.parse(readFileSync(path, 'utf8')) as RunResult)
-    .filter((r) => compareVersions(r.uroboros.version, current.uroboros.version) < 0)
+    .filter((r) => compareVersions(r.uroboros.version, current.uroboros.version) < newest)
     .sort((a, b) => compareVersions(b.uroboros.version, a.uroboros.version) || b.startedAt.localeCompare(a.startedAt));
   for (const mode of MODES) {
     for (const r of older) {
@@ -174,6 +177,7 @@ export function renderSummary(run: RunResult, previous: Map<Mode, PreviousMode>)
     '',
     `- uroboros: ${run.uroboros.requested} → ${run.uroboros.version} @ ${run.uroboros.commit.slice(0, 7)}${run.uroboros.dirty ? ' (uncommitted changes)' : ''}`,
     `- roles: ${run.profile.modelId} at \`${run.profile.effort}\` effort (the model's default) · Claude Code ${run.profile.claudeCodeVersion} · Agent SDK ${run.sdkVersion}`,
+    ...(run.variant ? [`- variant: the ${run.variant.role} on ${run.variant.modelId} at \`${run.variant.effort}\` effort; every other role as above. "previous" is the role model's result.`] : []),
     `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''} · started: ${run.startedAt}`,
     `- compared with: ${[...byLabel].map(([label, modes]) => `${modes.join(', ')} → ${label}`).join('; ') || 'nothing yet — this is the first result'}`,
   ];

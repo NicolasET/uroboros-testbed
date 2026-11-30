@@ -55,7 +55,7 @@ export async function runSizedMode(mode: SizedMode, req: SizedRequest): Promise<
   const transcriptPath = join(req.runDir, mode, 'transcript.jsonl');
 
   console.log(`[${mode}] running in ${workspace}`);
-  const session = await runSession({ mode, cwd: workspace, prompt: `/uroboros:run ${modelFlags(req.profile)} ${idea}`, pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
+  const session = await runSession({ mode, cwd: workspace, prompt: `/uroboros:run ${modelFlags(req.version, req.profile)} ${idea}`, pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
 
   const measured = { durationMs: session.durationMs, costUsd: session.costUsd, tokens: sumTokens(session.modelUsage), models: Object.keys(session.modelUsage), questionsAsked: oracle.asked };
   const limit = usageLimitError(session.error);

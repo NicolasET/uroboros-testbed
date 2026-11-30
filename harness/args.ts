@@ -1,4 +1,5 @@
 import { DEFAULT_MODES, MODES, type Mode } from './config.ts';
+import { parseVariant, VARIANT_MODE, VARIANT_ROLES, type RoleVariant } from './role-variant.ts';
 
 export interface RunArgs {
   /** A local path to a uroboros checkout, or a git ref (tag or branch) of the published repo. */
@@ -6,18 +7,26 @@ export interface RunArgs {
   modes: Mode[];
   /** Pilot only: the eval cases to run (`--cases rule,rank`); the result then stays in the run directory, never in `results/`. */
   cases?: string[];
+  /** One role on another model and effort (`--reviewer=sonnet:high`): the run measures that role's eval and is stored as a variant. */
+  variant?: RoleVariant;
 }
 
-const USAGE = 'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,parts,goal,compat,verify,review,implement] [--cases <eval case names>]';
+const USAGE =
+  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,parts,goal,compat,verify,review,implement] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=<model>:<effort>]';
 
 export function parseArgs(argv: string[]): RunArgs {
   let uroboros = '../uroboros';
-  let modes: Mode[] = [...DEFAULT_MODES];
+  let modes: Mode[] | undefined;
   let cases: string[] | undefined;
+  let variant: RoleVariant | undefined;
   for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i];
+    const arg = argv[i] ?? '';
     const value = argv[i + 1];
-    if (arg === '--uroboros' && value) {
+    const role = VARIANT_ROLES.find((r) => arg.startsWith(`--${r}=`));
+    if (role) {
+      if (variant) throw new Error(`one role variant per run: --${variant.role} and --${role} were both given\n${USAGE}`);
+      variant = parseVariant(role, arg.slice(`--${role}=`.length));
+    } else if (arg === '--uroboros' && value) {
       uroboros = value;
       i++;
     } else if (arg === '--modes' && value) {
@@ -30,7 +39,13 @@ export function parseArgs(argv: string[]): RunArgs {
       throw new Error(`unknown argument "${arg}"\n${USAGE}`);
     }
   }
-  const unknown = modes.filter((m) => !MODES.includes(m));
+  const unknown = (modes ?? []).filter((m) => !MODES.includes(m));
   if (unknown.length) throw new Error(`unknown mode(s): ${unknown.join(', ')}\n${USAGE}`);
-  return cases ? { uroboros, modes, cases } : { uroboros, modes };
+  if (variant) {
+    // A variant changes one role, so only that role's eval can tell what the change did.
+    const own = VARIANT_MODE[variant.role];
+    if (modes && (modes.length !== 1 || modes[0] !== own)) throw new Error(`--${variant.role} measures the ${own} mode only\n${USAGE}`);
+    modes = [own];
+  }
+  return { uroboros, modes: modes ?? [...DEFAULT_MODES], ...(cases ? { cases } : {}), ...(variant ? { variant } : {}) };
 }

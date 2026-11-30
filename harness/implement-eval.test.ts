@@ -104,8 +104,8 @@ describe('implement eval variants and prompt', () => {
 
   it('resumes with no idea and the role model for the reviewer and the implementer', () => {
     const [byDefault, parallel] = variantsFor('0.25.0');
-    assert.equal(promptFor(profile, byDefault!), '/uroboros:run --reviewer=opus:medium --implementer=opus:medium');
-    assert.equal(promptFor(profile, parallel!), '/uroboros:run --reviewer=opus:medium --implementer=opus:medium --parallel=3');
+    assert.equal(promptFor('0.25.0', profile, byDefault!), '/uroboros:run --reviewer=opus:medium --implementer=opus:medium');
+    assert.equal(promptFor('0.25.0', profile, parallel!), '/uroboros:run --reviewer=opus:medium --implementer=opus:medium --parallel=3');
   });
 });
 

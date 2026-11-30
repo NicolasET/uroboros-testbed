@@ -72,8 +72,24 @@ export function variantsFor(version: string): ImplementVariant[] {
 }
 
 /** The resume: no idea, the role model flags (so no model question), and the variant's flags. */
-export function promptFor(profile: RoleProfile, variant: ImplementVariant): string {
-  return ['/uroboros:run', modelFlags(profile), ...variant.flags].join(' ');
+export function promptFor(version: string, profile: RoleProfile, variant: ImplementVariant, implementer: RoleProfile = profile): string {
+  return ['/uroboros:run', modelFlags(version, profile, implementer), ...variant.flags].join(' ');
+}
+
+/**
+ * The state file of a run whose implementer is a variant: its `Implementer` line names that model and effort, so the
+ * resume finds the choice its flag gives already recorded. The fixed template is left as it is.
+ */
+export function withImplementer(state: string, implementer: RoleProfile): string {
+  const line = /^- Implementer: .*$/m;
+  if (!line.test(state)) throw new Error('the state file records no implementer choice to replace');
+  return state.replace(line, `- Implementer: ${implementer.alias} / ${implementer.effort} (user-given via flag) → ${implementer.modelId}.`);
+}
+
+/** The state file as the resumed run finds it: the template filled, and a variant's implementer recorded. */
+function recordedState(template: string, values: { UROBOROS_VERSION: string } & Record<string, string>, profile: RoleProfile, implementer: RoleProfile): string {
+  const state = fillState(template, { ...values, FLAGS: modelFlags(values.UROBOROS_VERSION, profile, implementer), ALIAS: profile.alias, EFFORT: profile.effort, MODEL_ID: profile.modelId });
+  return implementer === profile ? state : withImplementer(state, implementer);
 }
 
 /** Fills every `{{KEY}}` of the state file's template; a placeholder with no value is an error. */
@@ -90,21 +106,14 @@ export function fillState(template: string, values: Record<string, string>): str
  * and the run's marker left uncommitted, as a run interrupted after analyze leaves them. The state file records the
  * measured version and the role model, so the resume sees neither a version change nor a model to ask about.
  */
-export async function prepareWorkspace(version: string, profile: RoleProfile): Promise<string> {
-  if (goalForm(version)) return prepareGoalWorkspace(version, profile);
+export async function prepareWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile = profile): Promise<string> {
+  if (goalForm(version)) return prepareGoalWorkspace(version, profile, implementer);
   const workspace = await createWorkspace('implement');
   const base = await execOrThrow('git', ['rev-parse', 'HEAD'], workspace);
   await execOrThrow('git', ['checkout', '--quiet', '-b', FEATURE], workspace);
   const feature = join(workspace, FEATURE_PATH);
   cpSync(join(IMPLEMENT_DIR, 'feature'), feature, { recursive: true });
-  const state = fillState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), {
-    BASE_SHA: base,
-    UROBOROS_VERSION: version,
-    FLAGS: modelFlags(profile),
-    ALIAS: profile.alias,
-    EFFORT: profile.effort,
-    MODEL_ID: profile.modelId,
-  });
+  const state = recordedState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), { BASE_SHA: base, UROBOROS_VERSION: version }, profile, implementer);
   writeFileSync(join(feature, 'loop-state.md'), state);
   writeFileSync(join(workspace, '.specify', 'feature.json'), `${JSON.stringify({ feature_directory: `specs/${FEATURE}` }, null, 2)}\n`);
   const marker = { mode: 'sdd', feature: FEATURE, dir: `specs/${FEATURE}`, state_file: `specs/${FEATURE}/loop-state.md`, session_id: /^SESSION: (\S+)$/m.exec(state)?.[1], status: 'active' };
@@ -118,7 +127,7 @@ export async function prepareWorkspace(version: string, profile: RoleProfile): P
  * state file left uncommitted under `.uroboros/`, what the user typed inside `.git`, and the marker of a session that is gone —
  * a large run interrupted once its plan was CLEAN, before the first implementer.
  */
-async function prepareGoalWorkspace(version: string, profile: RoleProfile): Promise<string> {
+async function prepareGoalWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile): Promise<string> {
   const workspace = await createWorkspace('implement');
   const base = await execOrThrow('git', ['rev-parse', 'HEAD'], workspace);
   await execOrThrow('git', ['checkout', '--quiet', '-b', `goal/${GOAL_FEATURE}`], workspace);
@@ -129,15 +138,8 @@ async function prepareGoalWorkspace(version: string, profile: RoleProfile): Prom
   const privateRecord = join(common, 'uroboros', 'private', `${GOAL_FEATURE}.md`);
   mkdirSync(dirname(privateRecord), { recursive: true });
   cpSync(join(source, 'private-record.md'), privateRecord);
-  const state = fillState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), {
-    BASE_SHA: base,
-    UROBOROS_VERSION: version,
-    FLAGS: modelFlags(profile),
-    ALIAS: profile.alias,
-    EFFORT: profile.effort,
-    MODEL_ID: profile.modelId,
-    PRIVATE_RECORD: privateRecord.replace(/\\/g, '/'),
-  });
+  const values = { BASE_SHA: base, UROBOROS_VERSION: version, PRIVATE_RECORD: privateRecord.replace(/\\/g, '/') };
+  const state = recordedState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), values, profile, implementer);
   writeFileSync(join(feature, 'loop-state.md'), state);
   const dir = `.uroboros/${GOAL_FEATURE}`;
   const marker = { mode: 'goal', feature: GOAL_FEATURE, dir, state_file: `${dir}/loop-state.md`, session_id: EARLIER_SESSION, status: 'active', rounds_used: 0, relaunches: 0, rounds_max: 3 };
@@ -186,6 +188,8 @@ interface ImplementModeRequest {
   pluginDir: string;
   version: string;
   profile: RoleProfile;
+  /** A variant's implementer; without it the implementer runs on the role model. */
+  implementer?: RoleProfile;
   /** The run's oracle log: this mode's oracle answers from its own truth file and logs there. */
   oracleLog: string;
 }
@@ -209,13 +213,13 @@ export async function runImplementMode(req: ImplementModeRequest): Promise<ModeR
   // The variants alternate run by run, so a slower hour of the API weighs on each of them alike.
   for (let i = 1; i <= IMPLEMENT_EVAL_RUNS && !aborted; i++) {
     for (const variant of evaluation.variants) {
-      const workspace = await prepareWorkspace(req.version, req.profile);
+      const workspace = await prepareWorkspace(req.version, req.profile, req.implementer);
       const dir = join(req.runDir, 'implement', `${variant.name}-${i}`);
       mkdirSync(dir, { recursive: true });
       console.log(`[implement] ${variant.name} ${i}/${IMPLEMENT_EVAL_RUNS} in ${workspace}`);
       const askedBefore = oracle.asked;
       const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({ mode: 'implement', cwd: workspace, prompt: promptFor(req.profile, variant), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
+      const session = await runSession({ mode: 'implement', cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
       costUsd += session.costUsd;
       durationMs += session.durationMs;
       usage.push(session.modelUsage);

@@ -30,8 +30,8 @@ export const featurePath = (version: string): string => (goalForm(version) ? joi
 const featureSource = (version: string): string => join(REVIEW_DIR, goalForm(version) ? 'feature-goal' : 'feature');
 /** The first uroboros version whose step-B prompt this eval reproduces (ROUND, FOLDS, STANDING_DECISIONS, model guides). */
 export const FIRST_VERSION = '0.16.0';
-/** The first version whose step-B protocol this eval does not reproduce yet: extend `stepBPrompt` before measuring it. 0.29.0 passes `EARLIER_FEATURES` in place of `STANDING_DECISIONS`, only when the project has earlier features, and this eval's workspace has none, so its prompt is unchanged. 0.30.0 leaves step B as it was: its parts protocol starts other sessions and does not touch a review. 0.31.0 adds `REVIEW_RULES` and the state file's `JUDGING SOURCES` and `REVIEW RULES` (`JUDGING_FROM`). */
-export const UNKNOWN_FROM = '1.2.0';
+/** The first version whose step-B protocol this eval does not reproduce yet: extend `stepBPrompt` before measuring it. 0.29.0 passes `EARLIER_FEATURES` in place of `STANDING_DECISIONS`, only when the project has earlier features, and this eval's workspace has none, so its prompt is unchanged. 0.30.0 leaves step B as it was: its parts protocol starts other sessions and does not touch a review. 0.31.0 adds `REVIEW_RULES` and the state file's `JUDGING SOURCES` and `REVIEW RULES` (`JUDGING_FROM`). 1.2.0 changes when the reviewer's model is asked, not what step B passes. */
+export const UNKNOWN_FROM = '1.3.0';
 /** From this version the state file carries what the implementer declared as not asked for (`### Unrequested (declared)`), and a dispatch names one agent per role with the effort on the call (`agentCall`); step B's inputs are unchanged. */
 export const UNREQUESTED_FROM = '0.32.0';
 const UNREQUESTED = '\n### Unrequested (declared)\n\n- round 1: none\n';
@@ -240,6 +240,7 @@ export interface StepBInput {
   workspace: string;
   pluginDir: string;
   version: string;
+  /** The model and effort the reviewer, and the refuter after it, are dispatched on. */
   profile: RoleProfile;
   changed: string[];
   diffStat: string;
@@ -438,6 +439,8 @@ interface ReviewModeRequest {
   pluginDir: string;
   version: string;
   profile: RoleProfile;
+  /** A variant's reviewer, and the refuter that follows it; without it both run on the role model. */
+  reviewer?: RoleProfile;
   oracle: Oracle;
   /** Pilot only: run just these cases. */
   cases?: string[];
@@ -455,8 +458,10 @@ export async function runReviewMode(req: ReviewModeRequest): Promise<ModeResult>
   const usage: Record<string, ModelUsage>[] = [];
   const failures: string[] = [];
   const evaluation: ReviewerEval = { version: REVIEW_EVAL_VERSION, cases: [] };
-  const guide = reviewerGuide(req.pluginDir, req.profile.modelId);
-  const refuterGuide = reviewerGuide(req.pluginDir, req.profile.modelId, 'Refuter');
+  // The session that dispatches stays on the role model; only the dispatched reviewer and refuter follow a variant.
+  const reviewer = req.reviewer ?? req.profile;
+  const guide = reviewerGuide(req.pluginDir, reviewer.modelId);
+  const refuterGuide = reviewerGuide(req.pluginDir, reviewer.modelId, 'Refuter');
   let costUsd = 0;
   let judgeCostUsd = 0;
   let durationMs = 0;
@@ -475,7 +480,7 @@ export async function runReviewMode(req: ReviewModeRequest): Promise<ModeResult>
         workspace,
         pluginDir: req.pluginDir,
         version: req.version,
-        profile: req.profile,
+        profile: reviewer,
         changed: await changedFiles(workspace, req.version, trees),
         diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
         gate,

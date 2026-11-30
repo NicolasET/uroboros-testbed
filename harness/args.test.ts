@@ -17,3 +17,25 @@ describe('run arguments', () => {
     assert.equal(parseArgs([]).cases, undefined);
   });
 });
+
+describe('a role variant', () => {
+  it('runs the eval of the role it changes, and no other mode', () => {
+    const args = parseArgs(['--uroboros', 'v1.1.0', '--reviewer=sonnet:high']);
+    assert.deepEqual(args.variant, { role: 'reviewer', alias: 'sonnet', effort: 'high' });
+    assert.deepEqual(args.modes, ['review']);
+    assert.deepEqual(parseArgs(['--verifier=fable:medium', '--modes', 'verify']).modes, ['verify']);
+    assert.deepEqual(parseArgs(['--implementer=opus:high']).modes, ['implement']);
+    assert.throws(() => parseArgs(['--reviewer=sonnet:high', '--modes', 'default']), /measures the review mode only/);
+  });
+
+  it('refuses two roles at once, an unknown model and an unknown effort', () => {
+    assert.throws(() => parseArgs(['--reviewer=sonnet:high', '--verifier=sonnet:high']), /one role variant per run/);
+    assert.throws(() => parseArgs(['--reviewer=gpt:high']), /unknown model "gpt"/);
+    assert.throws(() => parseArgs(['--reviewer=sonnet:extreme']), /unknown effort "extreme"/);
+    assert.throws(() => parseArgs(['--reviewer=sonnet']), /unknown effort ""/);
+  });
+
+  it('leaves a run without one as it was', () => {
+    assert.equal(parseArgs(['--modes', 'review']).variant, undefined);
+  });
+});
