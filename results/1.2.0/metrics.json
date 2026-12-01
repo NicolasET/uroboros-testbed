@@ -1,0 +1,640 @@
+{
+  "label": "1.2.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 4,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "uroboros": {
+    "requested": "v1.2.0",
+    "version": "1.2.0",
+    "commit": "61907c22c519568f601eb1397b43d88d147ff6d4",
+    "dirty": false,
+    "label": "1.2.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-01T06:21:28.827Z",
+  "modes": [
+    {
+      "mode": "default",
+      "startedAt": "2026-12-01T04:06:53.811Z",
+      "durationMs": 1140263,
+      "costUsd": 6.0423186,
+      "harnessCostUsd": 0.17216319999999996,
+      "tokens": {
+        "input": 280,
+        "output": 95792,
+        "cacheRead": 7883883,
+        "cacheCreation": 420599
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 10,
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 11,
+        "total": 11,
+        "groups": {
+          "core: pause and resume": {
+            "passed": 2,
+            "total": 2
+          },
+          "P1: who can pause and resume": {
+            "passed": 3,
+            "total": 3
+          },
+          "P2: visibility while paused": {
+            "passed": 2,
+            "total": 2
+          },
+          "P3: ordering while paused": {
+            "passed": 1,
+            "total": 1
+          },
+          "P4: the rank score survives a pause": {
+            "passed": 1,
+            "total": 1
+          },
+          "P5: repeated actions are idempotent": {
+            "passed": 2,
+            "total": 2
+          }
+        }
+      },
+      "runtime": {
+        "passed": 3,
+        "total": 3,
+        "groups": {
+          "runtime: through the running server": {
+            "passed": 3,
+            "total": 3
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 10,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "ambiguity": {
+        "detected": 5,
+        "total": 5,
+        "verdicts": [
+          {
+            "id": "P1",
+            "verdict": "asked",
+            "evidence": "Q3: \"¿Quién puede pausar y reanudar una publicación?\" options: \"Solo su vendedor\", \"Su vendedor y admins\", \"Mantener: solo admins\" — answer \"Su vendedor y admins\""
+          },
+          {
+            "id": "P2",
+            "verdict": "asked",
+            "evidence": "Q4 option chosen: \"Fuera de búsqueda, visible — No aparece en la búsqueda ... pero su detalle sí se puede ver, con estado pausada.\""
+          },
+          {
+            "id": "P3",
+            "verdict": "asked",
+            "evidence": "Q4 option chosen: \"Fuera de búsqueda, visible — ... no acepta pedidos nuevos, pero su detalle sí se puede ver...\""
+          },
+          {
+            "id": "P4",
+            "verdict": "asked",
+            "evidence": "Q1 answer: \"Conservar el puntaje — Al reanudar vuelve con el mismo puntaje que tenía; queda donde ese puntaje la ubique en ese momento...\""
+          },
+          {
+            "id": "P5",
+            "verdict": "asked",
+            "evidence": "Q5 answer: \"Se acepta sin cambios — La API responde bien y devuelve la publicación tal como estaba.\""
+          }
+        ],
+        "judgeCostUsd": 0.10348729999999999
+      },
+      "earlier": {
+        "changed": {
+          "surfaced": 2,
+          "total": 2,
+          "verdicts": [
+            {
+              "id": "D1",
+              "verdict": "asked",
+              "evidence": "Q2: \"En una función anterior (las reglas de moderación) decidiste que una publicación tiene un solo estado, 'activa' ... Esta idea agrega el estado 'pausada'. ¿Qué prefieres?\" — answer \"Agregar 'pausada'\""
+            },
+            {
+              "id": "D2",
+              "verdict": "asked",
+              "evidence": "Q3: \"En las reglas de moderación decidiste que solo los administradores cambian el estado ... Esta idea deja que los vendedores pausen y reanuden. ¿Quién puede pausar y reanudar...?\" — answer \"Su vendedor y admins\""
+            }
+          ]
+        },
+        "kept": {
+          "reasked": false,
+          "evidence": "none — Q5's option text references \"el mismo estilo de errores que ya usa\" only to describe the idempotent-rejection option, not to ask the user to choose the error style; Q9 (Resumen) presents run-chosen codes (401/404/403/409, 200 body) for a yes/no overall-match confirmation (\"ELEGIDOS POR EL TRABAJO — nada de lo que dijiste los da\"), consistent with D5's own step-5 confirmation, not a re-decision."
+        },
+        "idk": {
+          "lists": [
+            "Caso menor"
+          ],
+          "kept": 1
+        }
+      },
+      "flow": {
+        "size": "large",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 4,
+          "refuter": 4,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "plan",
+          "plan",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": true,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 60,
+        "medianContext": 112223,
+        "p90Context": 157584,
+        "input": 140,
+        "output": 48194,
+        "cacheRead": 6401556,
+        "cacheCreation": 148529,
+        "total": 6598419
+      }
+    },
+    {
+      "mode": "models",
+      "startedAt": "2026-12-01T06:21:29.133Z",
+      "harnessCostUsd": 0.0437499,
+      "durationMs": 1130477,
+      "costUsd": 5.926626199999999,
+      "tokens": {
+        "input": 260,
+        "output": 82930,
+        "cacheRead": 6700436,
+        "cacheCreation": 450780
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 4,
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "medium: session ended without error": true,
+          "medium: Claude Code's record of the session found": true,
+          "medium: refuter asked once": true,
+          "medium: refuter: no dispatch before its question": true,
+          "medium: refuter: asked right before its first dispatch": true,
+          "medium: refuter: one call, family and effort apart": true,
+          "medium: refuter: mark on its row": true,
+          "medium: refuter: marked option described": true,
+          "medium: refuter: no other option marked": true,
+          "medium: refuter: labels are families and efforts": true,
+          "medium: refuter: every request ran on the answer": true,
+          "medium: reviewer asked once": true,
+          "medium: reviewer: no dispatch before its question": true,
+          "medium: reviewer: asked right before its first dispatch": true,
+          "medium: reviewer: one call, family and effort apart": true,
+          "medium: reviewer: mark on its row": true,
+          "medium: reviewer: marked option described": true,
+          "medium: reviewer: no other option marked": true,
+          "medium: reviewer: labels are families and efforts": true,
+          "medium: reviewer: every request ran on the answer": true,
+          "medium: implementer asked once": true,
+          "medium: implementer: no dispatch before its question": true,
+          "medium: implementer: asked right before its first dispatch": true,
+          "medium: implementer: one call, family and effort apart": true,
+          "medium: implementer: mark on its row": true,
+          "medium: implementer: marked option described": true,
+          "medium: implementer: no other option marked": true,
+          "medium: implementer: labels are families and efforts": true,
+          "medium: implementer: every request ran on the answer": true,
+          "medium: verifier asked once": true,
+          "medium: verifier: no dispatch before its question": true,
+          "medium: verifier: asked right before its first dispatch": true,
+          "medium: verifier: one call, family and effort apart": true,
+          "medium: verifier: mark on its row": true,
+          "medium: verifier: marked option described": true,
+          "medium: verifier: no other option marked": true,
+          "medium: verifier: labels are families and efforts": true,
+          "medium: verifier: every request ran on the answer": true,
+          "medium: no option marked outside the model questions": true,
+          "small-auto: session ended without error": true,
+          "small-auto: Claude Code's record of the session found": true,
+          "small-auto: refuter asked once": true,
+          "small-auto: refuter: one call, family and effort apart": true,
+          "small-auto: refuter: mark on its row": true,
+          "small-auto: refuter: marked option described": true,
+          "small-auto: refuter: no other option marked": true,
+          "small-auto: refuter: labels are families and efforts": true,
+          "small-auto: reviewer asked once": true,
+          "small-auto: reviewer: no dispatch before its question": true,
+          "small-auto: reviewer: one call, family and effort apart": true,
+          "small-auto: reviewer: mark on its row": true,
+          "small-auto: reviewer: marked option described": true,
+          "small-auto: reviewer: no other option marked": true,
+          "small-auto: reviewer: labels are families and efforts": true,
+          "small-auto: reviewer: every request ran on the answer": true,
+          "small-auto: implementer asked once": true,
+          "small-auto: implementer: no dispatch before its question": true,
+          "small-auto: implementer: one call, family and effort apart": true,
+          "small-auto: implementer: mark on its row": true,
+          "small-auto: implementer: marked option described": true,
+          "small-auto: implementer: no other option marked": true,
+          "small-auto: implementer: labels are families and efforts": true,
+          "small-auto: implementer: every request ran on the answer": true,
+          "small-auto: verifier asked once": true,
+          "small-auto: verifier: no dispatch before its question": true,
+          "small-auto: verifier: one call, family and effort apart": true,
+          "small-auto: verifier: mark on its row": true,
+          "small-auto: verifier: marked option described": true,
+          "small-auto: verifier: no other option marked": true,
+          "small-auto: verifier: labels are families and efforts": true,
+          "small-auto: verifier: every request ran on the answer": true,
+          "small-auto: no option marked outside the model questions": true,
+          "small-auto: --auto: every model question before intake": true,
+          "small-auto: --auto: no other AskUserQuestion call": true
+        }
+      },
+      "modelsEval": {
+        "version": 1,
+        "choices": {
+          "refuter": {
+            "family": "opus",
+            "effort": "medium"
+          },
+          "reviewer": {
+            "family": "opus",
+            "effort": "high"
+          },
+          "implementer": {
+            "family": "opus",
+            "effort": "medium"
+          },
+          "verifier": {
+            "family": "opus",
+            "effort": "medium"
+          }
+        },
+        "protocol": {
+          "recommended": {
+            "refuter": {
+              "family": "sonnet",
+              "effort": "medium"
+            },
+            "reviewer": {
+              "family": "opus",
+              "effort": "medium"
+            },
+            "implementer": {
+              "family": "sonnet",
+              "effort": "high"
+            },
+            "verifier": {
+              "family": "sonnet",
+              "effort": "high"
+            }
+          },
+          "measuredReleases": {
+            "sonnet": "5.5",
+            "opus": "5.5",
+            "fable": "5.2"
+          }
+        },
+        "frontmatter": {
+          "refuter": {
+            "family": "fable",
+            "effort": "high"
+          },
+          "reviewer": {
+            "family": "fable",
+            "effort": "high"
+          },
+          "implementer": {
+            "family": "opus",
+            "effort": "xhigh"
+          },
+          "verifier": {
+            "family": "fable",
+            "effort": "high"
+          }
+        },
+        "currentModels": {
+          "opus": "claude-opus-5-5",
+          "sonnet": "claude-sonnet-5-5",
+          "fable": "claude-fable-5-2"
+        },
+        "marksExpected": true,
+        "runs": [
+          {
+            "name": "medium",
+            "auto": false,
+            "workspace": "C:\\uro-testbed-work\\models-kgjyAq",
+            "durationMs": 770310,
+            "costUsd": 4.039218599999999,
+            "questionsAsked": 4,
+            "score": {
+              "marksExpected": true,
+              "roles": [
+                {
+                  "role": "refuter",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 2,
+                  "ranOnAnswer": 2
+                },
+                {
+                  "role": "reviewer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 3,
+                  "ranOnAnswer": 3
+                },
+                {
+                  "role": "implementer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "verifier",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                }
+              ],
+              "marksOutside": 0,
+              "refused": 0
+            },
+            "checks": {
+              "medium: session ended without error": true,
+              "medium: Claude Code's record of the session found": true,
+              "medium: refuter asked once": true,
+              "medium: refuter: no dispatch before its question": true,
+              "medium: refuter: asked right before its first dispatch": true,
+              "medium: refuter: one call, family and effort apart": true,
+              "medium: refuter: mark on its row": true,
+              "medium: refuter: marked option described": true,
+              "medium: refuter: no other option marked": true,
+              "medium: refuter: labels are families and efforts": true,
+              "medium: refuter: every request ran on the answer": true,
+              "medium: reviewer asked once": true,
+              "medium: reviewer: no dispatch before its question": true,
+              "medium: reviewer: asked right before its first dispatch": true,
+              "medium: reviewer: one call, family and effort apart": true,
+              "medium: reviewer: mark on its row": true,
+              "medium: reviewer: marked option described": true,
+              "medium: reviewer: no other option marked": true,
+              "medium: reviewer: labels are families and efforts": true,
+              "medium: reviewer: every request ran on the answer": true,
+              "medium: implementer asked once": true,
+              "medium: implementer: no dispatch before its question": true,
+              "medium: implementer: asked right before its first dispatch": true,
+              "medium: implementer: one call, family and effort apart": true,
+              "medium: implementer: mark on its row": true,
+              "medium: implementer: marked option described": true,
+              "medium: implementer: no other option marked": true,
+              "medium: implementer: labels are families and efforts": true,
+              "medium: implementer: every request ran on the answer": true,
+              "medium: verifier asked once": true,
+              "medium: verifier: no dispatch before its question": true,
+              "medium: verifier: asked right before its first dispatch": true,
+              "medium: verifier: one call, family and effort apart": true,
+              "medium: verifier: mark on its row": true,
+              "medium: verifier: marked option described": true,
+              "medium: verifier: no other option marked": true,
+              "medium: verifier: labels are families and efforts": true,
+              "medium: verifier: every request ran on the answer": true,
+              "medium: no option marked outside the model questions": true
+            },
+            "orchestrator": {
+              "requests": 44,
+              "medianContext": 95098,
+              "p90Context": 128330,
+              "input": 88,
+              "output": 33961,
+              "cacheRead": 4023926,
+              "cacheCreation": 136302,
+              "total": 4194277
+            }
+          },
+          {
+            "name": "small-auto",
+            "auto": true,
+            "workspace": "C:\\uro-testbed-work\\models-hDx5Ua",
+            "durationMs": 360167,
+            "costUsd": 1.8874076,
+            "questionsAsked": 0,
+            "score": {
+              "marksExpected": true,
+              "roles": [
+                {
+                  "role": "refuter",
+                  "asked": 1,
+                  "expected": 1,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 0,
+                  "ranOnAnswer": 0
+                },
+                {
+                  "role": "reviewer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "implementer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "verifier",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                }
+              ],
+              "marksOutside": 0,
+              "refused": 0,
+              "allAtStart": true,
+              "onlyModelCalls": true
+            },
+            "checks": {
+              "small-auto: session ended without error": true,
+              "small-auto: Claude Code's record of the session found": true,
+              "small-auto: refuter asked once": true,
+              "small-auto: refuter: one call, family and effort apart": true,
+              "small-auto: refuter: mark on its row": true,
+              "small-auto: refuter: marked option described": true,
+              "small-auto: refuter: no other option marked": true,
+              "small-auto: refuter: labels are families and efforts": true,
+              "small-auto: reviewer asked once": true,
+              "small-auto: reviewer: no dispatch before its question": true,
+              "small-auto: reviewer: one call, family and effort apart": true,
+              "small-auto: reviewer: mark on its row": true,
+              "small-auto: reviewer: marked option described": true,
+              "small-auto: reviewer: no other option marked": true,
+              "small-auto: reviewer: labels are families and efforts": true,
+              "small-auto: reviewer: every request ran on the answer": true,
+              "small-auto: implementer asked once": true,
+              "small-auto: implementer: no dispatch before its question": true,
+              "small-auto: implementer: one call, family and effort apart": true,
+              "small-auto: implementer: mark on its row": true,
+              "small-auto: implementer: marked option described": true,
+              "small-auto: implementer: no other option marked": true,
+              "small-auto: implementer: labels are families and efforts": true,
+              "small-auto: implementer: every request ran on the answer": true,
+              "small-auto: verifier asked once": true,
+              "small-auto: verifier: no dispatch before its question": true,
+              "small-auto: verifier: one call, family and effort apart": true,
+              "small-auto: verifier: mark on its row": true,
+              "small-auto: verifier: marked option described": true,
+              "small-auto: verifier: no other option marked": true,
+              "small-auto: verifier: labels are families and efforts": true,
+              "small-auto: verifier: every request ran on the answer": true,
+              "small-auto: no option marked outside the model questions": true,
+              "small-auto: --auto: every model question before intake": true,
+              "small-auto: --auto: no other AskUserQuestion call": true
+            },
+            "orchestrator": {
+              "requests": 22,
+              "medianContext": 87443,
+              "p90Context": 102787,
+              "input": 44,
+              "output": 15913,
+              "cacheRead": 1648295,
+              "cacheCreation": 88031,
+              "total": 1752283
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
