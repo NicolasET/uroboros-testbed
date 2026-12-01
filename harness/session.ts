@@ -15,6 +15,8 @@ export interface SessionOutcome {
   error?: string;
   /** The session was cut on purpose by `stopWhen`, as a crash would cut it: no error is recorded. */
   stopped?: boolean;
+  /** Claude Code's id for the session, which names its own record on disk (claude-session-files.ts). */
+  sessionId?: string;
 }
 
 export interface SessionRequest {
@@ -33,6 +35,11 @@ export interface SessionRequest {
   tmpDir?: string;
   /** A shorter wall-clock guard than `SESSION_TIMEOUT_MS`. */
   timeoutMs?: number;
+  /**
+   * Answers the harness gives itself, before the oracle: one per question of an `AskUserQuestion` call, undefined for
+   * each question the oracle answers (the models eval: the model and effort question).
+   */
+  presetAnswers?: (questions: AskedQuestion[]) => (string | undefined)[];
 }
 
 /**
@@ -91,12 +98,19 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
           }
           if (toolName !== 'AskUserQuestion') return { behavior: 'allow', updatedInput: toolInput };
           const questions = (toolInput as { questions: AskedQuestion[] }).questions;
-          const answers = await req.oracle.answer(req.mode, questions);
+          const preset = req.presetAnswers?.(questions) ?? [];
+          const rest = questions.filter((_, i) => preset[i] === undefined);
+          const answers = rest.length ? await req.oracle.answer(req.mode, rest) : {};
+          questions.forEach((q, i) => {
+            const fixed = preset[i];
+            if (fixed !== undefined) answers[q.question] = fixed;
+          });
           return { behavior: 'allow', updatedInput: { questions, answers } };
         },
       },
     })) {
       appendFileSync(req.transcriptPath, JSON.stringify(m) + '\n');
+      if (m.type === 'system' && m.subtype === 'init') outcome.sessionId = m.session_id;
       if (req.stopWhen?.(m)) {
         outcome.stopped = true;
         abortController.abort();

@@ -72,6 +72,9 @@ async function probe(alias: string): Promise<RoleProfile> {
 /** The role model: the latest Opus at its own default effort. */
 export const resolveRoleProfile = (): Promise<RoleProfile> => probe(ROLE_MODEL_ALIAS);
 
+/** The exact model a family alias resolves to today (its latest release). */
+export const resolveModelId = async (alias: string): Promise<string> => (await probe(alias)).modelId;
+
 /** The profile a variant's role runs on: the exact model its alias resolves to, at the effort the variant names. */
 export async function resolveVariantProfile(variant: RoleVariant, roleModel: RoleProfile): Promise<RoleProfile> {
   const resolved = variant.alias === roleModel.alias ? roleModel : await probe(variant.alias);

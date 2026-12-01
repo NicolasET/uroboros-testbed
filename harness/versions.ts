@@ -17,6 +17,9 @@ export const ONE_AGENT_FROM = '0.32.0';
 /** From this uroboros version every role — the refuter and the verifier too — is asked its model when it is first used, so a run names all four by flag to be asked none. */
 export const EVERY_ROLE_ASKED_FROM = '1.2.0';
 
+/** From this uroboros version the hooks drop a leading byte-order mark before parsing the run marker (`hooks/run-marker.js`), and run files are written with Write only (SKILL.md). */
+export const MARKER_BOM_READ_FROM = '1.3.0';
+
 /** How a dispatch names a role's agent for the measured version: the agent type and the model, and from 0.32.0 the effort on the call. */
 export function agentCall(role: 'reviewer' | 'implementer' | 'verifier', profile: { alias: string; effort: string }, version: string): string {
   return atLeast(version, ONE_AGENT_FROM)

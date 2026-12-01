@@ -2,6 +2,8 @@ import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
 import type { EndToEnd } from './checks.ts';
 import type { Mode } from './config.ts';
 import type { ImplementEval } from './implement-eval.ts';
+import type { ModelsEval } from './models-eval.ts';
+import type { OrchestratorTokens } from './orchestrator-tokens.ts';
 import type { AmbiguityScore } from './judge.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { ReviewerEval } from './review-eval.ts';
@@ -49,6 +51,10 @@ export interface ModeResult {
   resumeEval?: ResumeEval;
   /** `parts` mode only: the split, each part's run and the joint report. */
   partsEval?: PartsEval;
+  /** `models` mode only: how each role's model and effort question was asked, marked and followed. */
+  modelsEval?: ModelsEval;
+  /** The orchestrator's own requests and tokens, from Claude Code's record of the main session (modes with one session). */
+  orchestrator?: OrchestratorTokens;
   /** Set when the mode does not apply to this uroboros version (e.g. `verify` before the verifier existed). */
   notApplicable?: string;
   ambiguity?: AmbiguityScore;
@@ -78,6 +84,8 @@ export interface RunResult {
   resumeEvalVersion?: number;
   /** The parts eval version (`parts` mode), compared apart from the scenario version. */
   partsEvalVersion?: number;
+  /** The models eval version (`models` mode), compared apart from the scenario version. */
+  modelsEvalVersion?: number;
   uroboros: Omit<UroborosSource, 'dir'>;
   profile: RoleProfile;
   /** Set when one role ran on another model and effort: the result is that variant's, stored under the version's `variants/`. */

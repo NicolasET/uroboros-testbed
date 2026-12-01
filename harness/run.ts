@@ -1,15 +1,17 @@
-// Entry point: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,parts,goal,compat,verify,review,implement]
+// Entry point: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from './args.ts';
 import { checkEndToEnd } from './checks.ts';
-import { EVAL_MODES, IMPLEMENT_EVAL_VERSION, MODES, RESULTS_DIR, REVIEW_EVAL_VERSION, PLUGINS_DIR, ROOT, RUNS_DIR, SCENARIO_DIR, SCENARIO_VERSION, SMALL_EVAL_VERSION, MEDIUM_EVAL_VERSION, RESUME_EVAL_VERSION, PARTS_EVAL_VERSION, EARLIER_FEATURE, EARLIER_FEATURE_MODES, EARLIER_FEATURE_SEED, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
+import { EVAL_MODES, IMPLEMENT_EVAL_VERSION, MODES, RESULTS_DIR, REVIEW_EVAL_VERSION, PLUGINS_DIR, ROOT, RUNS_DIR, SCENARIO_DIR, SCENARIO_VERSION, SMALL_EVAL_VERSION, MEDIUM_EVAL_VERSION, RESUME_EVAL_VERSION, PARTS_EVAL_VERSION, MODELS_EVAL_VERSION, EARLIER_FEATURE, EARLIER_FEATURE_MODES, EARLIER_FEATURE_SEED, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
 import { readFlow } from './flow.ts';
 import { runImplementMode } from './implement-eval.ts';
+import { runModelsMode } from './models-eval.ts';
 import { judgeRun } from './judge.ts';
 import { modelFlags, resolveRoleProfile, resolveVariantProfile, type RoleProfile } from './model-profile.ts';
 import { variantName, type VariantRole } from './role-variant.ts';
 import { Oracle, type OracleExchange } from './oracle.ts';
+import { sessionOrchestratorTokens } from './orchestrator-tokens.ts';
 import { previousModes, renderSummary } from './report.ts';
 import { sumTokens, usageLimitError, type ModeResult, type RunResult } from './results.ts';
 import { runReviewMode } from './review-eval.ts';
@@ -43,6 +45,8 @@ function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: stri
       throw new Error('the resume mode builds its own prompts (resume-eval.ts)');
     case 'parts':
       throw new Error('the parts mode builds its own prompts (parts-eval.ts)');
+    case 'models':
+      throw new Error('the models mode builds its own prompts (models-eval.ts)');
     case 'verify':
       throw new Error('the verify mode builds its own prompts (verify-eval.ts)');
     case 'review':
@@ -104,6 +108,7 @@ async function runMode(mode: Mode, runDir: string, pluginDir: string, version: s
   const hidden = buildsCode ? await measure('hidden tests', () => runHiddenTests(workspace)) : undefined;
   const runtime = buildsCode ? await measure('runtime tests', () => runRuntimeTests(workspace)) : undefined;
   const verifier = buildsCode ? await measure('verifier reports', async () => scoreVerifier(join(runDir, mode, 'transcript.jsonl'))) : undefined;
+  const orchestrator = await measure('orchestrator tokens', async () => sessionOrchestratorTokens(workspace, session.sessionId));
   const e2e = (await measure('end-to-end checks', () => checkEndToEnd({ mode, version, idea, workspace, session, questionsAsked, gate }))) ?? {
     pass: false,
     checks: { 'checks could run': false },
@@ -132,6 +137,7 @@ async function runMode(mode: Mode, runDir: string, pluginDir: string, version: s
     ambiguity,
     earlier,
     flow: buildsCode && atLeast(version, SINGLE_FLOW_FROM) ? readFlow(workspace, join(runDir, mode, 'transcript.jsonl')) : undefined,
+    orchestrator,
     error: failures.length ? failures.join(' | ') : undefined,
   };
 }
@@ -167,7 +173,7 @@ async function main(): Promise<void> {
   const sdkManifest = join(ROOT, 'node_modules', '@anthropic-ai', 'claude-agent-sdk', 'package.json');
   const sdkVersion = (JSON.parse(readFileSync(sdkManifest, 'utf8')) as { version: string }).version;
   const { dir: _dir, ...source } = uroboros;
-  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, uroboros: source, profile, ...(args.variant && variantProfile ? { variant: { ...args.variant, modelId: variantProfile.modelId } } : {}), sdkVersion, startedAt: new Date().toISOString(), modes: [] };
+  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, modelsEvalVersion: MODELS_EVAL_VERSION, uroboros: source, profile, ...(args.variant && variantProfile ? { variant: { ...args.variant, modelId: variantProfile.modelId } } : {}), sdkVersion, startedAt: new Date().toISOString(), modes: [] };
 
   // A pilot (--cases) measures part of an eval: it never lands in results/. A variant lands beside its version's result, never in its place.
   const versionDir = join(RESULTS_DIR, uroboros.label);
@@ -197,6 +203,8 @@ async function main(): Promise<void> {
             ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog })
             : mode === 'parts'
               ? await runPartsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
+            : mode === 'models'
+              ? await runModelsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
             : mode === 'resume'
               ? await runResumeMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
             : mode === 'small' || mode === 'medium'

@@ -19,17 +19,27 @@ export interface FlowShape {
   privateRecordInGit: boolean;
 }
 
-interface Dispatch {
+export interface Dispatch {
   role: 'implementer' | 'reviewer' | 'refuter' | 'verifier';
   phase?: string;
 }
 
-interface ToolUse {
+export interface ToolUse {
   type?: string;
   input?: { subagent_type?: unknown; prompt?: unknown };
 }
 
-/** The role of each subagent the session dispatched, in order. The refuter runs on the reviewer agent, told apart by its instructions file. */
+/** The uroboros role an Agent call dispatches, if it dispatches one. The refuter runs on the reviewer agent, told apart by its instructions file. */
+export function dispatchOf(block: ToolUse): Dispatch | undefined {
+  if (block.type !== 'tool_use' || typeof block.input?.subagent_type !== 'string') return undefined;
+  const agent = /uroboros-(reviewer|implementer|verifier)/.exec(block.input.subagent_type)?.[1];
+  if (!agent) return undefined;
+  const prompt = typeof block.input.prompt === 'string' ? block.input.prompt : '';
+  if (agent !== 'reviewer') return { role: agent as 'implementer' | 'verifier' };
+  return prompt.includes('refuter-instructions') ? { role: 'refuter' } : { role: 'reviewer', phase: /PHASE:\s*`?([a-z-]+)/i.exec(prompt)?.[1]?.toLowerCase() };
+}
+
+/** The role of each subagent the session dispatched, in order. */
 export function dispatches(transcriptPath: string): Dispatch[] {
   if (!existsSync(transcriptPath)) return [];
   const found: Dispatch[] = [];
@@ -38,16 +48,8 @@ export function dispatches(transcriptPath: string): Dispatch[] {
     const m = JSON.parse(line) as { type?: string; message?: { content?: unknown } };
     if (m.type !== 'assistant' || !Array.isArray(m.message?.content)) continue;
     for (const block of m.message.content as ToolUse[]) {
-      if (block.type !== 'tool_use' || typeof block.input?.subagent_type !== 'string') continue;
-      const agent = /uroboros-(reviewer|implementer|verifier)/.exec(block.input.subagent_type)?.[1];
-      if (!agent) continue;
-      const prompt = typeof block.input.prompt === 'string' ? block.input.prompt : '';
-      if (agent === 'reviewer') {
-        if (prompt.includes('refuter-instructions')) found.push({ role: 'refuter' });
-        else found.push({ role: 'reviewer', phase: /PHASE:\s*`?([a-z-]+)/i.exec(prompt)?.[1]?.toLowerCase() });
-      } else {
-        found.push({ role: agent as 'implementer' | 'verifier' });
-      }
+      const dispatch = dispatchOf(block);
+      if (dispatch) found.push(dispatch);
     }
   }
   return found;

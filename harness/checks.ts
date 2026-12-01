@@ -4,6 +4,7 @@ import { featureDir } from './artifacts.ts';
 import type { Mode } from './config.ts';
 import { exec } from './exec.ts';
 import { ideaInProjectFiles, recordedSize } from './flow.ts';
+import { markerRows } from './run-marker.ts';
 import type { SessionOutcome } from './session.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
 import type { GateResult } from './verify.ts';
@@ -11,6 +12,8 @@ import type { GateResult } from './verify.ts';
 export interface EndToEnd {
   pass: boolean;
   checks: Record<string, boolean>;
+  /** Rows reported beside the checks that do not decide `pass`. */
+  notes?: Record<string, boolean>;
 }
 
 interface Evidence {
@@ -33,11 +36,6 @@ const SINGLE_FLOW_MODES: readonly Mode[] = ['default', 'auto', 'small', 'medium'
 /** Whether this mode of this version is a run of the single flow (uroboros 1.0.0+): `goal.md` under `.uroboros/`, no spec-kit artifact. */
 export const isSingleFlow = (mode: Mode, version: string): boolean => SINGLE_FLOW_MODES.includes(mode) && atLeast(version, SINGLE_FLOW_FROM);
 
-function markerStatus(workspace: string): string | undefined {
-  const marker = join(workspace, '.uroboros', 'active-run.json');
-  return existsSync(marker) ? (JSON.parse(readFileSync(marker, 'utf8')) as { status?: string }).status : undefined;
-}
-
 async function onFeatureBranch(workspace: string): Promise<boolean> {
   const branch = await exec('git', ['branch', '--show-current'], workspace);
   return branch.code === 0 && branch.output.trim() !== 'main';
@@ -46,6 +44,7 @@ async function onFeatureBranch(workspace: string): Promise<boolean> {
 /** Deterministic end-to-end checks per mode: did the run finish and leave what it promises? */
 export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
   const checks: Record<string, boolean> = { 'session ended without error': !e.session.error };
+  const notes: Record<string, boolean> = {};
   const gateGreen = !!e.gate && e.gate.test && e.gate.typecheck && e.gate.lint;
 
   if (isSingleFlow(e.mode, e.version)) {
@@ -54,7 +53,9 @@ export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
     checks['goal.md exists'] = !!dir && existsSync(join(dir, 'goal.md'));
     checks['loop-state.md exists'] = !!state;
     checks['size recorded'] = !!recordedSize(state);
-    checks['marker closed as complete'] = markerStatus(e.workspace) === 'complete';
+    const marker = markerRows(e.workspace, e.version);
+    checks[marker.check[0]] = marker.check[1];
+    if (marker.note) notes[marker.note[0]] = marker.note[1];
     checks['feature branch created'] = await onFeatureBranch(e.workspace);
     checks['gate green'] = gateGreen;
     // The report is written in the user's language, so its title varies; its first required item is the path to loop-state.md.
@@ -77,7 +78,9 @@ export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
     const dir = featureDir(e.workspace, '.uroboros');
     checks['goal.md exists'] = !!dir && existsSync(join(dir, 'goal.md'));
     checks['loop-state.md exists'] = !!dir && existsSync(join(dir, 'loop-state.md'));
-    checks['marker closed as complete'] = markerStatus(e.workspace) === 'complete';
+    const marker = markerRows(e.workspace, e.version);
+    checks[marker.check[0]] = marker.check[1];
+    if (marker.note) notes[marker.note[0]] = marker.note[1];
     checks['gate green'] = gateGreen;
   }
 
@@ -88,5 +91,5 @@ export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
     checks['no CHANGED or MISSING row'] = !/\|\s*(CHANGED|MISSING)\s*\|/.test(report);
   }
 
-  return { pass: Object.values(checks).every(Boolean), checks };
+  return { pass: Object.values(checks).every(Boolean), checks, ...(Object.keys(notes).length ? { notes } : {}) };
 }

@@ -3,6 +3,9 @@ import { join } from 'node:path';
 import { DEFAULT_MODES, MODES, RESULTS_DIR, type Mode } from './config.ts';
 import { implementSection } from './implement-report.ts';
 import type { RoleProfile } from './model-profile.ts';
+import { modelsSection } from './models-report.ts';
+import { thousands } from './orchestrator-tokens.ts';
+import { BOM_NOTE } from './run-marker.ts';
 import type { ModeResult, RunResult } from './results.ts';
 import { compareVersions } from './versions.ts';
 
@@ -10,6 +13,7 @@ type Row = [string, (r: ModeResult) => string];
 
 const ROWS: Row[] = [
   ['end to end', (r) => (r.e2e.pass ? 'pass' : `FAIL (${failed(r.e2e.checks)})`)],
+  [`${BOM_NOTE} (reported, not counted)`, (r) => (r.e2e.notes?.[BOM_NOTE] === undefined ? '-' : r.e2e.notes[BOM_NOTE] ? 'yes' : 'NO')],
   ['ambiguities detected', (r) => (r.ambiguity ? `${r.ambiguity.detected}/${r.ambiguity.total}` : '-')],
   ['earlier decisions the idea changes, surfaced', (r) => (r.earlier?.changed ? `${r.earlier.changed.surfaced}/${r.earlier.changed.total}` : '-')],
   ['earlier decision the idea leaves alone, asked again', (r) => (r.earlier?.kept ? (r.earlier.kept.reasked ? 'yes' : 'no') : '-')],
@@ -39,6 +43,8 @@ const ROWS: Row[] = [
   ['cost (USD, estimate)', (r) => r.costUsd.toFixed(2)],
   ['duration (min)', (r) => (r.durationMs / 60000).toFixed(1)],
   ['output tokens', (r) => String(r.tokens.output)],
+  ['orchestrator: requests · median / p90 context per request', (r) => (r.orchestrator ? `${r.orchestrator.requests} · ${thousands(r.orchestrator.medianContext)} / ${thousands(r.orchestrator.p90Context)}` : '-')],
+  ['orchestrator: tokens (input + output + cache read + cache creation)', (r) => (r.orchestrator ? thousands(r.orchestrator.total) : '-')],
 ];
 
 function failed(checks: Record<string, boolean>): string {
@@ -81,6 +87,7 @@ function evalVersion(run: RunResult, result: ModeResult): number | undefined {
   if (result.mode === 'medium') return result.mediumEvalVersion ?? run.mediumEvalVersion;
   if (result.mode === 'resume') return result.resumeEval?.version ?? run.resumeEvalVersion;
   if (result.mode === 'parts') return result.partsEval?.version ?? run.partsEvalVersion;
+  if (result.mode === 'models') return result.modelsEval?.version ?? run.modelsEvalVersion;
   return undefined;
 }
 
@@ -97,6 +104,7 @@ function sameMeasure(older: RunResult, result: ModeResult, current: RunResult): 
   if (result.mode === 'medium') return evalVersion(older, result) === current.mediumEvalVersion;
   if (result.mode === 'resume') return evalVersion(older, result) === current.resumeEvalVersion;
   if (result.mode === 'parts') return evalVersion(older, result) === current.partsEvalVersion;
+  if (result.mode === 'models') return evalVersion(older, result) === current.modelsEvalVersion;
   return older.scenarioVersion === current.scenarioVersion;
 }
 
@@ -134,6 +142,7 @@ function modeTable(mode: Mode, current: ModeResult, previous?: ModeResult): stri
     return [`### ${mode}`, '', `ABORTED — not measured (${current.aborted.slice(0, 160)}). Re-run this mode with \`--modes ${mode}\`.`].join('\n');
   }
   if (current.implementEval) return [`### ${mode}`, '', ...implementSection(current, previous), ...(current.error ? ['', `Error: \`${current.error}\``] : [])].join('\n');
+  if (current.modelsEval) return [`### ${mode}`, '', ...modelsSection(current, previous)].join('\n');
   const lines = [`### ${mode}`, '', `| | ${previous ? 'previous | ' : ''}this run |`, `|---|${previous ? '---|' : ''}---|`];
   for (const [name, show] of ROWS) lines.push(`| ${name} | ${previous ? `${show(previous)} | ` : ''}${show(current)} |`);
   if (current.ambiguity) {
@@ -159,6 +168,7 @@ function notProven(run: RunResult): string[] {
     'Other projects: one fixture (a Node/TypeScript API on spec-kit 1.1.0) and one feature idea.',
   ];
   if (measured.has('review')) items.push("What the orchestrator does after the refuter: the reviewer eval scores the reviewer's report and, from uroboros 0.29.0, which of its items survive the refuter, but it asks no question and folds nothing.");
+  if (measured.has('models')) items.push("How a real user answers the model question: in the models eval the harness answers by a fixed rule (the role model's family, at an effort that is neither the mark nor the agent's frontmatter), and reads only whether the plugin asked, marked and followed it.");
   if (measured.has('implement')) items.push('Implement speed on other features: the implement eval resumes one fixed feature whose three user stories share no file, the case parallel implementers are built for; a `tasks.md` whose stories share a file runs one implementer, as the pipeline modes show.');
   // The implement eval runs only when asked for, so a full run does not list it.
   const unmeasured = DEFAULT_MODES.filter((m) => !measured.has(m));
@@ -178,7 +188,7 @@ export function renderSummary(run: RunResult, previous: Map<Mode, PreviousMode>)
     `- uroboros: ${run.uroboros.requested} → ${run.uroboros.version} @ ${run.uroboros.commit.slice(0, 7)}${run.uroboros.dirty ? ' (uncommitted changes)' : ''}`,
     `- roles: ${run.profile.modelId} at \`${run.profile.effort}\` effort (the model's default) · Claude Code ${run.profile.claudeCodeVersion} · Agent SDK ${run.sdkVersion}`,
     ...(run.variant ? [`- variant: the ${run.variant.role} on ${run.variant.modelId} at \`${run.variant.effort}\` effort; every other role as above. "previous" is the role model's result.`] : []),
-    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''} · started: ${run.startedAt}`,
+    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''}${run.modelsEvalVersion ? ` · models eval: v${run.modelsEvalVersion}` : ''} · started: ${run.startedAt}`,
     `- compared with: ${[...byLabel].map(([label, modes]) => `${modes.join(', ')} → ${label}`).join('; ') || 'nothing yet — this is the first result'}`,
   ];
   for (const model of new Set([...previous.values()].map((p) => p.profile.modelId))) {

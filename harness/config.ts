@@ -52,6 +52,8 @@ export const MEDIUM_EVAL_VERSION = 1;
 export const RESUME_EVAL_VERSION = 1;
 /** The parts eval (`parts` mode, `scenario/parts/`): one idea holding the small and the medium features, split and run at the same time, the harness starting the part's session as the user would by hand. Runs only when asked for. Bump it whenever `scenario/parts/`, the two features' hidden tests, how a part is started, its measures or the fixture change. */
 export const PARTS_EVAL_VERSION = 1;
+/** The models eval (`models` mode, uroboros 1.2.0+): the medium idea interactive and the small idea under `--auto`, with no role flag, the harness answering each role's model and effort question with the role model's family at an effort that is neither the role's marked row nor its agent's frontmatter (harness/model-answer.ts). Bump it whenever its runs, that rule, its rows or the fixture change; the marks, the frontmatter and the hook's word list are read from the measured version, so a change there needs no bump. */
+export const MODELS_EVAL_VERSION = 1;
 
 export const UROBOROS_REPO_URL = 'https://github.com/NicolasET/uroboros.git';
 
@@ -61,11 +63,11 @@ export const ROLE_MODEL_ALIAS = 'opus';
 export const ORACLE_MODEL = 'claude-haiku-4-5-20251001';
 export const JUDGE_MODEL = 'claude-sonnet-5';
 
-export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'parts', 'goal', 'compat', 'verify', 'review', 'implement'] as const;
+export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'goal', 'compat', 'verify', 'review', 'implement'] as const;
 export type Mode = (typeof MODES)[number];
 /** The modes versioned by their own eval version instead of the scenario's. */
-export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'parts', 'verify', 'review', 'implement'];
-/** The modes a run without `--modes` measures: every mode but the implement eval, which runs only when asked for (~1.5 h per version). */
+export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'verify', 'review', 'implement'];
+/** The modes a run without `--modes` measures: every mode but the implement and parts evals, which run only when asked for (~1.5 h per version, and two full runs). */
 export const DEFAULT_MODES: readonly Mode[] = MODES.filter((m) => m !== 'implement' && m !== 'parts');
 
 /** Wall-clock guard per mode; a full pipeline run takes well under this. */

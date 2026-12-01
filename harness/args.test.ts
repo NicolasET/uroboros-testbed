@@ -3,8 +3,8 @@ import { describe, it } from 'node:test';
 import { parseArgs } from './args.ts';
 
 describe('run arguments', () => {
-  it('measures every mode but the implement eval when no mode is named', () => {
-    assert.deepEqual(parseArgs(['--uroboros', 'v0.24.0']).modes, ['default', 'auto', 'small', 'medium', 'resume', 'goal', 'compat', 'verify', 'review']);
+  it('measures every mode but the implement and parts evals when no mode is named', () => {
+    assert.deepEqual(parseArgs(['--uroboros', 'v0.24.0']).modes, ['default', 'auto', 'small', 'medium', 'resume', 'models', 'goal', 'compat', 'verify', 'review']);
   });
 
   it('runs the implement eval when it is named, and refuses an unknown mode', () => {

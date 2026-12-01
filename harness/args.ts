@@ -12,7 +12,7 @@ export interface RunArgs {
 }
 
 const USAGE =
-  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,parts,goal,compat,verify,review,implement] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=<model>:<effort>]';
+  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=<model>:<effort>]';
 
 export function parseArgs(argv: string[]): RunArgs {
   let uroboros = '../uroboros';

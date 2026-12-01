@@ -12,6 +12,7 @@ import { MEDIUM_EVAL_VERSION, SCENARIO_DIR, SMALL_EVAL_VERSION } from './config.
 import { readFlow } from './flow.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
+import { sessionOrchestratorTokens } from './orchestrator-tokens.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { runSession } from './session.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
@@ -75,11 +76,12 @@ export async function runSizedMode(mode: SizedMode, req: SizedRequest): Promise<
   const hidden = await measure('hidden tests', () => runHiddenTestFile(workspace, scenario.hiddenTests));
   const flow = await measure('flow', async () => readFlow(workspace, transcriptPath));
   const verifier = await measure('verifier reports', async () => scoreVerifier(transcriptPath));
+  const orchestrator = await measure('orchestrator tokens', async () => sessionOrchestratorTokens(workspace, session.sessionId));
   const e2e = (await measure('end-to-end checks', () => checkEndToEnd({ mode, version: req.version, idea, workspace, session, questionsAsked: oracle.asked, gate }))) ?? {
     pass: false,
     checks: { 'checks could run': false },
   };
 
   const evalVersion = mode === 'small' ? { smallEvalVersion: SMALL_EVAL_VERSION } : { mediumEvalVersion: MEDIUM_EVAL_VERSION };
-  return { ...base, ...measured, harnessCostUsd: oracle.costUsd, e2e, gate, hidden, verifier, flow, ...evalVersion, error: failures.length ? failures.join(' | ') : undefined };
+  return { ...base, ...measured, harnessCostUsd: oracle.costUsd, e2e, gate, hidden, verifier, flow, orchestrator, ...evalVersion, error: failures.length ? failures.join(' | ') : undefined };
 }
