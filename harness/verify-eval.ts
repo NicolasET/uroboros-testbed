@@ -5,8 +5,9 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
-import { ROOT, SCENARIO_DIR, VERIFY_EVAL_RUNS, VERIFY_EVAL_VERSION } from './config.ts';
+import { ROOT, SCENARIO_DIR, VERIFY_EVAL_RUNS, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
+import { decisionLog, type FixedFeature } from './fixed-feature.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
@@ -105,25 +106,24 @@ export function verifierAvailable(pluginDir: string): boolean {
   return existsSync(agents) && readdirSync(agents).some((f) => f.startsWith('uroboros-verifier'));
 }
 
-/** The DECISION LOG lines of the fixed state file, so the prompt and the file say the same. */
-function decisionLog(version: string): string {
-  const state = readFileSync(join(featureSource(version), 'loop-state.md'), 'utf8');
-  return state.split(/\r?\n/).filter((line) => /^- D\d+ /.test(line)).join('\n');
-}
+/** The pause-listing feature as the measured version sees it. */
+export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false });
 
 /** The orchestrator's V1 prompt (verify protocol), handed to the main thread to dispatch verbatim. */
-export function promptFor(workspace: string, pluginDir: string, profile: RoleProfile, changedFiles: string, version: string, baseTree: string): string {
-  const feature = join(workspace, featurePath(version));
+export function promptFor(workspace: string, pluginDir: string, profile: RoleProfile, changedFiles: string, version: string, baseTree: string, fixed: FixedFeature = pauseFeature(version)): string {
+  const feature = join(workspace, fixed.path);
   const dispatch = [
     `INSTRUCTIONS: ${join(pluginDir, 'references', 'verifier-instructions.md')}`,
-    // From 1.0.0 the verifier takes no mode and reads its scenarios from goal.md (verify protocol, V1).
-    ...(atLeast(version, SINGLE_FLOW_FROM) ? ['ROUND: 1', `GOAL_FILE: ${join(feature, 'goal.md')}`] : ['MODE: sdd', 'ROUND: 1', `SCENARIOS_FROM: ${join(feature, 'spec.md')}, ${join(feature, 'quickstart.md')}`]),
+    // From 1.0.0 the verifier takes no mode and reads its scenarios from goal.md, and a large run's plan.md (verify protocol, V1).
+    ...(atLeast(version, SINGLE_FLOW_FROM)
+      ? ['ROUND: 1', `GOAL_FILE: ${join(feature, 'goal.md')}`, ...(fixed.plan ? [`PLAN_FILE: ${join(feature, 'plan.md')}`] : [])]
+      : ['MODE: sdd', 'ROUND: 1', `SCENARIOS_FROM: ${join(feature, 'spec.md')}, ${join(feature, 'quickstart.md')}`]),
     `CHANGED_FILES: ${changedFiles.split(/\r?\n/).filter(Boolean).join(', ')}`,
     ...(atLeast(version, PROBES_FROM) ? [`BASE_TREE: ${baseTree}`] : []),
     'RUN_COMMANDS: none',
     `STATE_FILE: ${join(feature, 'loop-state.md')}`,
     'DECISION LOG:',
-    decisionLog(version),
+    decisionLog(fixed.stateSource),
   ].join('\n');
   return [
     `Use the Agent tool once: ${agentCall('verifier', profile, version)}, and as its prompt exactly the text between the markers. Wait for its report, then reply with the report verbatim and nothing else. Do not run, read or change anything yourself.`,
@@ -158,7 +158,7 @@ export function scoreRun(report: string | undefined, c: VerifyCase): Pick<Verify
   };
 }
 
-interface VerifyModeRequest {
+export interface VerifyModeRequest {
   runDir: string;
   pluginDir: string;
   version: string;
@@ -170,40 +170,67 @@ interface VerifyModeRequest {
   cases?: string[];
 }
 
-/** Runs every case `VERIFY_EVAL_RUNS` times, sequentially, and scores the mode. */
-export async function runVerifyMode(req: VerifyModeRequest): Promise<ModeResult> {
+/**
+ * One verifier eval: its mode, version, cases, and the workspace of a case — the product before the feature committed,
+ * then the feature committed on top, so `HEAD~1` is the base the verifier compares with.
+ */
+export interface VerifySuite {
+  mode: Mode;
+  evalVersion: number;
+  /** Why the eval does not apply to this uroboros version, or undefined when it does. */
+  notApplicable(version: string, pluginDir: string): string | undefined;
+  /** The cases as the measured version sees them. */
+  cases(version: string): VerifyCase[];
+  prepare(c: VerifyCase, version: string): Promise<string>;
+  feature(version: string): FixedFeature;
+}
+
+/** The verifier eval on the pause-listing feature (`verify` mode). */
+export const PAUSE_VERIFY: VerifySuite = {
+  mode: 'verify',
+  evalVersion: VERIFY_EVAL_VERSION,
+  notApplicable: (_version, pluginDir) => (verifierAvailable(pluginDir) ? undefined : 'this uroboros version ships no verifier agent'),
+  cases: (version) => readCases().map((x) => caseFor(x, version)),
+  prepare: prepareWorkspace,
+  feature: pauseFeature,
+};
+
+/** Runs the `verify` mode. */
+export const runVerifyMode = (req: VerifyModeRequest): Promise<ModeResult> => runVerifierEval(PAUSE_VERIFY, req);
+
+/** Runs every case of a verifier eval `VERIFY_EVAL_RUNS` times, sequentially, and scores the mode. */
+export async function runVerifierEval(suite: VerifySuite, req: VerifyModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
-  const base = { mode: 'verify' as const, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
-  if (!verifierAvailable(req.pluginDir)) {
-    return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable: 'this uroboros version ships no verifier agent' };
-  }
+  const base = { mode: suite.mode, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
+  const notApplicable = suite.notApplicable(req.version, req.pluginDir);
+  if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
   const askedBefore = req.oracle.asked;
   const oracleCostBefore = req.oracle.costUsd;
   const usage: Record<string, ModelUsage>[] = [];
   const failures: string[] = [];
-  const evaluation: VerifierEval = { version: VERIFY_EVAL_VERSION, cases: [] };
+  const evaluation: VerifierEval = { version: suite.evalVersion, cases: [] };
   let costUsd = 0;
   let durationMs = 0;
   let aborted: string | undefined;
 
-  for (const c of readCases().filter((x) => !req.cases || req.cases.includes(x.name)).map((x) => caseFor(x, req.version))) {
+  for (const c of suite.cases(req.version).filter((x) => !req.cases || req.cases.includes(x.name))) {
     const entry = { name: c.name, expectFail: hasDefect(c), runs: [] as VerifyRun[] };
     evaluation.cases.push(entry);
     for (let i = 1; i <= VERIFY_EVAL_RUNS && !aborted; i++) {
-      const workspace = await prepareWorkspace(c, req.version);
-      const dir = join(req.runDir, 'verify', `${c.name}-${i}`);
+      const workspace = await suite.prepare(c, req.version);
+      const dir = join(req.runDir, suite.mode, `${c.name}-${i}`);
       mkdirSync(dir, { recursive: true });
-      console.log(`[verify] ${c.name} ${i}/${VERIFY_EVAL_RUNS} in ${workspace}`);
+      console.log(`[${suite.mode}] ${c.name} ${i}/${VERIFY_EVAL_RUNS} in ${workspace}`);
       const changed = (await execOrThrow('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], workspace)).trim();
-      // The fixture commit: the product before the feature, as the plugin's `BASE TREE` would record it. No `^{tree}`: cmd.exe, the shell on Windows, strips the caret.
+      // The commit before the feature: the product before it, as the plugin's `BASE TREE` would record it. No `^{tree}`: cmd.exe, the shell on Windows, strips the caret.
       const baseTree = (await execOrThrow('git', ['log', '-1', '--format=%T', 'HEAD~1'], workspace)).trim();
       const transcriptPath = join(dir, 'transcript.jsonl');
       const session = await runSession({
-        mode: 'verify',
+        mode: suite.mode,
         cwd: workspace,
         // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
-        prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree),
+        prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree, suite.feature(req.version)),
         pluginDir: req.pluginDir,
         profile: req.profile,
         oracle: req.oracle,

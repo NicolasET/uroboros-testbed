@@ -1,5 +1,5 @@
 import { DEFAULT_MODES, MODES, type Mode } from './config.ts';
-import { parseVariant, VARIANT_MODE, VARIANT_ROLES, type RoleVariant } from './role-variant.ts';
+import { parseVariant, VARIANT_DEFAULT_MODES, VARIANT_MODES, VARIANT_ROLES, type RoleVariant } from './role-variant.ts';
 
 export interface RunArgs {
   /** A local path to a uroboros checkout, or a git ref (tag or branch) of the published repo. */
@@ -12,7 +12,7 @@ export interface RunArgs {
 }
 
 const USAGE =
-  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=<model>:<effort>]';
+  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement,verify-hard,review-hard,implement-hard] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=|--refuter=|--orchestrator=<model>:<effort>]';
 
 export function parseArgs(argv: string[]): RunArgs {
   let uroboros = '../uroboros';
@@ -42,10 +42,10 @@ export function parseArgs(argv: string[]): RunArgs {
   const unknown = (modes ?? []).filter((m) => !MODES.includes(m));
   if (unknown.length) throw new Error(`unknown mode(s): ${unknown.join(', ')}\n${USAGE}`);
   if (variant) {
-    // A variant changes one role, so only that role's eval can tell what the change did.
-    const own = VARIANT_MODE[variant.role];
-    if (modes && (modes.length !== 1 || modes[0] !== own)) throw new Error(`--${variant.role} measures the ${own} mode only\n${USAGE}`);
-    modes = [own];
+    // A variant changes one role, so only that role's evals can tell what the change did.
+    const own = VARIANT_MODES[variant.role];
+    if (modes && (!modes.length || modes.some((m) => !own.includes(m)))) throw new Error(`--${variant.role} measures only ${own.join(' and ')}\n${USAGE}`);
+    modes ??= [...VARIANT_DEFAULT_MODES[variant.role]];
   }
   return { uroboros, modes: modes ?? [...DEFAULT_MODES], ...(cases ? { cases } : {}), ...(variant ? { variant } : {}) };
 }

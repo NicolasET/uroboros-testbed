@@ -54,6 +54,18 @@ export const RESUME_EVAL_VERSION = 1;
 export const PARTS_EVAL_VERSION = 1;
 /** The models eval (`models` mode, uroboros 1.2.0+): the medium idea interactive and the small idea under `--auto`, with no role flag, the harness answering each role's model and effort question with the role model's family at an effort that is neither the role's marked row nor its agent's frontmatter (harness/model-answer.ts). Bump it whenever its runs, that rule, its rows or the fixture change; the marks, the frontmatter and the hook's word list are read from the measured version, so a change there needs no bump. */
 export const MODELS_EVAL_VERSION = 1;
+/**
+ * The hard evals (`scenario/hard/`, uroboros 1.3.0+): one feature that migrates stored data — the listings an earlier
+ * feature keeps in `data/listings.csv` move to JSON Lines without losing a record — measured three ways, each versioned
+ * apart: the implement phase resumed on it (`implement-hard`), the reviewer and the verifier on its reference
+ * implementation with one planted defect each and a clean copy (`review-hard`, `verify-hard`). Built because the
+ * other evals no longer separate a stronger model from Opus at medium. They share `scenario/hard/` (the earlier
+ * feature, goal.md, plan.md, the reference, the defects, the hidden tests): a change there bumps all three; a change to
+ * one eval's prompt, measures or scoring bumps that one; a change to the fixture bumps all three.
+ */
+export const IMPLEMENT_HARD_EVAL_VERSION = 1;
+export const REVIEW_HARD_EVAL_VERSION = 1;
+export const VERIFY_HARD_EVAL_VERSION = 1;
 
 export const UROBOROS_REPO_URL = 'https://github.com/NicolasET/uroboros.git';
 
@@ -63,12 +75,14 @@ export const ROLE_MODEL_ALIAS = 'opus';
 export const ORACLE_MODEL = 'claude-haiku-4-5-20251001';
 export const JUDGE_MODEL = 'claude-sonnet-5';
 
-export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'goal', 'compat', 'verify', 'review', 'implement'] as const;
+export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'goal', 'compat', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'] as const;
 export type Mode = (typeof MODES)[number];
 /** The modes versioned by their own eval version instead of the scenario's. */
-export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'verify', 'review', 'implement'];
-/** The modes a run without `--modes` measures: every mode but the implement and parts evals, which run only when asked for (~1.5 h per version, and two full runs). */
-export const DEFAULT_MODES: readonly Mode[] = MODES.filter((m) => m !== 'implement' && m !== 'parts');
+export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'];
+/** The modes that run only when `--modes` names them: the implement eval (~1.5 h per version), the parts eval (two full runs) and the hard evals (~4 h together), which measure models more than versions. */
+export const ON_REQUEST_MODES: readonly Mode[] = ['implement', 'parts', 'verify-hard', 'review-hard', 'implement-hard'];
+/** The modes a run without `--modes` measures. */
+export const DEFAULT_MODES: readonly Mode[] = MODES.filter((m) => !ON_REQUEST_MODES.includes(m));
 
 /** Wall-clock guard per mode; a full pipeline run takes well under this. */
 export const SESSION_TIMEOUT_MS = 4 * 60 * 60 * 1000;

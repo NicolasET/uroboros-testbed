@@ -14,6 +14,7 @@ import { dispatches, readFlow } from './flow.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { markerFields } from './run-marker.ts';
 import { runSession } from './session.ts';
 import { SMALL_DIR, SMALL_HIDDEN_TESTS } from './small-eval.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
@@ -37,16 +38,6 @@ export interface ResumeEval {
   firstCostUsd: number;
   firstDurationMs: number;
 }
-
-interface Marker {
-  session_id?: string;
-  status?: string;
-}
-
-const readMarker = (workspace: string): Marker | undefined => {
-  const path = join(workspace, '.uroboros', 'active-run.json');
-  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Marker) : undefined;
-};
 
 const hashOf = (path: string | undefined): string | undefined => (path && existsSync(path) ? createHash('sha256').update(readFileSync(path)).digest('hex') : undefined);
 
@@ -97,7 +88,7 @@ ${TAKE_OVER}
   const firstLimit = usageLimitError(first.error);
   if (firstLimit) return { ...base, durationMs: first.durationMs, costUsd: first.costUsd, tokens: sumTokens(first.modelUsage), models: Object.keys(first.modelUsage), e2e: { pass: false, checks: {} }, aborted: firstLimit };
 
-  const markerBefore = readMarker(workspace);
+  const markerBefore = markerFields(workspace, req.version);
   const goalPath = () => {
     const dir = featureDir(workspace, '.uroboros');
     return dir && join(dir, 'goal.md');
@@ -127,7 +118,7 @@ ${TAKE_OVER}
   const gate = await measure('gate', () => runGate(workspace));
   const hidden = await measure('hidden tests', () => runHiddenTestFile(workspace, SMALL_HIDDEN_TESTS));
   const flow = await measure('flow', async () => readFlow(workspace, transcriptPath));
-  const markerAfter = readMarker(workspace);
+  const markerAfter = markerFields(workspace, req.version);
   const resumeEval: ResumeEval = {
     version: RESUME_EVAL_VERSION,
     interrupted: !!first.stopped,

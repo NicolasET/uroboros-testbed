@@ -1,0 +1,134 @@
+// The hard evals (`verify-hard`, `review-hard`, `implement-hard`): one migration of stored data. The hidden tests must tell
+// the bare earlier feature, the reference and each planted defect apart, every defect keeping the gate green; the
+// dispatches name plan.md and read the hard feature's decision log; the implement workspace resumes an interrupted run.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+import { exec } from './exec.ts';
+import { createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
+import { HARD_IMPLEMENT_VARIANTS, prepareImplementHard } from './implement-hard-eval.ts';
+import type { RoleProfile } from './model-profile.ts';
+import { prepareReviewHard } from './review-hard-eval.ts';
+import { stepBPrompt, type StepBInput } from './review-eval.ts';
+import { promptFor } from './verify-eval.ts';
+import { prepareVerifyHard, verifyCase } from './verify-hard-eval.ts';
+import { runGate, runHiddenTestFile, type HiddenTestsResult } from './verify.ts';
+
+const V = '1.3.0';
+const profile = { alias: 'opus', effort: 'medium', modelId: 'claude-opus-5-5', claudeCodeVersion: '0' } as RoleProfile;
+const cases = readHardCases();
+const goal = readFileSync(join(HARD_DIR, 'feature-goal', 'goal.md'), 'utf8');
+const criteria = [...goal.matchAll(/^- (AC-\d+):/gm)].map((m) => m[1]!);
+const failingCriteria = (hidden: HiddenTestsResult): string[] =>
+  [...new Set(Object.entries(hidden.groups).filter(([, g]) => g.passed < g.total).map(([name]) => /^(AC-\d+)/.exec(name)?.[1] ?? name))];
+
+describe('hard evals: the scenario', () => {
+  it('names ten criteria in goal.md, a case per defect and a clean copy, and only criteria goal.md has', () => {
+    assert.deepEqual(criteria, ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-9', 'AC-10']);
+    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'clean']);
+    for (const c of cases) for (const id of c.expectFail) assert.ok(criteria.includes(id), `${c.name}: ${id}`);
+    for (const c of cases) assert.equal(c.defect === null, c.overlay === null, c.name);
+  });
+
+  it('applies to uroboros 1.3.0 and later only', () => {
+    assert.equal(hardNotApplicable('1.3.0'), undefined);
+    assert.match(hardNotApplicable('1.2.0') ?? '', /1\.3\.0 and later/);
+  });
+
+  it('the hidden tests fail 13/13 on the earlier feature alone', async () => {
+    const workspace = await createHardBase('verify-hard');
+    const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
+    assert.equal(hidden.error, undefined);
+    assert.deepEqual([hidden.passed, hidden.total], [0, 13]);
+  });
+
+  it('the hidden tests pass 13/13 on the reference, with a green gate', async () => {
+    const workspace = await createHardBase('verify-hard');
+    layChange(workspace, { overlay: null });
+    assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
+    const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
+    assert.deepEqual([hidden.passed, hidden.total], [13, 13]);
+  });
+
+  for (const c of cases.filter((k) => k.overlay)) {
+    it(`the ${c.name} defect keeps the gate green and fails only criteria its case names`, async () => {
+      const workspace = await createHardBase('verify-hard');
+      layChange(workspace, c);
+      assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
+      const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
+      const failing = failingCriteria(hidden);
+      assert.ok(failing.length > 0, `${c.name} fails no hidden test`);
+      for (const id of failing) assert.ok(c.expectFail.includes(id), `${c.name} fails ${id}, which its case does not name`);
+    });
+  }
+});
+
+describe('hard evals: the dispatches', () => {
+  const input = (extra: Partial<StepBInput> = {}): StepBInput => ({
+    workspace: '/w', pluginDir: '/plugin', version: V, profile, changed: ['src/migration.ts'], diffStat: ' src/migration.ts | 80 +',
+    gate: { test: true, typecheck: true, lint: true }, runDiff: '/w/.git/uroboros/run.diff', privateRecord: '/w/.git/uroboros/private/listings-v2.md', feature: hardFeature('review'), ...extra,
+  });
+
+  it("step B names goal.md and plan.md of a large run, and the hard feature's decisions", () => {
+    const prompt = stepBPrompt(input());
+    assert.match(prompt, /GOAL_FILE: .*listings-v2.goal\.md/);
+    assert.match(prompt, /PLAN_FILE: .*listings-v2.plan\.md/);
+    assert.ok(prompt.indexOf('GOAL_FILE:') < prompt.indexOf('PLAN_FILE:'));
+    assert.match(prompt, /- D2 A row that cannot be read is never lost/);
+    assert.doesNotMatch(prompt, /pause-listing/);
+  });
+
+  it('step B of the pause feature still names no plan', () => {
+    assert.doesNotMatch(stepBPrompt(input({ feature: undefined, privateRecord: '/p.md' })), /PLAN_FILE/);
+  });
+
+  it("the verifier's V1 prompt names plan.md and the hard feature's decisions", () => {
+    const prompt = promptFor('/w', '/plugin', profile, 'src/migration.ts', V, 'abc123', hardFeature('verify'));
+    assert.match(prompt, /PLAN_FILE: .*listings-v2.plan\.md/);
+    assert.match(prompt, /- D8 /);
+    assert.doesNotMatch(promptFor('/w', '/plugin', profile, 'src/migration.ts', V, 'abc123'), /PLAN_FILE/);
+  });
+
+  it('the verifier counts a probe fail on a criterion its case names like a scenario fail', () => {
+    const ids = verifyCase(cases.find((c) => c.name === 'ids-restart')!);
+    assert.deepEqual(ids.expectProbe, ['AC-8']);
+  });
+});
+
+describe('hard evals: the workspaces', () => {
+  it('verify-hard commits the change with the feature, and leaves the stored data out of git', async () => {
+    const workspace = await prepareVerifyHard(verifyCase(cases.find((c) => c.name === 'clean')!));
+    assert.equal((await exec('git', ['status', '--porcelain'], workspace)).output.trim(), '');
+    assert.ok(existsSync(join(workspace, 'data', 'listings.csv')));
+    assert.ok(existsSync(join(workspace, HARD_FEATURE_PATH, 'plan.md')));
+    assert.match(readFileSync(join(workspace, HARD_FEATURE_PATH, 'loop-state.md'), 'utf8'), /Reviewer: CLEAN with evidence/);
+  });
+
+  it('review-hard leaves the change uncommitted, records both trees and keeps the private record inside .git', async () => {
+    const { workspace, trees } = await prepareReviewHard(cases.find((c) => c.name === 'rerun-guard')!, V);
+    assert.match((await exec('git', ['status', '--porcelain'], workspace)).output, /src\/migration\.ts/);
+    assert.ok(trees.privateRecord && existsSync(trees.privateRecord));
+    assert.match(trees.privateRecord.replace(/\\/g, '/'), /\/\.git\/uroboros\/private\/listings-v2\.md$/);
+    const state = readFileSync(join(workspace, HARD_FEATURE_PATH, 'loop-state.md'), 'utf8');
+    assert.match(state, /- BASE TREE: [0-9a-f]{40}/);
+    assert.match(state, /- ROUND TREE 1: [0-9a-f]{40}/);
+    assert.match(state, /- PRIVATE RECORD: .*listings-v2\.md/);
+    assert.ok(existsSync(trees.runDiff));
+  });
+
+  it('implement-hard resumes an interrupted large run on its feature branch, its state filled and its marker left behind', async () => {
+    assert.deepEqual(HARD_IMPLEMENT_VARIANTS.map((v) => v.name), ['default']);
+    const workspace = await prepareImplementHard(V, profile);
+    assert.equal((await exec('git', ['branch', '--show-current'], workspace)).output.trim(), 'goal/listings-v2');
+    const state = readFileSync(join(workspace, HARD_FEATURE_PATH, 'loop-state.md'), 'utf8');
+    assert.doesNotMatch(state, /\{\{/);
+    assert.match(state, /claude-opus-5-5/);
+    const marker = JSON.parse(readFileSync(join(workspace, '.uroboros', 'active-run.json'), 'utf8')) as { mode: string; status: string; state_file: string };
+    assert.deepEqual([marker.mode, marker.status, marker.state_file], ['goal', 'active', '.uroboros/listings-v2/loop-state.md']);
+    assert.ok(!existsSync(join(workspace, 'src', 'migration.ts')), 'the change is what the run builds');
+    assert.ok(!existsSync(join(workspace, HARD_FEATURE_PATH, 'private-record.md')));
+    const gate = await runGate(workspace);
+    assert.deepEqual(gate, { test: true, typecheck: true, lint: true });
+  });
+});

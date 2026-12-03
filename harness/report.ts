@@ -78,17 +78,25 @@ export interface PreviousMode {
   result: ModeResult;
 }
 
+/** Per eval mode: the eval version its result records, and the one its run records. */
+const EVAL_VERSIONS: Partial<Record<Mode, { result: (m: ModeResult) => number | undefined; run: (r: RunResult) => number | undefined }>> = {
+  verify: { result: (m) => m.verifierEval?.version, run: (r) => r.verifyEvalVersion },
+  review: { result: (m) => m.reviewerEval?.version, run: (r) => r.reviewEvalVersion },
+  implement: { result: (m) => m.implementEval?.version, run: (r) => r.implementEvalVersion },
+  small: { result: (m) => m.smallEvalVersion, run: (r) => r.smallEvalVersion },
+  medium: { result: (m) => m.mediumEvalVersion, run: (r) => r.mediumEvalVersion },
+  resume: { result: (m) => m.resumeEval?.version, run: (r) => r.resumeEvalVersion },
+  parts: { result: (m) => m.partsEval?.version, run: (r) => r.partsEvalVersion },
+  models: { result: (m) => m.modelsEval?.version, run: (r) => r.modelsEvalVersion },
+  'verify-hard': { result: (m) => m.verifierEval?.version, run: (r) => r.verifyHardEvalVersion },
+  'review-hard': { result: (m) => m.reviewerEval?.version, run: (r) => r.reviewHardEvalVersion },
+  'implement-hard': { result: (m) => m.implementEval?.version, run: (r) => r.implementHardEvalVersion },
+};
+
 /** The eval version an eval mode was measured with: the one its result records, else its run's. */
 function evalVersion(run: RunResult, result: ModeResult): number | undefined {
-  if (result.mode === 'verify') return result.verifierEval?.version ?? run.verifyEvalVersion;
-  if (result.mode === 'review') return result.reviewerEval?.version ?? run.reviewEvalVersion;
-  if (result.mode === 'implement') return result.implementEval?.version ?? run.implementEvalVersion;
-  if (result.mode === 'small') return result.smallEvalVersion ?? run.smallEvalVersion;
-  if (result.mode === 'medium') return result.mediumEvalVersion ?? run.mediumEvalVersion;
-  if (result.mode === 'resume') return result.resumeEval?.version ?? run.resumeEvalVersion;
-  if (result.mode === 'parts') return result.partsEval?.version ?? run.partsEvalVersion;
-  if (result.mode === 'models') return result.modelsEval?.version ?? run.modelsEvalVersion;
-  return undefined;
+  const versions = EVAL_VERSIONS[result.mode];
+  return versions && (versions.result(result) ?? versions.run(run));
 }
 
 /**
@@ -97,15 +105,8 @@ function evalVersion(run: RunResult, result: ModeResult): number | undefined {
  * scenario version.
  */
 function sameMeasure(older: RunResult, result: ModeResult, current: RunResult): boolean {
-  if (result.mode === 'verify') return evalVersion(older, result) === current.verifyEvalVersion;
-  if (result.mode === 'review') return evalVersion(older, result) === current.reviewEvalVersion;
-  if (result.mode === 'implement') return evalVersion(older, result) === current.implementEvalVersion;
-  if (result.mode === 'small') return evalVersion(older, result) === current.smallEvalVersion;
-  if (result.mode === 'medium') return evalVersion(older, result) === current.mediumEvalVersion;
-  if (result.mode === 'resume') return evalVersion(older, result) === current.resumeEvalVersion;
-  if (result.mode === 'parts') return evalVersion(older, result) === current.partsEvalVersion;
-  if (result.mode === 'models') return evalVersion(older, result) === current.modelsEvalVersion;
-  return older.scenarioVersion === current.scenarioVersion;
+  const versions = EVAL_VERSIONS[result.mode];
+  return versions ? evalVersion(older, result) === versions.run(current) : older.scenarioVersion === current.scenarioVersion;
 }
 
 /**
@@ -169,8 +170,9 @@ function notProven(run: RunResult): string[] {
   ];
   if (measured.has('review')) items.push("What the orchestrator does after the refuter: the reviewer eval scores the reviewer's report and, from uroboros 0.29.0, which of its items survive the refuter, but it asks no question and folds nothing.");
   if (measured.has('models')) items.push("How a real user answers the model question: in the models eval the harness answers by a fixed rule (the role model's family, at an effort that is neither the mark nor the agent's frontmatter), and reads only whether the plugin asked, marked and followed it.");
+  if (measured.has('verify-hard') || measured.has('review-hard') || measured.has('implement-hard')) items.push('Other kinds of hard work: the hard evals measure one migration of stored data; a performance target, concurrency, security or money, and a refactor across modules are not measured.');
   if (measured.has('implement')) items.push('Implement speed on other features: the implement eval resumes one fixed feature whose three user stories share no file, the case parallel implementers are built for; a `tasks.md` whose stories share a file runs one implementer, as the pipeline modes show.');
-  // The implement eval runs only when asked for, so a full run does not list it.
+  // The modes that run only when asked for are not listed for a full run.
   const unmeasured = DEFAULT_MODES.filter((m) => !measured.has(m));
   if (unmeasured.length) items.push(`Modes not measured in this result: ${unmeasured.join(', ')}.`);
   return ['## Not proven by this run', '', ...items.map((i) => `- ${i}`)];
@@ -188,7 +190,7 @@ export function renderSummary(run: RunResult, previous: Map<Mode, PreviousMode>)
     `- uroboros: ${run.uroboros.requested} → ${run.uroboros.version} @ ${run.uroboros.commit.slice(0, 7)}${run.uroboros.dirty ? ' (uncommitted changes)' : ''}`,
     `- roles: ${run.profile.modelId} at \`${run.profile.effort}\` effort (the model's default) · Claude Code ${run.profile.claudeCodeVersion} · Agent SDK ${run.sdkVersion}`,
     ...(run.variant ? [`- variant: the ${run.variant.role} on ${run.variant.modelId} at \`${run.variant.effort}\` effort; every other role as above. "previous" is the role model's result.`] : []),
-    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''}${run.modelsEvalVersion ? ` · models eval: v${run.modelsEvalVersion}` : ''} · started: ${run.startedAt}`,
+    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''}${run.modelsEvalVersion ? ` · models eval: v${run.modelsEvalVersion}` : ''}${run.verifyHardEvalVersion ? ` · hard evals (verify/review/implement): v${run.verifyHardEvalVersion}/v${run.reviewHardEvalVersion}/v${run.implementHardEvalVersion}` : ''} · started: ${run.startedAt}`,
     `- compared with: ${[...byLabel].map(([label, modes]) => `${modes.join(', ')} → ${label}`).join('; ') || 'nothing yet — this is the first result'}`,
   ];
   for (const model of new Set([...previous.values()].map((p) => p.profile.modelId))) {

@@ -35,11 +35,11 @@ export interface ModeResult {
   runtime?: HiddenTestsResult;
   /** The VERIFIER-REPORTs the session received; absent when no verifier ran. */
   verifier?: VerifierScore;
-  /** `verify` mode only: detection and noise of the verifier on planted defects and a clean copy. */
+  /** `verify` and `verify-hard` modes only: detection and noise of the verifier on planted defects and a clean copy. */
   verifierEval?: VerifierEval;
-  /** `review` mode only: detection of the reviewer on planted defects, and what it reports on a clean copy. */
+  /** `review` and `review-hard` modes only: detection of the reviewer on planted defects, and what it reports on a clean copy. */
   reviewerEval?: ReviewerEval;
-  /** `implement` mode only: the implement phase's duration, cost and concurrency on a fixed feature, per variant. */
+  /** `implement` and `implement-hard` modes only: the implement phase's duration, cost and concurrency on a fixed feature, per variant. */
   implementEval?: ImplementEval;
   /** Single-flow runs (uroboros 1.0.0+): the size recorded, the subagents dispatched, where the user's text was kept. */
   flow?: FlowShape;
@@ -86,6 +86,10 @@ export interface RunResult {
   partsEvalVersion?: number;
   /** The models eval version (`models` mode), compared apart from the scenario version. */
   modelsEvalVersion?: number;
+  /** The hard evals' versions (`verify-hard`, `review-hard`, `implement-hard`), each compared apart. */
+  verifyHardEvalVersion?: number;
+  reviewHardEvalVersion?: number;
+  implementHardEvalVersion?: number;
   uroboros: Omit<UroborosSource, 'dir'>;
   profile: RoleProfile;
   /** Set when one role ran on another model and effort: the result is that variant's, stored under the version's `variants/`. */

@@ -9,8 +9,9 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
-import { JUDGE_MODEL, REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR } from './config.ts';
+import { JUDGE_MODEL, REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
+import { decisionLog, type FixedFeature } from './fixed-feature.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
@@ -68,6 +69,9 @@ export interface RunTrees {
   /** From 1.0.0: the private record of what the user typed, inside .git, which step B passes as `PRIVATE_RECORD`. */
   privateRecord?: string;
 }
+
+/** The pause-listing feature as the measured version sees it. */
+export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false });
 
 export interface ReviewCase {
   name: string;
@@ -169,8 +173,22 @@ export async function prepareWorkspace(c: ReviewCase, version: string): Promise<
   buildReviewCase(workspace, c);
   const round = await snapshot(workspace);
   const runDiff = await writeRunDiff(workspace, base, round);
+  const statePath = join(workspace, featurePath(version), 'loop-state.md');
+  recordRound(statePath, version, base, round, RED_FIRST);
+  if (!atLeast(version, JUDGING_FROM)) return { workspace, trees: { base, round, runDiff } };
+  const reviewRules = c.rules ? await writeReviewRules(workspace, base) : undefined;
+  recordJudging(statePath, version, reviewRules, privateRecord);
+  return { workspace, trees: { base, round, runDiff, reviewRules, privateRecord } };
+}
+
+/**
+ * What the orchestrator records in the state file once implement's first round is built (0.17.0+): both trees, the green
+ * gate baseline, the implementer's empty `gate_touched`, and the later sections the measured version adds. `redFirst` is
+ * the `### Red first` section, which names the feature's own test file.
+ */
+export function recordRound(statePath: string, version: string, base: string, round: string, redFirst: string): void {
   appendFileSync(
-    join(workspace, featurePath(version), 'loop-state.md'),
+    statePath,
     `- BASE TREE: ${base}
 - GATE BASELINE: ${base} — pass
 - ROUND TREE 1: ${round}
@@ -178,15 +196,13 @@ export async function prepareWorkspace(c: ReviewCase, version: string): Promise<
 ### Gate touched
 
 - round 1: none
-${atLeast(version, SURFACES_FROM) ? `\n### Shared code touched\n\n- round 1: none\n${goalForm(version) ? '' : `\n${SURFACES}\n`}` : ''}${atLeast(version, RED_FIRST_FROM) ? RED_FIRST : ''}${atLeast(version, WAVES_FROM) ? (goalForm(version) ? WAVES_GOAL : WAVES) : ''}${atLeast(version, UNREQUESTED_FROM) ? UNREQUESTED : ''}`,
+${atLeast(version, SURFACES_FROM) ? `\n### Shared code touched\n\n- round 1: none\n${goalForm(version) ? '' : `\n${SURFACES}\n`}` : ''}${atLeast(version, RED_FIRST_FROM) ? redFirst : ''}${atLeast(version, WAVES_FROM) ? (goalForm(version) ? WAVES_GOAL : WAVES) : ''}${atLeast(version, UNREQUESTED_FROM) ? UNREQUESTED : ''}`,
   );
-  if (!atLeast(version, JUDGING_FROM)) return { workspace, trees: { base, round, runDiff } };
-  const reviewRules = c.rules ? await writeReviewRules(workspace, base) : undefined;
-  appendFileSync(
-    join(workspace, featurePath(version), 'loop-state.md'),
-    `\n${goalForm(version) ? JUDGING_SOURCES_GOAL : JUDGING_SOURCES}\n- REVIEW RULES: ${reviewRules ? 'REVIEW.md' : 'none'}\n${privateRecord ? `- PRIVATE RECORD: ${privateRecord}\n` : ''}`,
-  );
-  return { workspace, trees: { base, round, runDiff, reviewRules, privateRecord } };
+}
+
+/** From 0.31.0: the judging sources, the review rules and, from 1.0.0, the private record, as the state file records them. */
+export function recordJudging(statePath: string, version: string, reviewRules: string | undefined, privateRecord: string | undefined): void {
+  appendFileSync(statePath, `\n${goalForm(version) ? JUDGING_SOURCES_GOAL : JUDGING_SOURCES}\n- REVIEW RULES: ${reviewRules ? 'REVIEW.md' : 'none'}\n${privateRecord ? `- PRIVATE RECORD: ${privateRecord}\n` : ''}`);
 }
 
 /** The root `REVIEW.md` as the base tree holds it, under its path, where the plugin writes it (implement protocol, Review rules). */
@@ -225,12 +241,6 @@ export function reviewerGuide(pluginDir: string, modelId: string, role = 'Review
   return undefined;
 }
 
-/** The DECISION LOG lines of the fixed state file, so the prompt and the file say the same. */
-function decisionLog(version: string): string {
-  const state = readFileSync(join(featureSource(version), 'loop-state.md'), 'utf8');
-  return lines(state).filter((line) => /^- D\d+ /.test(line)).join('\n');
-}
-
 function gateLine(gate: GateResult): string {
   const failing = (['test', 'typecheck', 'lint'] as const).filter((k) => !gate[k]);
   return failing.length ? `FAIL — ${failing.map((k) => `npm run ${k}`).join(', ')}` : 'pass — `npm test`, `npm run typecheck`, `npm run lint`';
@@ -252,12 +262,15 @@ export interface StepBInput {
   reviewRules?: string;
   /** From 1.0.0: the private record's path. */
   privateRecord?: string;
+  /** The fixed feature; the pause-listing one when absent. */
+  feature?: FixedFeature;
 }
 
 /** The inputs step B passes after its `ROUND` line, which step C's refuter receives too (all but ROUND, FOLDS and the instruction line). */
 function sharedInputs(input: StepBInput): string[] {
-  const feature = join(input.workspace, featurePath(input.version));
-  // Step B of the loop protocol (uroboros 1.0.0+): the state file with the private record, goal.md, then what implement adds.
+  const fixed = input.feature ?? pauseFeature(input.version);
+  const feature = join(input.workspace, fixed.path);
+  // Step B of the loop protocol (uroboros 1.0.0+): the state file with the private record, goal.md (and a large run's plan.md), then what implement adds.
   if (goalForm(input.version)) {
     if (!input.privateRecord) throw new Error(`step B of ${input.version} passes PRIVATE_RECORD`);
     return [
@@ -265,8 +278,9 @@ function sharedInputs(input: StepBInput): string[] {
       `STATE_FILE: ${join(feature, 'loop-state.md')}`,
       `PRIVATE_RECORD: ${input.privateRecord}`,
       `GOAL_FILE: ${join(feature, 'goal.md')}`,
+      ...(fixed.plan ? [`PLAN_FILE: ${join(feature, 'plan.md')}`] : []),
       'DECISION LOG:',
-      decisionLog(input.version),
+      decisionLog(fixed.stateSource),
       `RUN_DIFF: ${input.runDiff}`,
       'DIFF STAT:',
       input.diffStat,
@@ -285,7 +299,7 @@ function sharedInputs(input: StepBInput): string[] {
     'DIFF STAT:',
     input.diffStat,
     'DECISION LOG:',
-    decisionLog(input.version),
+    decisionLog(fixed.stateSource),
     `GATE RESULT: ${gateLine(input.gate)}`,
     ...(input.reviewRules && atLeast(input.version, JUDGING_FROM) ? [`REVIEW_RULES: ${input.reviewRules}`] : []),
   ];
@@ -434,47 +448,74 @@ async function treeState(workspace: string): Promise<string> {
   return hash.digest('hex');
 }
 
-interface ReviewModeRequest {
+export interface ReviewModeRequest {
   runDir: string;
   pluginDir: string;
   version: string;
   profile: RoleProfile;
-  /** A variant's reviewer, and the refuter that follows it; without it both run on the role model. */
+  /** A variant's reviewer, and the refuter that follows it unless `refuter` is set; without it both run on the role model. */
   reviewer?: RoleProfile;
+  /** A variant's refuter, with the reviewer on the role model (`--refuter=`); without it the refuter follows the reviewer. */
+  refuter?: RoleProfile;
   oracle: Oracle;
   /** Pilot only: run just these cases. */
   cases?: string[];
 }
 
-/** Runs every case `REVIEW_EVAL_RUNS` times, sequentially, and scores the mode. */
-export async function runReviewMode(req: ReviewModeRequest): Promise<ModeResult> {
+/** One reviewer eval: its mode, version, cases, how a case's workspace is laid out, and where its fixed feature sits. */
+export interface ReviewSuite {
+  mode: Mode;
+  evalVersion: number;
+  /** Why the eval does not apply to this uroboros version, or undefined when it does. */
+  notApplicable(version: string): string | undefined;
+  cases(): ReviewCase[];
+  prepare(c: ReviewCase, version: string): Promise<{ workspace: string; trees?: RunTrees }>;
+  /** The fixed feature as the measured version sees it. */
+  feature(version: string): FixedFeature;
+}
+
+/** The reviewer eval on the pause-listing feature (`review` mode). */
+export const PAUSE_REVIEW: ReviewSuite = {
+  mode: 'review',
+  evalVersion: REVIEW_EVAL_VERSION,
+  notApplicable: (version) => (atLeast(version, FIRST_VERSION) ? undefined : `the reviewer eval reproduces step B from uroboros ${FIRST_VERSION}`),
+  cases: readReviewCases,
+  prepare: prepareWorkspace,
+  feature: pauseFeature,
+};
+
+/** Runs the `review` mode. */
+export const runReviewMode = (req: ReviewModeRequest): Promise<ModeResult> => runReviewerEval(PAUSE_REVIEW, req);
+
+/** Runs every case of a reviewer eval `REVIEW_EVAL_RUNS` times, sequentially, and scores the mode. */
+export async function runReviewerEval(suite: ReviewSuite, req: ReviewModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
-  const base = { mode: 'review' as const, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
-  if (!atLeast(req.version, FIRST_VERSION)) {
-    return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable: `the reviewer eval reproduces step B from uroboros ${FIRST_VERSION}` };
-  }
+  const base = { mode: suite.mode, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
+  const notApplicable = suite.notApplicable(req.version);
+  if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
   const askedBefore = req.oracle.asked;
   const usage: Record<string, ModelUsage>[] = [];
   const failures: string[] = [];
-  const evaluation: ReviewerEval = { version: REVIEW_EVAL_VERSION, cases: [] };
+  const evaluation: ReviewerEval = { version: suite.evalVersion, cases: [] };
   // The session that dispatches stays on the role model; only the dispatched reviewer and refuter follow a variant.
   const reviewer = req.reviewer ?? req.profile;
+  const refuterProfile = req.refuter ?? reviewer;
   const guide = reviewerGuide(req.pluginDir, reviewer.modelId);
-  const refuterGuide = reviewerGuide(req.pluginDir, reviewer.modelId, 'Refuter');
+  const refuterGuide = reviewerGuide(req.pluginDir, refuterProfile.modelId, 'Refuter');
   let costUsd = 0;
   let judgeCostUsd = 0;
   let durationMs = 0;
   let aborted: string | undefined;
 
-  for (const c of readReviewCases().filter((x) => !req.cases || req.cases.includes(x.name))) {
+  for (const c of suite.cases().filter((x) => !req.cases || req.cases.includes(x.name))) {
     const entry = { name: c.name, planted: c.defect !== null, runs: [] as ReviewRun[] };
     evaluation.cases.push(entry);
     for (let i = 1; i <= REVIEW_EVAL_RUNS && !aborted; i++) {
-      const { workspace, trees } = await prepareWorkspace(c, req.version);
-      const dir = join(req.runDir, 'review', `${c.name}-${i}`);
+      const { workspace, trees } = await suite.prepare(c, req.version);
+      const dir = join(req.runDir, suite.mode, `${c.name}-${i}`);
       mkdirSync(dir, { recursive: true });
-      console.log(`[review] ${c.name} ${i}/${REVIEW_EVAL_RUNS} in ${workspace}`);
+      console.log(`[${suite.mode}] ${c.name} ${i}/${REVIEW_EVAL_RUNS} in ${workspace}`);
       const gate = await runGate(workspace);
       const input: StepBInput = {
         workspace,
@@ -488,10 +529,11 @@ export async function runReviewMode(req: ReviewModeRequest): Promise<ModeResult>
         runDiff: trees?.runDiff,
         reviewRules: trees?.reviewRules,
         privateRecord: trees?.privateRecord,
+        feature: suite.feature(req.version),
       };
       const before = await treeState(workspace);
       const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({ mode: 'review', cwd: workspace, prompt: stepBPrompt(input), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath });
+      const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: stepBPrompt(input), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath });
       costUsd += session.costUsd;
       durationMs += session.durationMs;
       usage.push(session.modelUsage);
@@ -523,7 +565,7 @@ export async function runReviewMode(req: ReviewModeRequest): Promise<ModeResult>
         run.refuterReported = true;
         if (sent.length) {
           const refuterTranscript = join(dir, 'refuter-transcript.jsonl');
-          const refuter = await runSession({ mode: 'review', cwd: workspace, prompt: refuterPrompt(input, sent, refuterGuide), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: refuterTranscript });
+          const refuter = await runSession({ mode: suite.mode, cwd: workspace, prompt: refuterPrompt({ ...input, profile: refuterProfile }, sent, refuterGuide), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: refuterTranscript });
           costUsd += refuter.costUsd;
           durationMs += refuter.durationMs;
           run.costUsd += refuter.costUsd;

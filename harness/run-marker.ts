@@ -22,14 +22,31 @@ export function markerProblem(text: string, version: string): string | undefined
   }
 }
 
+/** The fields of the marker the evals read. */
+export interface MarkerFields {
+  status?: string;
+  session_id?: string;
+}
+
+const markerPath = (workspace: string): string => join(workspace, '.uroboros', 'active-run.json');
+/** Parses a marker `markerProblem` accepts: one leading byte-order mark is only there when the version's hooks drop it. */
+const parseMarker = (text: string): MarkerFields => JSON.parse(text.startsWith(BOM) ? text.slice(1) : text) as MarkerFields;
+
 export function readRunMarker(workspace: string, version: string): MarkerRead {
-  const path = join(workspace, '.uroboros', 'active-run.json');
+  const path = markerPath(workspace);
   if (!existsSync(path)) return { found: false };
   const text = readFileSync(path, 'utf8');
   const problem = markerProblem(text, version);
   if (problem) return { found: true, unreadable: problem };
-  const bom = text.startsWith(BOM);
-  return { found: true, status: (JSON.parse(bom ? text.slice(1) : text) as { status?: string }).status, bom };
+  return { found: true, status: parseMarker(text).status, bom: text.startsWith(BOM) };
+}
+
+/** The marker's fields as the version's hooks read them; undefined when there is no marker or those hooks cannot read it. */
+export function markerFields(workspace: string, version: string): MarkerFields | undefined {
+  const path = markerPath(workspace);
+  if (!existsSync(path)) return undefined;
+  const text = readFileSync(path, 'utf8');
+  return markerProblem(text, version) ? undefined : parseMarker(text);
 }
 
 export interface MarkerRows {

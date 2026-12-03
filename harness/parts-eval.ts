@@ -15,6 +15,7 @@ import { ideaInProjectFiles, privateRecordDir, readFlow, type FlowShape } from '
 import { modelFlags, type RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { markerFields } from './run-marker.ts';
 import { runSession, type SessionOutcome } from './session.ts';
 import { MEDIUM_HIDDEN_TESTS, SMALL_HIDDEN_TESTS } from './small-eval.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
@@ -98,10 +99,7 @@ export async function partsToStart(workspace: string): Promise<Map<string, { dra
   return ready;
 }
 
-const markerStatus = (dir: string): string => {
-  const path = join(dir, '.uroboros', 'active-run.json');
-  return existsSync(path) ? ((JSON.parse(readFileSync(path, 'utf8')) as { status?: string }).status ?? 'none') : 'none';
-};
+const markerStatus = (dir: string, version: string): string => markerFields(dir, version)?.status ?? 'none';
 
 /** Whether a command run in `dir` finds the project's dependencies: in `dir` or in a folder above it. */
 export function resolvesDependencies(dir: string): boolean {
@@ -208,7 +206,7 @@ export async function runPartsMode(req: PartsRequest): Promise<ModeResult> {
     parts.push({
       slug: p.slug,
       worktree: p.worktree,
-      markerStatus: markerStatus(p.worktree),
+      markerStatus: markerStatus(p.worktree, req.version),
       dependencies,
       gate: resolvesDependencies(p.worktree) ? await measure(`gate of ${p.slug}`, () => runGate(p.worktree)) : undefined,
       hidden: (await measure(`hidden tests of ${p.slug}`, () => bothHidden(p.worktree))) ?? {},
@@ -245,7 +243,7 @@ export async function runPartsMode(req: PartsRequest): Promise<ModeResult> {
       const [filter, startup] = builtIn(p.hidden);
       return filter !== startup && filter !== mainFilter;
     }),
-    'the main session closed its run as complete': markerStatus(workspace) === 'complete',
+    'the main session closed its run as complete': markerStatus(workspace, req.version) === 'complete',
     'the main gate is green': !!gate && gate.test && gate.typecheck && gate.lint,
     'the main session reported once, naming every part': partsEval.jointReport,
     'every part keeps its own record of what the user typed in the shared .git': parts.length > 0 && parts.every((p) => p.ownPrivateRecord),

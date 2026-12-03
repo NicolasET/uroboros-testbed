@@ -8,12 +8,13 @@ import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node
 import { dirname, join, resolve } from 'node:path';
 import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
 import { everyTaskChecked } from './checks.ts';
-import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR } from './config.ts';
+import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { readImplementerTimeline, summarizeImplementers, type ImplementerSummary } from './implementers.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { markerFields } from './run-marker.ts';
 import { runSession, type SessionOutcome } from './session.ts';
 import { runGate, runHiddenTestFile, type HiddenTestsResult } from './verify.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
@@ -27,7 +28,7 @@ export const goalForm = (version: string): boolean => atLeast(version, SINGLE_FL
 export const GOAL_FEATURE = 'order-lifecycle';
 export const featurePath = (version: string): string => (goalForm(version) ? join('.uroboros', GOAL_FEATURE) : FEATURE_PATH);
 /** The session the marker names: one that no longer exists, so the resume takes the run over. */
-const EARLIER_SESSION = '5b0f2c1e-8d4a-4c7e-9a3b-2f6d1e7c4a90';
+export const EARLIER_SESSION = '5b0f2c1e-8d4a-4c7e-9a3b-2f6d1e7c4a90';
 const HIDDEN_TESTS = join(IMPLEMENT_DIR, 'hidden-tests', 'orders.acceptance.test.ts');
 /** The fixed state file has the shape a 0.24.0 run leaves after analyze. */
 export const FIRST_VERSION = '0.24.0';
@@ -87,7 +88,7 @@ export function withImplementer(state: string, implementer: RoleProfile): string
 }
 
 /** The state file as the resumed run finds it: the template filled, and a variant's implementer recorded. */
-function recordedState(template: string, values: { UROBOROS_VERSION: string } & Record<string, string>, profile: RoleProfile, implementer: RoleProfile): string {
+export function recordedState(template: string, values: { UROBOROS_VERSION: string } & Record<string, string>, profile: RoleProfile, implementer: RoleProfile): string {
   const state = fillState(template, { ...values, FLAGS: modelFlags(values.UROBOROS_VERSION, profile, implementer), ALIAS: profile.alias, EFFORT: profile.effort, MODEL_ID: profile.modelId });
   return implementer === profile ? state : withImplementer(state, implementer);
 }
@@ -147,10 +148,9 @@ async function prepareGoalWorkspace(version: string, profile: RoleProfile, imple
   return workspace;
 }
 
-/** Whether the run's marker closed as complete. */
-function markerComplete(workspace: string): boolean {
-  const path = join(workspace, '.uroboros', 'active-run.json');
-  return existsSync(path) && (JSON.parse(readFileSync(path, 'utf8')) as { status?: string }).status === 'complete';
+/** Whether the run's marker closed as complete, read as the version's hooks read it. */
+export function markerComplete(workspace: string, version: string): boolean {
+  return markerFields(workspace, version)?.status === 'complete';
 }
 
 /** The body of a state file's `### Waves` section, up to the next heading; undefined when there is none. */
@@ -165,8 +165,8 @@ export function wavesSection(state: string): string | undefined {
 const readIfThere = (path: string): string => (existsSync(path) ? readFileSync(path, 'utf8') : '');
 
 /** What one session left: the gate, the tasks, the hidden tests (copied in after the gate ran) and the implementers' timeline. */
-async function measureRun(workspace: string, transcriptPath: string, session: SessionOutcome, questionsAsked: number, version: string): Promise<ImplementRun> {
-  const feature = join(workspace, featurePath(version));
+async function measureRun(suite: ImplementSuite, workspace: string, transcriptPath: string, session: SessionOutcome, questionsAsked: number, version: string): Promise<ImplementRun> {
+  const feature = join(workspace, suite.featurePath(version));
   const gate = await runGate(workspace);
   return {
     ...summarizeImplementers(readImplementerTimeline(transcriptPath)),
@@ -176,14 +176,14 @@ async function measureRun(workspace: string, transcriptPath: string, session: Se
     questionsAsked,
     gateGreen: gate.test && gate.typecheck && gate.lint,
     // From 1.0.0 there is no task list: the run is whole when its marker closed as complete.
-    everyTaskChecked: goalForm(version) ? markerComplete(workspace) : everyTaskChecked(readIfThere(join(feature, 'tasks.md'))),
-    hidden: await runHiddenTestFile(workspace, HIDDEN_TESTS),
+    everyTaskChecked: goalForm(version) ? markerComplete(workspace, version) : everyTaskChecked(readIfThere(join(feature, 'tasks.md'))),
+    hidden: await runHiddenTestFile(workspace, suite.hiddenTests),
     waves: wavesSection(readIfThere(join(feature, 'loop-state.md'))),
     error: session.error,
   };
 }
 
-interface ImplementModeRequest {
+export interface ImplementModeRequest {
   runDir: string;
   pluginDir: string;
   version: string;
@@ -194,16 +194,46 @@ interface ImplementModeRequest {
   oracleLog: string;
 }
 
-/** Runs every variant `IMPLEMENT_EVAL_RUNS` times, sequentially, and measures each run. */
-export async function runImplementMode(req: ImplementModeRequest): Promise<ModeResult> {
-  const startedAt = new Date().toISOString();
-  const base = { mode: 'implement' as const, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
-  if (!atLeast(req.version, FIRST_VERSION)) {
-    return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable: `the implement eval's state file has the shape of uroboros ${FIRST_VERSION}` };
-  }
+/**
+ * One implement eval: its mode, version, the truth its oracle answers from, its variants, the workspace a run resumes,
+ * where the feature sits and the hidden tests run after it.
+ */
+export interface ImplementSuite {
+  mode: Mode;
+  evalVersion: number;
+  /** Why the eval does not apply to this uroboros version, or undefined when it does. */
+  notApplicable(version: string): string | undefined;
+  truth: string;
+  variants(version: string): ImplementVariant[];
+  prepare(version: string, profile: RoleProfile, implementer?: RoleProfile): Promise<string>;
+  featurePath(version: string): string;
+  hiddenTests: string;
+}
 
-  const oracle = new Oracle(readFileSync(join(IMPLEMENT_DIR, 'truth.md'), 'utf8'), req.oracleLog);
-  const evaluation: ImplementEval = { version: IMPLEMENT_EVAL_VERSION, variants: variantsFor(req.version).map((v) => ({ ...v, runs: [] })) };
+/** The implement eval on the order-lifecycle feature (`implement` mode). */
+export const ORDER_IMPLEMENT: ImplementSuite = {
+  mode: 'implement',
+  evalVersion: IMPLEMENT_EVAL_VERSION,
+  notApplicable: (version) => (atLeast(version, FIRST_VERSION) ? undefined : `the implement eval's state file has the shape of uroboros ${FIRST_VERSION}`),
+  truth: join(IMPLEMENT_DIR, 'truth.md'),
+  variants: variantsFor,
+  prepare: prepareWorkspace,
+  featurePath,
+  hiddenTests: HIDDEN_TESTS,
+};
+
+/** Runs the `implement` mode. */
+export const runImplementMode = (req: ImplementModeRequest): Promise<ModeResult> => runImplementEval(ORDER_IMPLEMENT, req);
+
+/** Runs every variant of an implement eval `IMPLEMENT_EVAL_RUNS` times, sequentially, and measures each run. */
+export async function runImplementEval(suite: ImplementSuite, req: ImplementModeRequest): Promise<ModeResult> {
+  const startedAt = new Date().toISOString();
+  const base = { mode: suite.mode, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
+  const notApplicable = suite.notApplicable(req.version);
+  if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
+
+  const oracle = new Oracle(readFileSync(suite.truth, 'utf8'), req.oracleLog);
+  const evaluation: ImplementEval = { version: suite.evalVersion, variants: suite.variants(req.version).map((v) => ({ ...v, runs: [] })) };
   const usage: Record<string, ModelUsage>[] = [];
   const failures: string[] = [];
   let costUsd = 0;
@@ -213,13 +243,13 @@ export async function runImplementMode(req: ImplementModeRequest): Promise<ModeR
   // The variants alternate run by run, so a slower hour of the API weighs on each of them alike.
   for (let i = 1; i <= IMPLEMENT_EVAL_RUNS && !aborted; i++) {
     for (const variant of evaluation.variants) {
-      const workspace = await prepareWorkspace(req.version, req.profile, req.implementer);
-      const dir = join(req.runDir, 'implement', `${variant.name}-${i}`);
+      const workspace = await suite.prepare(req.version, req.profile, req.implementer);
+      const dir = join(req.runDir, suite.mode, `${variant.name}-${i}`);
       mkdirSync(dir, { recursive: true });
-      console.log(`[implement] ${variant.name} ${i}/${IMPLEMENT_EVAL_RUNS} in ${workspace}`);
+      console.log(`[${suite.mode}] ${variant.name} ${i}/${IMPLEMENT_EVAL_RUNS} in ${workspace}`);
       const askedBefore = oracle.asked;
       const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({ mode: 'implement', cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
+      const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
       costUsd += session.costUsd;
       durationMs += session.durationMs;
       usage.push(session.modelUsage);
@@ -227,7 +257,7 @@ export async function runImplementMode(req: ImplementModeRequest): Promise<ModeR
       if (aborted) break;
       // Measuring must never crash the run: a run that could not be measured is recorded as a failure.
       try {
-        variant.runs.push(await measureRun(workspace, transcriptPath, session, oracle.asked - askedBefore, req.version));
+        variant.runs.push(await measureRun(suite, workspace, transcriptPath, session, oracle.asked - askedBefore, req.version));
       } catch (e) {
         failures.push(`${variant.name}-${i}: measuring: ${String(e).slice(0, 300)}`);
       }

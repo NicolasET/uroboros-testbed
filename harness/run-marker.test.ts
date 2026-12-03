@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { checkEndToEnd } from './checks.ts';
-import { BOM_NOTE, markerRows, readRunMarker } from './run-marker.ts';
+import { markerComplete } from './implement-eval.ts';
+import { BOM_NOTE, markerFields, markerRows, readRunMarker } from './run-marker.ts';
 
 const MARKER = '{"mode": "goal", "status": "complete", "session_id": "s"}';
 const UNREADABLE = 'marker readable as the hooks read it (not: a byte-order mark (U+FEFF) before the JSON)';
@@ -42,6 +43,17 @@ describe('the run marker', () => {
     assert.deepEqual(readRunMarker(dir, '1.3.0'), { found: true, status: 'complete', bom: true });
     assert.deepEqual(markerRows(dir, '1.3.0'), { check: ['marker closed as complete', true], note: [BOM_NOTE, false] });
     assert.deepEqual(readRunMarker(workspace(`﻿﻿${MARKER}`), '1.3.0'), { found: true, unreadable: 'a byte-order mark (U+FEFF) before the JSON' }, 'the hooks drop one mark only');
+  });
+
+  it("gives the evals the marker's fields as the hooks read them, and closes the implement eval's run on a marked marker from 1.3.0", () => {
+    const marked = workspace(`﻿${MARKER}`);
+    assert.deepEqual(markerFields(marked, '1.3.0'), { mode: 'goal', status: 'complete', session_id: 's' });
+    assert.equal(markerComplete(marked, '1.3.0'), true);
+    assert.equal(markerFields(marked, '1.2.0'), undefined, 'before 1.3.0 the hooks cannot read it');
+    assert.equal(markerComplete(marked, '1.2.0'), false);
+    assert.equal(markerFields(workspace(), '1.3.0'), undefined);
+    assert.equal(markerFields(workspace('{"status": '), '1.3.0'), undefined);
+    assert.equal(markerComplete(workspace(MARKER), '1.2.0'), true);
   });
 
   it('runs the end-to-end checks past an unreadable marker, and never counts the note', async () => {

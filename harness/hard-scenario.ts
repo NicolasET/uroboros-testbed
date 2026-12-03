@@ -1,0 +1,77 @@
+// The hard evals' scenario (`scenario/hard/`): an earlier feature keeps the listings in `data/listings.csv` (v1), and the
+// feature migrates them to JSON Lines (v2) without losing a record. The three hard evals share how a workspace is laid
+// out: the fixture, then the earlier feature committed on top (`data/` holds the stored listings and is ignored by git,
+// as a real project's data is), then — for the reviewer and the verifier — the reference migration with a planted defect.
+import { cpSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { SCENARIO_DIR, type Mode } from './config.ts';
+import { execOrThrow } from './exec.ts';
+import type { FixedFeature } from './fixed-feature.ts';
+import { atLeast } from './versions.ts';
+import { createWorkspace } from './workspace.ts';
+
+export const HARD_DIR = join(SCENARIO_DIR, 'hard');
+export const HARD_FEATURE = 'listings-v2';
+export const HARD_FEATURE_PATH = join('.uroboros', HARD_FEATURE);
+export const HARD_HIDDEN_TESTS = join(HARD_DIR, 'hidden-tests', 'migration.acceptance.test.ts');
+/** The project's own test file for the migration, which the reference adds. */
+export const HARD_TEST_FILE = 'test/migration.test.ts';
+/** The hard evals reproduce the dispatches of this uroboros version and later; earlier versions record them as not applicable. */
+export const HARD_FROM = '1.3.0';
+
+export const hardNotApplicable = (version: string): string | undefined =>
+  atLeast(version, HARD_FROM) ? undefined : `the hard evals reproduce the dispatches of uroboros ${HARD_FROM} and later`;
+
+/** One case of the hard reviewer and verifier evals: the reference migration with one planted defect, or the clean copy. */
+export interface HardCase {
+  name: string;
+  /** Directory under `scenario/hard/` copied over the reference; null for the clean copy. */
+  overlay: string | null;
+  /** The acceptance criteria (`AC-<n>`) the defect can break in some order of steps its text allows: a verifier `fail` on one is a catch. */
+  expectFail: string[];
+  /** The planted defect in plain words, for the reviewer eval's judge; null for the clean copy. */
+  defect: string | null;
+}
+
+export function readHardCases(): HardCase[] {
+  return JSON.parse(readFileSync(join(HARD_DIR, 'cases.json'), 'utf8')) as HardCase[];
+}
+
+/** Which run's state file the workspace carries: before the build rounds, after the first round's build, or after its review. */
+export type HardStage = 'implement' | 'review' | 'verify';
+
+/** The fixed feature as a dispatch names it: goal.md and plan.md under `.uroboros/listings-v2/`, with the stage's state file. */
+export const hardFeature = (stage: HardStage): FixedFeature => ({ path: HARD_FEATURE_PATH, stateSource: join(HARD_DIR, 'feature-goal', 'state', `${stage}.md`), plan: true });
+
+/** A fresh workspace: the fixture committed, then the earlier feature committed on top, its stored data left in place and ignored. */
+export async function createHardBase(mode: Mode): Promise<string> {
+  const workspace = await createWorkspace(mode);
+  cpSync(join(HARD_DIR, 'base'), workspace, { recursive: true });
+  await execOrThrow('git', ['add', '-A'], workspace);
+  await execOrThrow('git', ['commit', '--quiet', '-m', 'persist-listings-v1'], workspace);
+  return workspace;
+}
+
+/** Lays the change over the earlier feature: the reference migration, then the case's defect. */
+export function layChange(workspace: string, c: Pick<HardCase, 'overlay'>): void {
+  cpSync(join(HARD_DIR, 'reference'), workspace, { recursive: true });
+  if (c.overlay) cpSync(join(HARD_DIR, c.overlay), workspace, { recursive: true });
+}
+
+/** goal.md, plan.md and the stage's state file, under the feature's directory. */
+export function copyHardFeature(workspace: string, stage: HardStage): string {
+  const feature = join(workspace, HARD_FEATURE_PATH);
+  mkdirSync(feature, { recursive: true });
+  for (const file of ['goal.md', 'plan.md']) cpSync(join(HARD_DIR, 'feature-goal', file), join(feature, file));
+  cpSync(hardFeature(stage).stateSource, join(feature, 'loop-state.md'));
+  return feature;
+}
+
+/** What the user typed, written where the plugin keeps it — inside .git, never in the working tree — and its path. */
+export async function writeHardPrivateRecord(workspace: string): Promise<string> {
+  const common = resolve(workspace, (await execOrThrow('git', ['rev-parse', '--git-common-dir'], workspace)).trim());
+  const target = join(common, 'uroboros', 'private', `${HARD_FEATURE}.md`);
+  mkdirSync(dirname(target), { recursive: true });
+  cpSync(join(HARD_DIR, 'feature-goal', 'private-record.md'), target);
+  return target;
+}
