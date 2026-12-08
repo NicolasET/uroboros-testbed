@@ -65,6 +65,20 @@ export interface ModeResult {
   error?: string;
   /** Set when the account's usage or rate limit cut the mode short: its numbers measure nothing, re-run it. */
   aborted?: string;
+  /** Runs of this mode replaced by a pilot's (`npm run splice`): what, from which run, and why. */
+  replaced?: Replacement[];
+}
+
+/** One replacement `npm run splice` made in a stored mode: an eval case's runs, or one run of an implement variant. */
+export interface Replacement {
+  /** `case clean` (every run of that case), or `run default-2` (one run of that implement variant). */
+  what: string;
+  /** The pilot's run directory, whose `pilot-result` replaced it. */
+  from: string;
+  why: string;
+  at: string;
+  /** The mode's oracle and judge cost and questions keep the replaced runs' share: the oracle log keeps no cost per call. */
+  harnessKept: boolean;
 }
 
 export interface RunResult {

@@ -142,7 +142,7 @@ function modeTable(mode: Mode, current: ModeResult, previous?: ModeResult): stri
   if (current.aborted) {
     return [`### ${mode}`, '', `ABORTED — not measured (${current.aborted.slice(0, 160)}). Re-run this mode with \`--modes ${mode}\`.`].join('\n');
   }
-  if (current.implementEval) return [`### ${mode}`, '', ...implementSection(current, previous), ...(current.error ? ['', `Error: \`${current.error}\``] : [])].join('\n');
+  if (current.implementEval) return [`### ${mode}`, '', ...implementSection(current, previous), ...(current.error ? ['', `Error: \`${current.error}\``] : []), ...replacedLines(current)].join('\n');
   if (current.modelsEval) return [`### ${mode}`, '', ...modelsSection(current, previous)].join('\n');
   const lines = [`### ${mode}`, '', `| | ${previous ? 'previous | ' : ''}this run |`, `|---|${previous ? '---|' : ''}---|`];
   for (const [name, show] of ROWS) lines.push(`| ${name} | ${previous ? `${show(previous)} | ` : ''}${show(current)} |`);
@@ -157,7 +157,14 @@ function modeTable(mode: Mode, current: ModeResult, previous?: ModeResult): stri
   if (current.earlier?.kept?.reasked) lines.push('', `Earlier decision asked again: ${current.earlier.kept.evidence.replace(/\s+/g, ' ')}`);
   if (current.earlier?.idk?.lists.length) lines.push('', `Lists answered "No sé": ${current.earlier.idk.lists.join(' · ')}`);
   if (current.error) lines.push('', `Error: \`${current.error}\``);
+  lines.push(...replacedLines(current));
   return lines.join('\n');
+}
+
+/** What `npm run splice` replaced in the mode, one line each; nothing when it replaced nothing. */
+function replacedLines(current: ModeResult): string[] {
+  if (!current.replaced?.length) return [];
+  return ['', 'Replaced by a pilot:', '', ...current.replaced.map((r) => `- ${r.what} — from \`${r.from}\` (${r.at}): ${r.why}${r.harnessKept ? ' The oracle and judge cost keeps the replaced runs’ share.' : ''}`)];
 }
 
 /** What no result of this testbed proves, plus what this result left unmeasured. */

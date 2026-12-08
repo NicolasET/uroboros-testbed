@@ -228,6 +228,17 @@ export const ORDER_IMPLEMENT: ImplementSuite = {
 /** Runs the `implement` mode. */
 export const runImplementMode = (req: ImplementModeRequest): Promise<ModeResult> => runImplementEval(ORDER_IMPLEMENT, req);
 
+/** The implement eval's end-to-end checks over its measured runs, `expected` of them planned. */
+export function implementChecks(runs: ImplementRun[], expected: number, version: string): Record<string, boolean> {
+  return {
+    'every run measured': runs.length === expected,
+    'an implementer ran in every run': runs.every((r) => r.dispatches > 0),
+    'gate green in every run': runs.every((r) => r.gateGreen),
+    [goalForm(version) ? 'the marker closed as complete in every run' : 'every task checked in every run']: runs.every((r) => r.everyTaskChecked),
+    'no session error': runs.every((r) => !r.error),
+  };
+}
+
 /** Runs every variant of an implement eval `IMPLEMENT_EVAL_RUNS` times (a pilot: the named variants once), sequentially, and measures each run. */
 export async function runImplementEval(suite: ImplementSuite, req: ImplementModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
@@ -272,13 +283,7 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   const runs = evaluation.variants.flatMap((v) => v.runs);
   const merged: Record<string, ModelUsage> = {};
   usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = {
-    'every run measured': runs.length === plan.runs * evaluation.variants.length,
-    'an implementer ran in every run': runs.every((r) => r.dispatches > 0),
-    'gate green in every run': runs.every((r) => r.gateGreen),
-    [goalForm(req.version) ? 'the marker closed as complete in every run' : 'every task checked in every run']: runs.every((r) => r.everyTaskChecked),
-    'no session error': runs.every((r) => !r.error),
-  };
+  const checks = implementChecks(runs, plan.runs * evaluation.variants.length, req.version);
   return {
     ...base,
     durationMs,

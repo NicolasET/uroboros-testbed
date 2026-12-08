@@ -67,6 +67,8 @@ export async function rescoreResult(run: RunResult, deps: RescoreDeps): Promise<
       modes.push(stored);
       continue;
     }
+    // A spliced mode's runs live in more than one run directory: rescore before splicing, never after.
+    if (stored.replaced?.length) throw new Error(`${stored.mode} was spliced (${stored.replaced.map((r) => r.what).join(', ')}): its runs are no longer all in one run directory, so it cannot be rescored`);
     const runDir = deps.runDirOf(stored);
     const rescored: Rescored = reviewer
       ? await rescoreReviewMode(stored, runDir, reviewer.suite.cases(), reviewer.suite.evalVersion, atLeast(version, REFUTER_FROM), deps.firstReading(stored, runDir, reviewer.suite))
