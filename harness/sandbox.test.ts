@@ -56,6 +56,48 @@ describe('killing the harness by process name', () => {
     assert.ok(killsHarness('PowerShell', { command: 'Stop-Process -Name node -Force' }));
     assert.ok(killsHarness('PowerShell', { command: 'Get-Process | Stop-Process -Force -Name "node"' }));
   });
+  it('denies the filter form the 1.3.0 verifier ran, and the wildcards of the name', () => {
+    assert.ok(bash('W=/tmp/vh1 && taskkill //F //FI "IMAGENAME eq node.exe" >/dev/null 2>&1; sleep 1'));
+    assert.ok(bash('taskkill /F /FI "imagename eq tsx.exe"'));
+    assert.ok(bash('taskkill /F /FI "IMAGENAME eq node*"'));
+    assert.ok(bash('taskkill /F /IM node*'));
+    assert.ok(killsHarness('PowerShell', { command: 'Stop-Process -Name node* -Force' }));
+  });
+  it('denies a pipeline from Get-Process into a kill, under its aliases, and a .Kill() on it', () => {
+    const ps = (command: string) => killsHarness('PowerShell', { command });
+    assert.ok(ps('Get-Process node | Stop-Process -Force'));
+    assert.ok(ps('Get-Process -Name npm -ErrorAction SilentlyContinue | Stop-Process'));
+    assert.ok(ps('gps node* | kill'));
+    assert.ok(ps('ps tsx | spps'));
+    assert.ok(ps('Get-Process node | ForEach-Object { $_.Kill() }'));
+    assert.ok(ps('(Get-Process node).Kill()'));
+    assert.ok(ps('(gps -Name node -EA 0).Kill()'));
+  });
+  it('denies wmic and CIM or WMI terminations of Win32_Process by name', () => {
+    assert.ok(bash(`wmic process where name='node.exe' delete`));
+    assert.ok(bash(`wmic process where "name='node.exe'" call terminate`));
+    assert.ok(bash(`wmic process where "name like 'node%'" delete`));
+    const ps = (command: string) => killsHarness('PowerShell', { command });
+    assert.ok(ps(`Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Invoke-CimMethod -MethodName Terminate`));
+    assert.ok(ps(`Get-CimInstance Win32_Process | Where-Object Name -eq 'node.exe' | Remove-CimInstance`));
+    assert.ok(ps(`gwmi Win32_Process -Filter "Name='node.exe'" | % { $_.Terminate() }`));
+    assert.ok(ps(`Invoke-CimMethod -Query "SELECT * FROM Win32_Process WHERE Name='node.exe'" -MethodName Terminate`));
+  });
+  it('lets a session stop a process by its PID or its port, and a filter that names none of those processes', () => {
+    const ps = (command: string) => killsHarness('PowerShell', { command });
+    assert.equal(bash('taskkill /F /PID 4120 /T'), false);
+    assert.equal(bash('taskkill /F /FI "PID eq 4120"'), false);
+    assert.equal(bash('taskkill /F /FI "IMAGENAME eq chrome.exe"'), false);
+    assert.equal(bash('taskkill /F /FI "WINDOWTITLE eq server"'), false);
+    assert.equal(ps('Stop-Process -Id 4120 -Force'), false);
+    assert.equal(ps('Get-NetTCPConnection -LocalPort 3101 | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ }'), false);
+    assert.equal(ps('Get-Process -Id (Get-NetTCPConnection -LocalPort 3101).OwningProcess | Stop-Process'), false);
+    assert.equal(ps('Get-Process node | Select-Object Id, Path'), false);
+    assert.equal(bash(`wmic process where processid=4120 delete`), false);
+    assert.equal(ps('Get-CimInstance Win32_Process -Filter "ProcessId=4120" | Invoke-CimMethod -MethodName Terminate'), false);
+    assert.equal(bash('kill $(lsof -t -i:3101)'), false);
+    assert.equal(bash('ps aux | grep node'), false);
+  });
   it('lets a session stop what it started, and other tools pass', () => {
     assert.equal(bash('kill $SERVER_PID'), false);
     assert.equal(bash('taskkill /F /PID 4120'), false);
