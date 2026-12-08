@@ -1,0 +1,581 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 2,
+  "reviewHardEvalVersion": 2,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "implementer",
+    "alias": "haiku",
+    "effort": "low",
+    "modelId": "claude-haiku-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-07T18:57:15.410Z",
+  "modes": [
+    {
+      "mode": "implement",
+      "startedAt": "2026-12-07T18:57:15.437Z",
+      "harnessCostUsd": 0.15317289999999997,
+      "questionsAsked": 7,
+      "durationMs": 4241089,
+      "costUsd": 18.823145575,
+      "tokens": {
+        "input": 1090,
+        "output": 423271,
+        "cacheRead": 27034835,
+        "cacheCreation": 1693774
+      },
+      "models": [
+        "claude-opus-5-5",
+        "claude-haiku-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run measured": true,
+          "an implementer ran in every run": true,
+          "gate green in every run": true,
+          "the marker closed as complete in every run": true,
+          "no session error": true
+        }
+      },
+      "implementEval": {
+        "version": 3,
+        "variants": [
+          {
+            "name": "default",
+            "flags": [],
+            "runs": [
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 79002,
+                "implementerTokens": 45939,
+                "implementersSpanMs": 79002,
+                "implementMs": 586511,
+                "costUsd": 3.232643735,
+                "durationMs": 675079,
+                "tokens": {
+                  "input": 164,
+                  "output": 70453,
+                  "cacheRead": 4055299,
+                  "cacheCreation": 262249
+                },
+                "questionsAsked": 2,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                }
+              },
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 139541,
+                "implementerTokens": 60127,
+                "implementersSpanMs": 139541,
+                "implementMs": 514118,
+                "costUsd": 2.427279065,
+                "durationMs": 609259,
+                "tokens": {
+                  "input": 138,
+                  "output": 61532,
+                  "cacheRead": 3494332,
+                  "cacheCreation": 223933
+                },
+                "questionsAsked": 1,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch gets G1–G4."
+              },
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 109626,
+                "implementerTokens": 40883,
+                "implementersSpanMs": 109626,
+                "implementMs": 877151,
+                "costUsd": 3.1397793849999993,
+                "durationMs": 1057906,
+                "tokens": {
+                  "input": 162,
+                  "output": 66364,
+                  "cacheRead": 4186543,
+                  "cacheCreation": 243033
+                },
+                "questionsAsked": 2,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "parallel=3",
+            "flags": [
+              "--parallel=3"
+            ],
+            "runs": [
+              {
+                "dispatches": 6,
+                "maxConcurrent": 3,
+                "implementerSumMs": 237152,
+                "implementerTokens": 185210,
+                "implementersSpanMs": 197503,
+                "implementMs": 514096,
+                "costUsd": 3.3818330050000007,
+                "durationMs": 612818,
+                "tokens": {
+                  "input": 222,
+                  "output": 75446,
+                  "cacheRead": 5443753,
+                  "cacheCreation": 301669
+                },
+                "questionsAsked": 1,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Dispatch before wave 1: G1 (AC-14) — `src/order-cancel.ts`, `src/order-fulfill.ts`, `src/order-detail.ts`, `src/app.ts`, `src/gateway.ts`.\n- Wave 1: G2 (AC-1–AC-5) — `src/order-cancel.ts`, `test/order-cancel.test.ts`; G3 (AC-6–AC-9) — `src/order-fulfill.ts`, `test/order-fulfill.test.ts`; G4 (AC-10–AC-13) — `src/order-detail.ts`, `test/order-detail.test.ts`.\n- Dispatch after wave 1: none."
+              },
+              {
+                "dispatches": 5,
+                "maxConcurrent": 3,
+                "implementerSumMs": 139391,
+                "implementerTokens": 155579,
+                "implementersSpanMs": 232295,
+                "implementMs": 638523,
+                "costUsd": 3.8109282199999988,
+                "durationMs": 740942,
+                "tokens": {
+                  "input": 224,
+                  "output": 81978,
+                  "cacheRead": 5896604,
+                  "cacheCreation": 371636
+                },
+                "questionsAsked": 1,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Dispatch before wave 1: G1 (AC-14) — src/order-cancel.ts, src/order-fulfill.ts, src/order-detail.ts (new stubs), src/app.ts, src/gateway.ts.\n- Wave 1 (after G1): G2 (AC-1..AC-5) — src/order-cancel.ts, test/order-cancel.test.ts; G3 (AC-6..AC-9) — src/order-fulfill.ts, test/order-fulfill.test.ts; G4 (AC-10..AC-13) — src/order-detail.ts, test/order-detail.test.ts. No file in common.\n- Dispatch after wave 1: none."
+              },
+              {
+                "dispatches": 4,
+                "maxConcurrent": 3,
+                "implementerSumMs": 146837,
+                "implementerTokens": 128017,
+                "implementersSpanMs": 137688,
+                "implementMs": 430475,
+                "costUsd": 2.830682165000001,
+                "durationMs": 545085,
+                "tokens": {
+                  "input": 180,
+                  "output": 67498,
+                  "cacheRead": 3958304,
+                  "cacheCreation": 291254
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Dispatch before wave 1: G1 (AC-14) — src/order-cancel.ts, src/order-fulfill.ts, src/order-detail.ts, src/app.ts, src/gateway.ts.\n- Wave 1 (after G1, gate before it): G2 (AC-1..AC-5) — src/order-cancel.ts, test/order-cancel.test.ts; G3 (AC-6..AC-9) — src/order-fulfill.ts, test/order-fulfill.test.ts; G4 (AC-10..AC-13) — src/order-detail.ts, test/order-detail.test.ts.\n- Dispatch after wave: none."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "implement-hard",
+      "startedAt": "2026-12-07T09:37:37.506Z",
+      "harnessCostUsd": 0.30387850000000005,
+      "questionsAsked": 15,
+      "durationMs": 5209403,
+      "costUsd": 19.199697470000004,
+      "tokens": {
+        "input": 1111,
+        "output": 457501,
+        "cacheRead": 27740925,
+        "cacheCreation": 1763750
+      },
+      "models": [
+        "claude-opus-5-5",
+        "claude-haiku-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run measured": true,
+          "an implementer ran in every run": true,
+          "gate green in every run": true,
+          "the marker closed as complete in every run": true,
+          "no session error": true
+        }
+      },
+      "implementEval": {
+        "version": 2,
+        "variants": [
+          {
+            "name": "default",
+            "flags": [],
+            "runs": [
+              {
+                "dispatches": 4,
+                "maxConcurrent": 1,
+                "implementerSumMs": 285476,
+                "implementerTokens": 171244,
+                "implementersSpanMs": 1524631,
+                "implementMs": 1899902,
+                "costUsd": 7.4007677250000015,
+                "durationMs": 2000938,
+                "tokens": {
+                  "input": 446,
+                  "output": 174458,
+                  "cacheRead": 10799225,
+                  "cacheCreation": 667941
+                },
+                "questionsAsked": 6,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1 and G2."
+              },
+              {
+                "dispatches": 2,
+                "maxConcurrent": 1,
+                "implementerSumMs": 148535,
+                "implementerTokens": 90211,
+                "implementersSpanMs": 523249,
+                "implementMs": 894352,
+                "costUsd": 4.381614180000001,
+                "durationMs": 993969,
+                "tokens": {
+                  "input": 251,
+                  "output": 98839,
+                  "cacheRead": 6138907,
+                  "cacheCreation": 392323
+                },
+                "questionsAsked": 1,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1 and G2."
+              },
+              {
+                "dispatches": 4,
+                "maxConcurrent": 1,
+                "implementerSumMs": 386290,
+                "implementerTokens": 195557,
+                "implementersSpanMs": 1726944,
+                "implementMs": 2105008,
+                "costUsd": 7.417315565000002,
+                "durationMs": 2214496,
+                "tokens": {
+                  "input": 414,
+                  "output": 184204,
+                  "cacheRead": 10802793,
+                  "cacheCreation": 703486
+                },
+                "questionsAsked": 8,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel)"
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "run default-2",
+          "from": "runs/1.3.0-2026-12-08T07-51-30-161Z",
+          "why": "The run that stopped on the CR line endings of the rejects file (point 1) measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T08:10:16.189Z",
+          "harnessKept": true
+        }
+      ]
+    }
+  ]
+}

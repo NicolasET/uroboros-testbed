@@ -1,0 +1,583 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 5,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 3,
+  "reviewHardEvalVersion": 2,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "verifier",
+    "alias": "haiku",
+    "effort": "medium",
+    "modelId": "claude-haiku-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-06T04:06:10.454Z",
+  "modes": [
+    {
+      "mode": "verify",
+      "startedAt": "2026-12-06T01:24:24.991Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 4638224,
+      "costUsd": 5.127119694999999,
+      "tokens": {
+        "input": 32869,
+        "output": 690453,
+        "cacheRead": 12423751,
+        "cacheCreation": 1279756
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "verifierEval": {
+        "version": 5,
+        "cases": [
+          {
+            "name": "route",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 6,
+                "probeFails": 6,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.267466085,
+                "durationMs": 192701
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 6,
+                "probeFails": 3,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.26486344,
+                "durationMs": 217029
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 6,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.268790935,
+                "durationMs": 226464
+              }
+            ]
+          },
+          {
+            "name": "cache",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.29452113999999996,
+                "durationMs": 293235
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.28212727,
+                "durationMs": 238589
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.294041075,
+                "durationMs": 267676
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.291765125,
+                "durationMs": 299066
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.294044705,
+                "durationMs": 308238
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.28327431000000003,
+                "durationMs": 458741
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.270927625,
+                "durationMs": 187481
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.26063548999999997,
+                "durationMs": 182260
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.29847693499999994,
+                "durationMs": 280921
+              }
+            ]
+          },
+          {
+            "name": "rank",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.290415015,
+                "durationMs": 261897
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.29074717499999997,
+                "durationMs": 219602
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.34474068,
+                "durationMs": 295227
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "expectFail": false,
+            "runs": [
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.263305155,
+                "durationMs": 203410
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.273911395,
+                "durationMs": 219615
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.29306614,
+                "durationMs": 286072
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "verify-hard",
+      "startedAt": "2026-12-06T04:06:10.896Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 7496385,
+      "costUsd": 6.227880285000001,
+      "tokens": {
+        "input": 36337,
+        "output": 1091975,
+        "cacheRead": 28363501,
+        "cacheCreation": 1906729
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "verifierEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 6,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.36720109,
+                "durationMs": 385329
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.41269097000000005,
+                "durationMs": 568198
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 7,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.366994015,
+                "durationMs": 431198
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.302606005,
+                "durationMs": 293615
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.34310575,
+                "durationMs": 398269
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.31857734000000004,
+                "durationMs": 368263
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.30983696000000005,
+                "durationMs": 397538
+              },
+              {
+                "reported": true,
+                "caught": false,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.29566591,
+                "durationMs": 324561
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.347662405,
+                "durationMs": 449304
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.3492176699999999,
+                "durationMs": 467104
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.37922103500000004,
+                "durationMs": 406206
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.32392776,
+                "durationMs": 470769
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.419750685,
+                "durationMs": 446285
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.30384792499999996,
+                "durationMs": 343862
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.31735063500000005,
+                "durationMs": 441915
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "expectFail": false,
+            "runs": [
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.38162250500000006,
+                "durationMs": 503804
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.326037815,
+                "durationMs": 347792
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.36256381000000004,
+                "durationMs": 452373
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

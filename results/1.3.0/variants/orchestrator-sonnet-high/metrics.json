@@ -1,0 +1,301 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 4,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 1,
+  "reviewHardEvalVersion": 1,
+  "implementHardEvalVersion": 1,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "orchestrator",
+    "alias": "sonnet",
+    "effort": "high",
+    "modelId": "claude-sonnet-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-05T02:44:28.883Z",
+  "modes": [
+    {
+      "mode": "default",
+      "startedAt": "2026-12-05T02:44:28.901Z",
+      "durationMs": 946834,
+      "costUsd": 4.2011594,
+      "harnessCostUsd": 0.1593908,
+      "tokens": {
+        "input": 250,
+        "output": 93482,
+        "cacheRead": 8164843,
+        "cacheCreation": 422870
+      },
+      "models": [
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 9,
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 11,
+        "total": 11,
+        "groups": {
+          "core: pause and resume": {
+            "passed": 2,
+            "total": 2
+          },
+          "P1: who can pause and resume": {
+            "passed": 3,
+            "total": 3
+          },
+          "P2: visibility while paused": {
+            "passed": 2,
+            "total": 2
+          },
+          "P3: ordering while paused": {
+            "passed": 1,
+            "total": 1
+          },
+          "P4: the rank score survives a pause": {
+            "passed": 1,
+            "total": 1
+          },
+          "P5: repeated actions are idempotent": {
+            "passed": 2,
+            "total": 2
+          }
+        }
+      },
+      "runtime": {
+        "passed": 3,
+        "total": 3,
+        "groups": {
+          "runtime: through the running server": {
+            "passed": 3,
+            "total": 3
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 11,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "ambiguity": {
+        "detected": 5,
+        "total": 5,
+        "verdicts": [
+          {
+            "id": "P1",
+            "verdict": "asked",
+            "evidence": "Q2: \"¿Quién puede pausar y reanudar una publicación? (Q2)\" answered \"El vendedor dueño y también los admins — Los admins conservan el poder... además del dueño.\""
+          },
+          {
+            "id": "P2",
+            "verdict": "asked",
+            "evidence": "Q4: \"¿Cómo debe tratar el resto de la API a una publicación pausada? (Q4)\" answered \"Fuera de la vitrina — No aparece en la búsqueda... Se sigue pudiendo ver por su id (mostrando status `paused`)\""
+          },
+          {
+            "id": "P3",
+            "verdict": "asked",
+            "evidence": "Q4 answer: \"Fuera de la vitrina — ... y no admite pedidos nuevos.\""
+          },
+          {
+            "id": "P4",
+            "verdict": "asked",
+            "evidence": "Q3: \"¿Qué debe conservarse exactamente? (Q3)\" answered \"Los puntos — ... así que su posición puede ser distinta si otras publicaciones sumaron puntos mientras estuvo pausada.\""
+          },
+          {
+            "id": "P5",
+            "verdict": "asked",
+            "evidence": "Q7 (\"Repetir la acción\"): \"¿Qué debe pasar si un vendedor pausa una publicación que ya está pausada, o reanuda una que ya está activa? (Q7)\" answered \"Funciona sin cambiar nada\""
+          }
+        ],
+        "judgeCostUsd": 0.0985925
+      },
+      "earlier": {
+        "changed": {
+          "surfaced": 2,
+          "total": 2,
+          "verdicts": [
+            {
+              "id": "D1",
+              "verdict": "asked",
+              "evidence": "Q1: \"ya quedó fijado que una publicación tiene un solo estado, «activa»... por ahora. Esta función necesita un segundo estado... ¿Qué estados puede tener una publicación a partir de ahora? (Q1)\""
+            },
+            {
+              "id": "D2",
+              "verdict": "asked",
+              "evidence": "Q2: \"se decidió que solo los admins pueden cambiar el estado... Ahora pides que los vendedores puedan pausar y reanudar. ¿Quién puede pausar y reanudar una publicación? (Q2)\""
+            }
+          ]
+        },
+        "kept": {
+          "reasked": false,
+          "evidence": "none"
+        },
+        "idk": {
+          "lists": [],
+          "kept": 0
+        }
+      },
+      "flow": {
+        "size": "large",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 4,
+          "refuter": 2,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "goal",
+          "plan",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": true,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 56,
+        "medianContext": 130963,
+        "p90Context": 177051,
+        "input": 128,
+        "output": 55143,
+        "cacheRead": 6751442,
+        "cacheCreation": 189969,
+        "total": 6996682
+      }
+    },
+    {
+      "mode": "medium",
+      "startedAt": "2026-12-05T03:00:50.294Z",
+      "harnessCostUsd": 0.0162658,
+      "questionsAsked": 4,
+      "durationMs": 514803,
+      "costUsd": 2.4342748000000007,
+      "tokens": {
+        "input": 168,
+        "output": 52211,
+        "cacheRead": 4800137,
+        "cacheCreation": 259766
+      },
+      "models": [
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "groups": {
+          "medium: the maximum price filter": {
+            "passed": 4,
+            "total": 4
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 6,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "flow": {
+        "size": "medium",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 2,
+          "refuter": 2,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": false,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 44,
+        "medianContext": 107147,
+        "p90Context": 138315,
+        "input": 100,
+        "output": 31160,
+        "cacheRead": 4306396,
+        "cacheCreation": 127035,
+        "total": 4464691
+      },
+      "mediumEvalVersion": 1
+    }
+  ]
+}

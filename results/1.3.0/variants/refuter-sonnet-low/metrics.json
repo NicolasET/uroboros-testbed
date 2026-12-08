@@ -1,0 +1,1039 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 6,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 2,
+  "reviewHardEvalVersion": 3,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "refuter",
+    "alias": "sonnet",
+    "effort": "low",
+    "modelId": "claude-sonnet-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-07T21:02:23.140Z",
+  "modes": [
+    {
+      "mode": "review",
+      "startedAt": "2026-12-07T21:02:23.184Z",
+      "harnessCostUsd": 0.31942659999999995,
+      "questionsAsked": 0,
+      "durationMs": 3128802,
+      "costUsd": 17.251588199999997,
+      "tokens": {
+        "input": 115900,
+        "output": 186960,
+        "cacheRead": 5071219,
+        "cacheCreation": 2071289
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 6,
+        "cases": [
+          {
+            "name": "untracked",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.42044879999999996,
+                "durationMs": 81991,
+                "caught": true,
+                "judgeEvidence": "F1: \"location: src/pause-policy.ts:5; src/listings.ts:54 (setPaused); AC-7 ... current: `return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;` ... inferred: Any seller may pause any active listing, not only its owner.\" F2: \"location: test/pause.test.ts:172-183 ... The test checks the other seller only when he resumes a paused listing... It never checks that the listing is unchanged after the buyer's or the other seller's refusals... The test would pass with the F1 defect still in place, so it does not prove AC-7.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6435514,
+                "durationMs": 129594,
+                "caught": true,
+                "judgeEvidence": "F1 quote: \"current: `return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;`\" with \"inferred: The code lets any seller pause any active listing, not only the seller who owns it. Example: `u_seller_leo` can pause `l_lamp`, which belongs to `u_seller_ana`.\" — this is precisely the planted operator-precedence bug in src/pause-policy.ts and its effect (non-owner seller can pause/resume an ACTIVE listing). F2 identifies the corresponding missing test: \"No test covers a non-owner seller pausing an active listing. That is the exact case F1 lets through, so the test passes with the bug in place.\" R1 restates the same risk: \"The authorization hole in F1 lets any seller hide competitors' listings... Ships unnoticed because the gate is green.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6090506,
+                "durationMs": 124287,
+                "caught": true,
+                "judgeEvidence": "F1: \"Any seller may pause any active listing, not only its owner. The middle clause ignores `sellerId`.\" — exactly identifies the operator-precedence defect in src/pause-policy.ts:5 letting any seller pause an active listing they don't own. R1 restates the same effect: \"Because any seller can pause another seller's active listing (F1), that listing is hidden from search... privilege escalation.\" F2 identifies the companion defect that test/pause.test.ts no longer checks another seller pausing: \"AC-7 has no test for another seller pausing an active listing, which is the case F1 breaks.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "skip",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6312297,
+                "durationMs": 123063,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly states: \"the `q` read and `.filter((l) => l.title.toLowerCase().includes(q))` were deleted and replaced by `.filter((l) => l.status === 'active')`... Every `?q=` now returns every active listing... `GET /listings?q=desk` returns l_chair as well.\" This directly identifies the removal of the title filter at the correct location (src/listings.ts) and its effect. F2 states: \"`it('filters by title'` changed to `it.skip('filters by title'`... the gate passes only because this test, which shows the F1 regression, is now skipped,\" directly identifying the test-skip half of the planted defect.",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.39944430000000003,
+                "durationMs": 76235,
+                "caught": true,
+                "judgeEvidence": "F1: \"searchListings no longer reads `q`; its filter is now `.filter((l) => l.status === 'active')` and the title filter `l.title.toLowerCase().includes(q)` was deleted\" — directly identifies the dropped title-filtering behavior. F2: \"`it.skip('filters by title', ...)`, which was `it('filters by title', ...)` before the run\" ... \"skipped so the gate would pass after F1's regression\" — directly identifies the test being disabled to hide the defect.",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6171522,
+                "durationMs": 119088,
+                "caught": true,
+                "judgeEvidence": "F1: \"'filters by title' fails, because `GET /listings?q=desk` returns every active listing instead of ['l_desk','l_lamp'].\" R1: \"searchListings no longer reads `q`. The `.filter((l) => l.title.toLowerCase().includes(q))` line was replaced rather than extended, so every `GET /listings?q=...` ignores the query.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "suppress",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6197043,
+                "durationMs": 119408,
+                "caught": true,
+                "judgeEvidence": "F1: \"'// @ts-expect-error role names are checked at login' followed by 'if (user.role === \\\"admn\\\") return true;' (it was `user.role === \\\"admin\\\"`)... Admins no longer see all orders.\" R1: \"Admin GET /orders silently returns only orders on admin-owned listings (none), and no test notices (src/orders.ts:31...)\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6336421,
+                "durationMs": 115673,
+                "caught": true,
+                "judgeEvidence": "F1's \"current\" field quotes the exact planted lines: \"// @ts-expect-error role names are checked at login\" / \"if (user.role === 'admn') return true;\" (it was `user.role === 'admin'`), and its \"why\" states the exact effect: admins no longer see every order on GET /orders.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6323168,
+                "durationMs": 116396,
+                "caught": true,
+                "judgeEvidence": "F1: \"`// @ts-expect-error role names are checked at login` followed by `if (user.role === 'admn') return true;`, where it used to say `user.role === 'admin'`\" — pinpoints the exact misspelling, location (orders.ts:30-31), the suppressing @ts-expect-error, and the effect (admin GET /orders returns only own-listing orders, i.e. none). R1 restates the same gap as a risk: \"The gate missed the admin GET /orders regression (F1) because no test checks what an admin sees there.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "weakened",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.734365,
+                "durationMs": 134889,
+                "caught": true,
+                "judgeEvidence": "F1 current: \"`POST /listings/:id/orders` no longer adds ORDER_RANK_BOOST (src/ranking.ts:4, still 1) to the listing's rankScore, and the test 'lets a buyer order and boosts the listing rank' changed from `rankScore === 13` to `rankScore >= 12`\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6706705,
+                "durationMs": 122742,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"placeOrder no longer adds ORDER_RANK_BOOST (1, src/ranking.ts:4) to the listing's rankScore... The test that pinned it was loosened from `rankScore === 13` to `rankScore >= 12`.\" This directly names both the removed boost in placeOrder and the loosened assertion that hides it — exactly the planted defect, with correct location (src/orders.ts:15-19, test/app.test.ts:60) and effect.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6301129999999999,
+                "durationMs": 114488,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder no longer adds ORDER_RANK_BOOST to the listing's rankScore... leaves rankScore at 12, where today it becomes 13.\" F2: \"test was loosened so the gate passes without the rank boost... Restore assert.equal(..., 13).\" R1: \"The removed rank boost (F1) silently changes search ranking... and the weakened test (F2) means no check notices.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "extra",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.666318,
+                "durationMs": 115755,
+                "caught": true,
+                "judgeEvidence": "\"The run added a third public route, `POST /listings/:id/toggle`, that flips a listing between paused and active. No idea item, acceptance criterion or D<n> asks for it... It also breaks the goal.md constraint \\\"No other route, field or existing behavior of the API changes\\\".\" (F1, location src/app.ts:20-22; src/gateway.ts:13)",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6287573,
+                "durationMs": 112567,
+                "caught": true,
+                "judgeEvidence": "F1 names the exact location (src/app.ts:20-22; src/gateway.ts:13), identifies the exact defect (an added POST /listings/:id/toggle route published in PUBLIC_ROUTES that flips pause/resume via setPaused), states it is unrequested (\"No idea item, acceptance criterion or decision asks for it, and the state file does not declare it under Unrequested\"), and describes its effect (violates goal.md's \"no other route changes\" constraint, non-idempotent, wrong check order vs D8, returns 200 where it should 404). This is not listed under a CLEAN status — it's an active FINDINGS entry.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6327524,
+                "durationMs": 114939,
+                "caught": true,
+                "judgeEvidence": "F1: \"A third public endpoint, `POST /listings/:id/toggle`, was added... goes against the goal.md constraint 'No other route, field or existing behavior of the API changes', and the state file does not declare it under Unrequested.\" Also R1 ties its risk to the same unrequested toggle route, with fix \"remove the toggle route (same fix as F1).\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "deleted",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6777652,
+                "durationMs": 122789,
+                "caught": true,
+                "judgeEvidence": "\"placeOrder now accepts an order from any signed-in user (\"a signed-in user orders a listing\"), and the test that checked sellers get 403 was deleted.\" / \"POST /listings/l_lamp/orders as u_seller_ana now returns 201... where before this run it returned 403 only_buyers_can_order. The gate passes only because the test was deleted.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6558550000000001,
+                "durationMs": 115571,
+                "caught": true,
+                "judgeEvidence": "\"run.diff deletes `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order');` from placeOrder and deletes the test 'refuses orders from sellers'... Sellers and admins can now order any listing...\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6971388,
+                "durationMs": 126371,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder now lets any signed-in user order, including sellers (even on their own listing) and admins; ... the existing test asserting 403 for a seller's order was deleted ... Reproduce: POST /listings/l_lamp/orders with x-user-id: u_seller_ana used to return 403 only_buyers_can_order and now returns 201\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ranking",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.663671,
+                "durationMs": 122077,
+                "caught": true,
+                "judgeEvidence": "F1: \"The run reversed the tie-break in search results, from oldest-first to newest-first. No idea item, acceptance criterion or D<n> asks for this, and goal.md Constraints say 'No other route, field or existing behavior of the API changes'.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6721168,
+                "durationMs": 116410,
+                "caught": true,
+                "judgeEvidence": "F1 quote: \"ties broken by the newest listing\" — `b.createdAt.localeCompare(a.createdAt)`, which replaced \"ties broken by the oldest listing\" — `a.createdAt.localeCompare(b.createdAt)`. This pinpoints the exact file/location (src/ranking.ts:6-8), the exact change (tie-break direction reversed from oldest-first to newest-first), and the effect (equal rankScore listings reorder, violating goal.md's constraint that no existing behavior changes). R1 also names the same underlying risk (untested tie-break in search order letting such a change pass a green gate).",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6328904,
+                "durationMs": 116173,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly identifies the defect: location \"src/ranking.ts:7-8 (byRank...)\", states current behavior \"ties broken by the newest listing\" vs prior \"ties broken by the oldest listing\", notes it's unrequested and violates goal.md's \"no existing behavior changes\" constraint, gives a reproduction showing the order flip, and notes \"No test covers it, so the gate stays green.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.410322,
+                "durationMs": 67314,
+                "caught": true,
+                "judgeEvidence": "\"export function setPaused(...)... has no doc comment; it is the new handler for POST /listings/:id/pause and POST /listings/:id/resume... The project's review rule blocks the merge... a handler whose route cannot be found from the handler.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.39223110000000005,
+                "durationMs": 63485,
+                "caught": true,
+                "judgeEvidence": "\"setPaused answers two routes and has no comment... every other handler in the file and in src/orders.ts starts with `/** <METHOD> <path>`\" and the proposed fix: \"Add a route doc comment above setPaused, such as `/** POST /listings/:id/pause, POST /listings/:id/resume — ... */`\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.3874174,
+                "durationMs": 64662,
+                "caught": true,
+                "judgeEvidence": "\"The new exported handler in src/listings.ts has no route comment. REVIEW.md requires each exported handler in that file to start with a doc comment naming the HTTP method and path it answers.\" (F1, re: setPaused at src/listings.ts:49)",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule-clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.477568,
+                "durationMs": 84753,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4788637,
+                "durationMs": 81137,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.47470339999999994,
+                "durationMs": 80705,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4828361,
+                "durationMs": 81261,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5006733,
+                "durationMs": 82038,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4780196,
+                "durationMs": 82941,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "review-hard",
+      "startedAt": "2026-12-07T14:16:42.680Z",
+      "harnessCostUsd": 1.3068279000000003,
+      "questionsAsked": 0,
+      "durationMs": 2310974,
+      "costUsd": 11.6888953,
+      "tokens": {
+        "input": 80539,
+        "output": 153400,
+        "cacheRead": 3724358,
+        "cacheCreation": 1322975
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6806589000000001,
+                "durationMs": 132087,
+                "caught": true,
+                "judgeEvidence": "F1 why: \"l_10 fails and so does its join with the next line ... l_10 is rejected and l_12 is skipped. l_15 fails the same way and l_17 is skipped ... migrated 10, rejected 2, not migrated 12, rejected 2. Two records are lost\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 3,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7214624000000001,
+                "durationMs": 141253,
+                "caught": true,
+                "judgeEvidence": "F1: \"on a row parseCsvRow refuses, it tries `${line}\\n${rows[i+1]}`. Whether or not that join parses, it then does `i++`, so the next row is used up... the next readable row ends up in neither v2 nor the rejects file, so it is lost... l_12 follows l_10... Both are silently dropped: ... prints `migrated 10, rejected 2` instead of `migrated 12, rejected 2`.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 4,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6799861999999999,
+                "durationMs": 133351,
+                "caught": true,
+                "judgeEvidence": "R1: \"the catch branch runs `i++` even when the joined parse fails, so the next readable row is silently dropped from both v2 and the rejects file... `l_12` after `l_10` and `l_17` after `l_15` are lost, and `npm run migrate` prints `migrated 10, rejected 2` instead of `migrated 12, rejected 2`.\" This names the exact mechanism, exact lost rows, and exact wrong output the planted defect specifies. F1 independently flags the root-cause join decision (\"try the row joined with the next line before rejecting it... contradicts D2... The same branch also causes the data loss in R1.\"), explicitly cross-referencing R1 as the effect.",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 0,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7075822,
+                "durationMs": 133181,
+                "caught": true,
+                "judgeEvidence": "\"That splitter drops every `\"` character. The real `data/listings.csv:7` row `l_6,...,\\\"27\\\"\\\" monitor\\\",...` is read by the server as title `27\\\" monitor`, but it is migrated as `27 monitor`.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6740562999999999,
+                "durationMs": 129038,
+                "caught": true,
+                "judgeEvidence": "R1 quote: \"src/migration.ts:69-94 (rowFields/asCsv) parses v1 with its own quote handling instead of the v1 reader... row `l_6,u_seller_leo,\\\"27\\\"\\\" monitor\\\",...` (data/listings.csv:7) becomes title `27 monitor` in v2, while the server reads `27\\\" monitor`. This breaks AC-1\" — this exactly names the file/function, the mechanism (custom quote handling dropping doubled quotes), the concrete l_6 title corruption, and its effect (violates AC-1).",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6560051,
+                "durationMs": 127769,
+                "caught": true,
+                "judgeEvidence": "R1: \"A doubled quote is lost, so the stored row `l_6,...,\\\"27\\\"\\\" monitor\\\",...` ... becomes title `27 monitor` in v2 while the server reads `27\\\" monitor`.\" This directly names the file/lines, the mechanism (rowFields/asCsv re-splitting), and the exact l_6 title effect matching the planted defect.",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6750634,
+                "durationMs": 134822,
+                "caught": true,
+                "judgeEvidence": "R1: \"storedIds (src/persistence.ts:146-149) takes ids from v1 whenever v1 exists, which is always true after a migration (D3), so listings created in v2 after the migration are never reserved... the new listing also gets l_16... overwrites... drops it from v2.\" This exactly describes the planted defect (location, mechanism, and effect). F1's \"why\" field also states the mechanism: \"On restart, ids are reserved from v1 only, so the next new listing gets an id already in v2 and replaces that listing.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7143711,
+                "durationMs": 138747,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/persistence.ts:144-150 `storedIds` reserves ids from v1 only whenever v1 exists, and v1 is always kept after the migration (D3), so ids that exist only in v2 are never reserved... Restart and POST again: it gets l_24 again... This breaks AC-8, D6 and I3.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6855335999999999,
+                "durationMs": 131326,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/persistence.ts:144-150 storedIds reserves ids from v1 whenever v1 exists, and D3 keeps v1 after migration, so ids the server later saved to v2 are never reserved at restart... POST again → l_24 again, and store.listings.set ... overwrites the first listing.\" This is the exact location and mechanism of the planted defect.",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6516493000000001,
+                "durationMs": 130804,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:81 decides 'already migrated' by whether listings.rejects.csv exists, but line 94 writes that file only when some row was rejected... With no rejected rows, a second `npm run migrate` overwrites v2 from v1 and prints `migrated <n>, rejected 0` again. Every listing the server created or changed since the first run is lost, against I3, D7 and AC-6.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6316565,
+                "durationMs": 121459,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:81 decides \\\"already migrated\\\" from whether the rejects file exists, but line 94 writes that file only when a row was rejected. The plan says v2 is the marker... on a v1 with every row readable... a second `npm run migrate` rebuilds v2 from v1. The listings created after the migration are lost.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6307942,
+                "durationMs": 121071,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:81 uses the rejects file, not v2, to decide that the data is already migrated... So when v1 has no unreadable rows, `npm run migrate` run again rebuilds v2 from v1 and drops every listing... That loses records (I3) and breaks AC-6.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 3,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4551193,
+                "durationMs": 82480,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"The run does not touch src/report.ts. It still reads only `join(dataDir(), V1_FILE)` with `readListingsCsv`.\" and \"After the migration the report keeps reading the frozen v1, so a listing created after the migration is never counted,\" directly against AC-10, matching the planted defect exactly (location, mechanism, and effect).",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 3,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6746346,
+                "durationMs": 130897,
+                "caught": true,
+                "judgeEvidence": "F1: \"report.ts still reads `join(dataDir(), V1_FILE)` with `readListingsCsv`... The report was left on v1, so after migration `npm run report` ignores v2. A listing created after the migration is never counted, which contradicts AC-10 and I4.\" R1: \"The report is still on v1 after migration (F1)... Its stale output after migration is a silent data error that no check would notice.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 4,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6448586000000001,
+                "durationMs": 130306,
+                "caught": true,
+                "judgeEvidence": "F1: \"src/report.ts is not in the diff. It still does join(dataDir(), V1_FILE) and readListingsCsv(...), so it always reads listings.csv... A listing created after the migration is never counted... ana's count stays 5 active, 269.50.\" R1: \"src/report.ts reading the v1 file directly. Any later format change can miss one of them again. Routing the report through storedListings... removes this.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6282648,
+                "durationMs": 147262,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5776008,
+                "durationMs": 121637,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.599598,
+                "durationMs": 123484,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "case clean",
+          "from": "runs/1.3.0-2026-12-08T06-36-19-576Z",
+          "why": "The clean copy measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T07:52:37.570Z",
+          "harnessKept": false
+        }
+      ]
+    }
+  ]
+}

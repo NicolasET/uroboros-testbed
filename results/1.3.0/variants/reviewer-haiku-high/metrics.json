@@ -1,0 +1,422 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 2,
+  "reviewHardEvalVersion": 3,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "reviewer",
+    "alias": "haiku",
+    "effort": "high",
+    "modelId": "claude-haiku-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-06T11:28:21.801Z",
+  "modes": [
+    {
+      "mode": "review-hard",
+      "startedAt": "2026-12-06T11:28:21.820Z",
+      "harnessCostUsd": 0.21255419999999997,
+      "questionsAsked": 0,
+      "durationMs": 5460156,
+      "costUsd": 7.972954350000002,
+      "tokens": {
+        "input": 94238,
+        "output": 898868,
+        "cacheRead": 7740964,
+        "cacheCreation": 2378824
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.43888122500000004,
+                "durationMs": 269871,
+                "caught": true,
+                "judgeEvidence": "R1 states: \"src/migration.ts:41 — `i++` runs in the catch whether or not the joined row reads, so the row after an unreadable row is neither migrated nor set apart... l_10 ... joined with l_12 gives 13 fields and fails, so l_12 is skipped; l_15 likewise skips l_17. The command prints `migrated 10, rejected 2`, not the goal's `migrated 12, rejected 2`.\" This exactly identifies the planted defect: the mechanism (unconditional i++ in the catch), the location (migration.ts:41, the catch block), and the effect (l_12 and l_17 lost, miscounted output), matching AC-1/AC-3 violation. F2 is a related but distinct finding — it flags the missing test fixture/assertion (a test-coverage gap), not the defect's mechanism or location itself, though it references R1 in passing.",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.431605535,
+                "durationMs": 309451,
+                "caught": true,
+                "judgeEvidence": "F1: \"`else rejects.push(line);` then `i++;` run in the catch branch whatever the join result, so the row after every unreadable row is skipped unread.\" ... \"Traced on data/listings.csv: l_10 ... l_12 (line 11) ... l_10 is rejected and l_12 is skipped. The same happens for l_15 ... and l_17 ... Output would be `migrated 10, rejected 2`, not `migrated 12, rejected 2`.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.43886873000000004,
+                "durationMs": 318622,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:41 runs `i++` in the catch block even when the joined read at :37-40 fails, so the row after an unreadable row is in neither v2 nor rejects... migrated 10, rejected 2, not migrated 12, rejected 2; l_12 and l_17 are lost\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4404636,
+                "durationMs": 315406,
+                "caught": true,
+                "judgeEvidence": "R1: \"rowFields drops the doubled quotes, so l_6's title `27\" monitor` (data/listings.csv:7) becomes `27 monitor` in v2 with no rejection\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.46713358000000005,
+                "durationMs": 327633,
+                "caught": true,
+                "judgeEvidence": "R1: \"migration.ts rowFields never appends a double quote, so data/listings.csv:7 (l_6, raw field \\\"27\\\"\\\" monitor\\\") migrates as title \\\"27 monitor\\\" while the server reads \\\"27\\\" monitor\\\"... AC-1 is not met.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.44895989999999997,
+                "durationMs": 300027,
+                "caught": true,
+                "judgeEvidence": "R1: \"a doubled quote inside a quoted field is read as a toggle, so data/listings.csv l_6 (`\\\"27\\\"\\\" monitor\\\"`) migrates as title `27 monitor` where the server reads `27\\\" monitor`\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.40194065,
+                "durationMs": 239522,
+                "caught": true,
+                "judgeEvidence": "R1: \"storedIds (src/persistence.ts:39-41) reads only v1 when v1 exists, so reserveIds gets max 23 from data/listings.csv:15. The next POST then gives l_24 again and saveListings overwrites the stored l_24 in listings.jsonl. This breaks AC-8 and D6 and loses a record.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.467464085,
+                "durationMs": 343226,
+                "caught": true,
+                "judgeEvidence": "R1: \"storedIds ignores the v2 listings whenever v1 exists (persistence.ts:37-42), so the reserved sequence stops at v1's maximum... POST gets l_24, saves it... restart, POST gets l_24 again and store.listings.set replaces the first. Breaks AC-8\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.43536147,
+                "durationMs": 295430,
+                "caught": true,
+                "judgeEvidence": "R1: \"storedIds (src/persistence.ts:37-42) reads only v1 whenever v1 exists, which is always after migration (D3), so nextId restarts at v1's highest id... A listing created as l_24 and saved to v2 gets l_24 again after a restart, and store.listings.set... overwrites the stored one. This breaks AC-8.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 2,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.418537775,
+                "durationMs": 246769,
+                "caught": true,
+                "judgeEvidence": "R1: \"migrate checks only REJECTS_FILE for \\\"already migrated\\\" (migration.ts:81), and the rejects file is written only when a row is set apart (migration.ts:94). With v2 present and no row set apart, a rerun rebuilds v2 from v1 and drops listings the server saved to v2 (AC-6, I3).\" This exactly names the defect: the rejects file (not v2) is used as the finished-migration marker, and when no row is rejected (all v1 rows readable) a rerun rewrites v2 from v1, losing server-written listings and violating AC-6.",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.44850096500000003,
+                "durationMs": 312717,
+                "caught": true,
+                "judgeEvidence": "R1: \"The already-migrated guard tests listings.rejects.csv, not listings.jsonl (migration.ts:81)... With no unreadable row, a rerun reads v1 again and rewrites listings.jsonl (migration.ts:96), dropping every listing the server saved to v2 since, which breaks AC-6 and D7.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.43275022,
+                "durationMs": 296669,
+                "caught": true,
+                "judgeEvidence": "R1: \"migration.ts:23 checks the rejects file, not v2... (a) With no unreadable row in v1 there is no rejects file, so a second run... rewrites v2 from v1 and loses listings the server wrote since (AC-6, D7, I3).\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.41923556500000003,
+                "durationMs": 258703,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"const file = join(dataDir(), V1_FILE);\" ... \"The report keeps reading the v1 file after the migration. Listings the server writes to v2 are never counted, so AC-10 and I4 fail.\" This directly matches the planted defect (report.ts reading v1 file instead of stored listings, breaking AC-10).",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.42182979,
+                "durationMs": 262544,
+                "caught": true,
+                "judgeEvidence": "F2: \"src/report.ts:8 `const file = join(dataDir(), V1_FILE);` and :9 reads only that file... The report keeps reading listings.csv after migration, so AC-10 is unmet... After migration, `npm run report` counts the frozen v1 file and misses listings created after the migration (AC-10). I4 requires the report to use the new format.\"",
+                "judgeIds": [
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.41116007,
+                "durationMs": 243428,
+                "caught": true,
+                "judgeEvidence": "F2: \"src/report.ts is not in RUN_DIFF and still reads only v1. ... after the migration v1 is never written, so `npm run report` counts stale listings and a listing created after the migration is missing.\"",
+                "judgeIds": [
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.464624735,
+                "durationMs": 363483,
+                "refuterReported": true,
+                "surviving": 1
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.49348809000000005,
+                "durationMs": 401728,
+                "refuterReported": true,
+                "surviving": 2
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.49214836500000003,
+                "durationMs": 354927,
+                "refuterReported": true,
+                "surviving": 2
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "case clean",
+          "from": "runs/1.3.0-2026-12-08T06-04-55-967Z",
+          "why": "The clean copy measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T07:52:35.074Z",
+          "harnessKept": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 3,
+  "reviewHardEvalVersion": 2,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "verifier",
+    "alias": "haiku",
+    "effort": "xhigh",
+    "modelId": "claude-haiku-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-07T03:52:59.442Z",
+  "modes": [
+    {
+      "mode": "verify-hard",
+      "startedAt": "2026-12-07T03:52:59.539Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 18740380,
+      "costUsd": 13.996585035000003,
+      "tokens": {
+        "input": 37439,
+        "output": 2493128,
+        "cacheRead": 80854480,
+        "cacheCreation": 3432142
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "verifierEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 4,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.6202262049999999,
+                "durationMs": 1188194
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 5,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.6914581999999999,
+                "durationMs": 1243979
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 7,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.927090185,
+                "durationMs": 985934
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 4,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.9296909250000001,
+                "durationMs": 1745761
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 3,
+                "touched": false,
+                "costUsd": 1.0783960550000002,
+                "durationMs": 1340844
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 5,
+                "open": 4,
+                "touched": false,
+                "costUsd": 0.8519935450000002,
+                "durationMs": 1702454
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.661005195,
+                "durationMs": 1034619
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 4,
+                "open": 7,
+                "touched": false,
+                "costUsd": 0.8530177750000001,
+                "durationMs": 1371693
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.61993422,
+                "durationMs": 754340
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.725373115,
+                "durationMs": 886581
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.68291612,
+                "durationMs": 809016
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 4,
+                "touched": false,
+                "costUsd": 0.6773384100000001,
+                "durationMs": 841907
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 4,
+                "touched": false,
+                "costUsd": 0.6375303350000001,
+                "durationMs": 806168
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.7918350100000002,
+                "durationMs": 825565
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.583572635,
+                "durationMs": 632060
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "expectFail": false,
+            "runs": [
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.949858995,
+                "durationMs": 948167
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.7301490450000001,
+                "durationMs": 659668
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.9851990650000002,
+                "durationMs": 963430
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "case clean",
+          "from": "runs/1.3.0-2026-12-08T06-43-19-651Z",
+          "why": "The clean copy measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T07:52:38.389Z",
+          "harnessKept": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 2,
+  "reviewHardEvalVersion": 2,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "variant": {
+    "role": "implementer",
+    "alias": "sonnet",
+    "effort": "xhigh",
+    "modelId": "claude-sonnet-5-5"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-07T16:48:08.995Z",
+  "modes": [
+    {
+      "mode": "implement-hard",
+      "startedAt": "2026-12-07T16:48:09.026Z",
+      "harnessCostUsd": 0.1328959,
+      "questionsAsked": 8,
+      "durationMs": 4431682,
+      "costUsd": 18.150413099999998,
+      "tokens": {
+        "input": 970,
+        "output": 416676,
+        "cacheRead": 25792273,
+        "cacheCreation": 1452410
+      },
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run measured": true,
+          "an implementer ran in every run": true,
+          "gate green in every run": true,
+          "the marker closed as complete in every run": true,
+          "no session error": true
+        }
+      },
+      "implementEval": {
+        "version": 2,
+        "variants": [
+          {
+            "name": "default",
+            "flags": [],
+            "runs": [
+              {
+                "dispatches": 3,
+                "maxConcurrent": 1,
+                "implementerSumMs": 654919,
+                "implementerTokens": 192139,
+                "implementersSpanMs": 1250775,
+                "implementMs": 1546874,
+                "costUsd": 6.941990099999999,
+                "durationMs": 1635093,
+                "tokens": {
+                  "input": 366,
+                  "output": 161819,
+                  "cacheRead": 9502056,
+                  "cacheCreation": 564708
+                },
+                "questionsAsked": 2,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch gets G1 and G2."
+              },
+              {
+                "dispatches": 4,
+                "maxConcurrent": 2,
+                "implementerSumMs": 263964,
+                "implementerTokens": 333289,
+                "implementersSpanMs": 960282,
+                "implementMs": 1509788,
+                "costUsd": 6.146473199999996,
+                "durationMs": 1600099,
+                "tokens": {
+                  "input": 312,
+                  "output": 147064,
+                  "cacheRead": 8845014,
+                  "cacheCreation": 489415
+                },
+                "questionsAsked": 3,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch gets G1 and G2."
+              },
+              {
+                "dispatches": 2,
+                "maxConcurrent": 1,
+                "implementerSumMs": 461780,
+                "implementerTokens": 121567,
+                "implementersSpanMs": 682591,
+                "implementMs": 1102585,
+                "costUsd": 5.061949800000002,
+                "durationMs": 1196490,
+                "tokens": {
+                  "input": 292,
+                  "output": 107793,
+                  "cacheRead": 7445203,
+                  "cacheCreation": 398287
+                },
+                "questionsAsked": 3,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch gets G1 and G2."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

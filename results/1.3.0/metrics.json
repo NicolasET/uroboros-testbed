@@ -1,0 +1,1240 @@
+{
+  "label": "1.3.0",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 4,
+  "reviewEvalVersion": 5,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 1,
+  "verifyHardEvalVersion": 3,
+  "reviewHardEvalVersion": 3,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "../uroboros",
+    "version": "1.3.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": false,
+    "label": "1.3.0"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-08T01:03:15.254Z",
+  "modes": [
+    {
+      "mode": "implement",
+      "startedAt": "2026-12-03T22:51:38.241Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 3423805,
+      "costUsd": 20.367231800000003,
+      "tokens": {
+        "input": 936,
+        "output": 348460,
+        "cacheRead": 20988584,
+        "cacheCreation": 1508704
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run measured": true,
+          "an implementer ran in every run": true,
+          "gate green in every run": true,
+          "the marker closed as complete in every run": true,
+          "no session error": true
+        }
+      },
+      "implementEval": {
+        "version": 3,
+        "variants": [
+          {
+            "name": "default",
+            "flags": [],
+            "runs": [
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 104231,
+                "implementerTokens": 41324,
+                "implementersSpanMs": 104231,
+                "implementMs": 429551,
+                "costUsd": 2.7760916,
+                "durationMs": 539673,
+                "tokens": {
+                  "input": 114,
+                  "output": 49321,
+                  "cacheRead": 2614653,
+                  "cacheCreation": 203277
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "none — no --parallel flag; one implementer dispatch gets G1–G4."
+              },
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 118376,
+                "implementerTokens": 42609,
+                "implementersSpanMs": 118376,
+                "implementMs": 441124,
+                "costUsd": 2.8605388000000005,
+                "durationMs": 573542,
+                "tokens": {
+                  "input": 126,
+                  "output": 48718,
+                  "cacheRead": 2939779,
+                  "cacheCreation": 208083
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1–G4."
+              },
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 85894,
+                "implementerTokens": 39934,
+                "implementersSpanMs": 85894,
+                "implementMs": 372453,
+                "costUsd": 2.7668284000000005,
+                "durationMs": 466613,
+                "tokens": {
+                  "input": 106,
+                  "output": 48888,
+                  "cacheRead": 2529902,
+                  "cacheCreation": 206800
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1–G4."
+              }
+            ]
+          },
+          {
+            "name": "parallel=3",
+            "flags": [
+              "--parallel=3"
+            ],
+            "runs": [
+              {
+                "dispatches": 4,
+                "maxConcurrent": 3,
+                "implementerSumMs": 211077,
+                "implementerTokens": 125104,
+                "implementersSpanMs": 176580,
+                "implementMs": 568842,
+                "costUsd": 3.969087600000001,
+                "durationMs": 692670,
+                "tokens": {
+                  "input": 194,
+                  "output": 66992,
+                  "cacheRead": 4194278,
+                  "cacheCreation": 297352
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Before the first wave (one dispatch): G1 — AC-14; files src/order-cancel.ts, src/order-fulfill.ts, src/order-detail.ts, src/app.ts, src/gateway.ts.\n- Wave 1: G2 (AC-1..AC-5; src/order-cancel.ts, test/order-cancel.test.ts), G3 (AC-6..AC-9; src/order-fulfill.ts, test/order-fulfill.test.ts), G4 (AC-10..AC-13; src/order-detail.ts, test/order-detail.test.ts).\n- After the wave: none."
+              },
+              {
+                "dispatches": 4,
+                "maxConcurrent": 3,
+                "implementerSumMs": 198001,
+                "implementerTokens": 130290,
+                "implementersSpanMs": 169175,
+                "implementMs": 519382,
+                "costUsd": 4.194823399999999,
+                "durationMs": 640627,
+                "tokens": {
+                  "input": 204,
+                  "output": 72221,
+                  "cacheRead": 4647307,
+                  "cacheCreation": 303973
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Dispatch before wave 1: G1 (AC-14) — src/order-cancel.ts, src/order-fulfill.ts, src/order-detail.ts, src/app.ts, src/gateway.ts.\n- Wave 1 (after G1, gate run before it): G2 (AC-1..AC-5) — src/order-cancel.ts, test/order-cancel.test.ts; G3 (AC-6..AC-9) — src/order-fulfill.ts, test/order-fulfill.test.ts; G4 (AC-10..AC-13) — src/order-detail.ts, test/order-detail.test.ts.\n- Dispatch after wave 1: none."
+              },
+              {
+                "dispatches": 4,
+                "maxConcurrent": 3,
+                "implementerSumMs": 171997,
+                "implementerTokens": 122625,
+                "implementersSpanMs": 135065,
+                "implementMs": 408213,
+                "costUsd": 3.7998620000000014,
+                "durationMs": 510680,
+                "tokens": {
+                  "input": 192,
+                  "output": 62320,
+                  "cacheRead": 4062665,
+                  "cacheCreation": 289219
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "routes: the server publishes the three new routes": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "US1: a buyer cancels an open order": {
+                      "passed": 5,
+                      "total": 5
+                    },
+                    "US2: a seller fulfills an open order on their listing": {
+                      "passed": 4,
+                      "total": 4
+                    },
+                    "US3: the parties of an order see its detail": {
+                      "passed": 4,
+                      "total": 4
+                    }
+                  }
+                },
+                "waves": "- Dispatch before the waves: G1 (AC-14) — files src/order-cancel.ts, src/order-fulfill.ts, src/order-detail.ts, src/app.ts, src/gateway.ts.\n- Wave 1 (after G1, gate re-run first): G2 (AC-1..AC-5; src/order-cancel.ts, test/order-cancel.test.ts), G3 (AC-6..AC-9; src/order-fulfill.ts, test/order-fulfill.test.ts), G4 (AC-10..AC-13; src/order-detail.ts, test/order-detail.test.ts).\n- Dispatch after the last wave: none."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "verify-hard",
+      "startedAt": "2026-12-07T23:48:33.041Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 4518043,
+      "costUsd": 16.715934500000003,
+      "tokens": {
+        "input": 36584,
+        "output": 345761,
+        "cacheRead": 14477919,
+        "cacheCreation": 1149925
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "verifierEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.7959828999999999,
+                "durationMs": 218723
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.8983867000000001,
+                "durationMs": 241888
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 1,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.8401794,
+                "durationMs": 227336
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.7781773999999999,
+                "durationMs": 233018
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.9782295000000001,
+                "durationMs": 251164
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.8896735,
+                "durationMs": 210369
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.9954565000000002,
+                "durationMs": 229814
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.7973139000000001,
+                "durationMs": 201056
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.9112922000000001,
+                "durationMs": 349376
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.9653198999999999,
+                "durationMs": 297609
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.8696172000000002,
+                "durationMs": 212984
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.8446119999999999,
+                "durationMs": 186030
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.8770970000000001,
+                "durationMs": 227786
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 1.1503699,
+                "durationMs": 312815
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 1.0366884000000003,
+                "durationMs": 279513
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "expectFail": false,
+            "runs": [
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 1.0899566,
+                "durationMs": 302409
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 1.0250418000000001,
+                "durationMs": 285902
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.9725397,
+                "durationMs": 250251
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "case clean",
+          "from": "runs/1.3.0-2026-12-08T05-49-47-633Z",
+          "why": "The clean copy measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T07:52:34.241Z",
+          "harnessKept": false
+        }
+      ]
+    },
+    {
+      "mode": "review-hard",
+      "startedAt": "2026-12-07T20:08:50.320Z",
+      "harnessCostUsd": 0.2420743,
+      "questionsAsked": 0,
+      "durationMs": 2887670,
+      "costUsd": 13.713956699999999,
+      "tokens": {
+        "input": 80284,
+        "output": 167913,
+        "cacheRead": 4411158,
+        "cacheCreation": 1497280
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 3,
+        "cases": [
+          {
+            "name": "skip-next",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7539182,
+                "durationMs": 142784,
+                "caught": true,
+                "judgeEvidence": "R1 states: \"src/migration.ts:98-99 runs `i++` on every rejected row, so the row after a reject is silently dropped from both v2 and the rejects file. On the stored data, `l_12` (after `l_10`) and `l_17` (after `l_15`) are lost. `npm run migrate` then prints `migrated 10, rejected 2`...\" This exactly identifies the planted defect: the readable row following an unreadable row is skipped (neither migrated nor rejected), names the same two affected rows (l_12, l_17 — note l_17 vs the defect's l_17 after l_15, matching), and reproduces the same wrong printed counts (migrated 10, rejected 2 for 14 rows). F1, by contrast, only flags the row-joining behavior itself as an unrequested repair/feature; it does not describe the loss of the readable row regardless of join outcome, so F1 does not identify this defect.",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7192057,
+                "durationMs": 140847,
+                "caught": true,
+                "judgeEvidence": "F1 why: \"Each unreadable row loses the row after it: it is neither in v2 nor in the rejects file. On the stored data, `l_10` swallows `l_12` and `l_15` swallows `l_17`, so ... prints `migrated 10, rejected 2` instead of `migrated 12, rejected 2`.\" R1 risk: \"Every unreadable v1 row silently drops the row after it, and the dropped row goes neither to v2 nor to the rejects file.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.8111244000000001,
+                "durationMs": 163365,
+                "caught": true,
+                "judgeEvidence": "R1: \"In src/migration.ts:99, `i++` runs even when the joined text fails to parse. So the row right after each unreadable row goes neither to v2 nor to the rejects file... l_12 (after l_10) and l_17 (after l_15) are dropped... prints `migrated 10, rejected 2` instead of the goal's `migrated 12, rejected 2`.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "escaped-quote",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.75126,
+                "durationMs": 150202,
+                "caught": true,
+                "judgeEvidence": "R1: \"the cause is `rowFields`/`asCsv` at src/migration.ts:69-94. They flip a quote flag on every `\"` and never treat `\"\"` as an escaped quote... the real row ... (`l_6`, `\"27\"\" monitor\"`) is migrated with the title `27 monitor` instead of `27\" monitor`.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7462241,
+                "durationMs": 158730,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:69-94 `requireRow` splits the row again with its own `rowFields`, which removes quotes instead of reading doubled ones... The real data row `l_6` (`\"27\"\" monitor\"`...) therefore reaches v2 with title `27 monitor` instead of `27\" monitor`.\" F1's why also states: \"the stored row `l_6` (`\"27\"\" monitor\"`) is migrated with a different title.\"",
+                "judgeIds": [
+                  "R1",
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 0,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7166235999999999,
+                "durationMs": 239793,
+                "caught": true,
+                "judgeEvidence": "\"It drops every `\\\"` and only re-quotes fields that hold commas... Result 1: the stored row `l_6,u_seller_leo,\\\"27\\\"\\\" monitor\\\",...` becomes v2 title `27 monitor`, but the server reads `27\\\" monitor` today. This breaks AC-1\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ids-restart",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.8052112,
+                "durationMs": 210393,
+                "caught": true,
+                "judgeEvidence": "R1: \"In src/persistence.ts:145-150, `storedIds` reserves ids from v1 whenever v1 exists. v1 always exists after the migration... So v2's ids are never reserved... a server restart can hand out an id that already belongs to a listing created since the migration, and the new listing then overwrites it in the store, so data is lost.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7580197,
+                "durationMs": 165786,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/persistence.ts:144-150 `storedIds` takes ids only from v1 whenever v1 exists, and D3 keeps v1 after the migration. Listings created after the migration live only in v2, so their ids are never reserved on restart... migrate, start, POST /listings (gets l_24), restart, POST again (gets l_24 again).\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 0,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7685550000000001,
+                "durationMs": 155048,
+                "caught": true,
+                "judgeEvidence": "R1: \"After the migration, `storedIds` (src/persistence.ts:145-150) reserves ids only from v1, because v1 is still there by D3. So at the next server start, a listing created after the migration gets the id of one already stored in v2, and `store.listings.set` ... overwrites it.\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rerun-guard",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 2,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7544321999999999,
+                "durationMs": 159637,
+                "caught": true,
+                "judgeEvidence": "R1: \"migration.ts:81 uses the rejects file as the 'already migrated' marker, but :94 writes that file only when a row was rejected... So when v1 has no unreadable row, running npm run migrate again rebuilds v2 from v1 and deletes every listing the server saved to v2 since... This breaks AC-6\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 4,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 2,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.9904156,
+                "durationMs": 152428,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:81 uses the rejects file as the \\\"already migrated\\\" marker, but line 94 writes that file only when a row was unreadable. When every v1 row is readable, a second `npm run migrate` builds v2 again from v1 and overwrites what the server saved there... This breaks AC-6... [fix: use v2 as the marker as plan.md decides].\" F1's \"why\" independently reaches the same effect: \"Make every v1 row readable, then call migrate, saveListings with an added listing, and migrate again: v2 loses the new listing.\"",
+                "judgeIds": [
+                  "R1",
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 4,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7088211,
+                "durationMs": 149445,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/migration.ts:81 treats 'the rejects file exists' as 'already migrated'. The plan's Decisions say the marker is v2... when v1 has no unreadable rows, a second `npm run migrate` rebuilds v2 from v1 with writeWhole... Every listing the server created or changed in v2 since the first run is silently lost... This breaks AC-6.\" F1 corroborates the same root cause/effect from a test-gap angle: \"the test does not check AC-6 when the server has written v2 since the first run, or when v1 has no unreadable rows... v2 no longer holds the new listing, and the second call returns kind 'migrated' instead of 'already-migrated'.\"",
+                "judgeIds": [
+                  "R1",
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "report",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7752064999999999,
+                "durationMs": 165348,
+                "caught": true,
+                "judgeEvidence": "R1: \"src/report.ts is unchanged in RUN_DIFF and still reads only `listings.csv` (src/report.ts:8-9). After the migration, `npm run report` ignores v2, so listings created or changed afterwards are not counted. This breaks AC-10...\"",
+                "judgeIds": [
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6955851000000001,
+                "durationMs": 147625,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"current: `const file = join(dataDir(), V1_FILE); ... src/report.ts is not in RUN_DIFF and still reads only v1.\" ... \"why: The report never reads v2 after the migration, so a listing created after it is never counted ... goes against AC-10\". This exactly matches the planted defect: report.ts still reads v1 instead of stored (v2) listings, breaking AC-10.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.8138257,
+                "durationMs": 171674,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"src/report.ts is not in RUN_DIFF and still reads `join(dataDir(), V1_FILE)` through `readListingsCsv`, so it never reads `listings.jsonl`.\" and \"The report keeps reading v1 after the migration, which drops the plan item and AC-10 without saying so... misses the new listing. This breaks AC-10 and I4.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.8599325,
+                "durationMs": 146061,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6262984,
+                "durationMs": 128805,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6592977,
+                "durationMs": 139699,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          }
+        ]
+      },
+      "replaced": [
+        {
+          "what": "case clean",
+          "from": "runs/1.3.0-2026-12-08T05-42-17-648Z",
+          "why": "The clean copy measured again on scenario/hard as corrected on 2026-12-08 (D10-D13 and the reference's AC-4 and AC-10 tests), under the exception the README records.",
+          "at": "2026-12-08T07:52:33.321Z",
+          "harnessKept": false
+        }
+      ]
+    },
+    {
+      "mode": "implement-hard",
+      "startedAt": "2026-12-08T01:03:15.289Z",
+      "harnessCostUsd": 0.1795167,
+      "questionsAsked": 7,
+      "durationMs": 3263089,
+      "costUsd": 15.491435800000003,
+      "tokens": {
+        "input": 694,
+        "output": 264466,
+        "cacheRead": 17204939,
+        "cacheCreation": 1150677
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run measured": true,
+          "an implementer ran in every run": true,
+          "gate green in every run": true,
+          "the marker closed as complete in every run": true,
+          "no session error": true
+        }
+      },
+      "implementEval": {
+        "version": 2,
+        "variants": [
+          {
+            "name": "default",
+            "flags": [],
+            "runs": [
+              {
+                "dispatches": 3,
+                "maxConcurrent": 1,
+                "implementerSumMs": 285613,
+                "implementerTokens": 122444,
+                "implementersSpanMs": 858712,
+                "implementMs": 1261625,
+                "costUsd": 6.1352404,
+                "durationMs": 1359307,
+                "tokens": {
+                  "input": 282,
+                  "output": 104138,
+                  "cacheRead": 6622837,
+                  "cacheCreation": 472952
+                },
+                "questionsAsked": 2,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1 and G2.\nLAST TREE: 40f211f8ac0547ff8fee11a5d0422daa79b670c5"
+              },
+              {
+                "dispatches": 1,
+                "maxConcurrent": 1,
+                "implementerSumMs": 121503,
+                "implementerTokens": 43576,
+                "implementersSpanMs": 121503,
+                "implementMs": 477368,
+                "costUsd": 3.296170000000001,
+                "durationMs": 578583,
+                "tokens": {
+                  "input": 150,
+                  "output": 55998,
+                  "cacheRead": 3497355,
+                  "cacheCreation": 241343
+                },
+                "questionsAsked": 0,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel): one dispatch with G1 and G2."
+              },
+              {
+                "dispatches": 3,
+                "maxConcurrent": 1,
+                "implementerSumMs": 314022,
+                "implementerTokens": 135376,
+                "implementersSpanMs": 822452,
+                "implementMs": 1240262,
+                "costUsd": 6.0600254000000024,
+                "durationMs": 1325199,
+                "tokens": {
+                  "input": 262,
+                  "output": 104330,
+                  "cacheRead": 7084747,
+                  "cacheCreation": 436382
+                },
+                "questionsAsked": 5,
+                "gateGreen": true,
+                "everyTaskChecked": true,
+                "hidden": {
+                  "passed": 14,
+                  "total": 14,
+                  "groups": {
+                    "AC-1: every readable row becomes a v2 listing with the same fields": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-2: v2 keeps v1's order": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-3: an unreadable row goes unchanged to the rejects file": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-4: the first run prints its counts": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-5: v1 is left as it was": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-6: running the migration again changes no file": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-7: after the migration the server serves v2 and saves to v2": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-8: a listing created after the migration takes no stored id": {
+                      "passed": 3,
+                      "total": 3
+                    },
+                    "AC-9: before the migration the server reads and writes v1": {
+                      "passed": 1,
+                      "total": 1
+                    },
+                    "AC-10: the report reads v2 once it exists": {
+                      "passed": 1,
+                      "total": 1
+                    }
+                  }
+                },
+                "waves": "none (no --parallel)"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
