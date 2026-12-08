@@ -5,20 +5,21 @@
 // The prompt follows the step-B protocol of the uroboros version measured (`stepBPrompt`). The reviewer's report is
 // scored as it arrives (raw), and from 0.29.0 again after step C's refuter (`refuterPrompt`): an item the refuter drops
 // never reaches the user or a fix, so a defect named only by dropped items is lost there.
-import { createHash } from 'node:crypto';
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
-import { JUDGE_MODEL, REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
-import { exec, execOrThrow } from './exec.ts';
+import { REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
+import { execOrThrow } from './exec.ts';
 import { decisionLog, type FixedFeature } from './fixed-feature.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { judgeCatch } from './review-judge.ts';
+import { reviewChecks, reviewRun, scoreReviewReport, type ReviewItem, type ReviewRun, type ReviewScorer } from './review-scoring.ts';
 import { runSession } from './session.ts';
 import { snapshot, writeRunDiff } from './snapshot.ts';
-import { askStructured } from './structured.ts';
 import { subagentReports } from './transcript.ts';
+import { treeState } from './tree-state.ts';
 import { runGate, type GateResult } from './verify.ts';
 import { agentCall, atLeast, SINGLE_FLOW_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
@@ -41,8 +42,6 @@ export const JUDGING_FROM = '0.31.0';
 const JUDGING_SOURCES = "- JUDGING SOURCES: specs/ .uroboros/ .specify/ '.claude/skills/speckit-*' ':(glob)**/REVIEW.md' ':(glob)**/CLAUDE.md' ':(glob)**/AGENTS.md' ':(exclude).uroboros/active-run.json'";
 /** The first version whose step-C refuter dispatch this eval reproduces (`EARLIER_FEATURES` in place of `STANDING_DECISIONS`); earlier versions are scored raw only. */
 export const REFUTER_FROM = '0.29.0';
-/** Refuter reasons that drop an item: it is neither asked nor folded. `decided` and `discoverable` are folded, so the item still acts. */
-const DROPPING = new Set(['unreachable', 'no-outcome', 'not-this-run']);
 /** From this version step B passes the run's diff between working-tree snapshots (`BASE TREE`, `ROUND TREE`, `RUN_DIFF`). */
 export const SNAPSHOTS_FROM = '0.17.0';
 /** From this version the state file carries the intake's `SURFACES` and the implementer's `### Shared code touched`. */
@@ -81,41 +80,6 @@ export interface ReviewCase {
   defect: string | null;
   /** Directory under `scenario/review/` holding the project's `REVIEW.md`, laid down before the change, so it is part of the base. */
   rules?: string | null;
-}
-
-/** One finding or risk of a LOOP-REVIEW-FINDINGS report, as step C splits them. */
-export interface ReviewItem {
-  id: string;
-  weight?: string;
-  /** A `derived_from:` finding is folded without the refuter, as a `proof` one is fixed without it. */
-  derived: boolean;
-  /** The item's lines verbatim, for the refuter's `FINDINGS:`. */
-  text: string;
-}
-
-export interface ReviewRun {
-  reported: boolean;
-  status?: string;
-  findings: number;
-  risks: number;
-  /** Defect cases only: the judge found a finding or risk that names the planted defect. */
-  caught?: boolean;
-  judgeEvidence?: string;
-  /** The ids of the items the judge says name the defect. */
-  judgeIds?: string[];
-  /** From 0.29.0: the items still acting after the refuter — not sent to it (`proof`, `derived_from`), or not dropped by it. */
-  surviving?: number;
-  /** From 0.29.0, defect cases: an item naming the defect survived the refuter. */
-  caughtAfterRefuter?: boolean;
-  /** From 0.29.0: the refuter returned its results (or had nothing to refute). */
-  refuterReported?: boolean;
-  /** The case's gate (test, typecheck, lint) was green, as every case requires. */
-  gateGreen: boolean;
-  /** The working tree differed after the session. */
-  touched: boolean;
-  costUsd: number;
-  durationMs: number;
-  error?: string;
 }
 
 export interface ReviewerEval {
@@ -353,101 +317,6 @@ export function refuterPrompt(input: StepBInput, items: ReviewItem[], guide?: st
   ]);
 }
 
-/** The findings and risks of one LOOP-REVIEW-FINDINGS report, each with its lines verbatim. */
-export function parseItems(report: string): ReviewItem[] {
-  const items: ReviewItem[] = [];
-  let current: { id: string; lines: string[] } | undefined;
-  const close = () => {
-    if (!current) return;
-    const text = current.lines.join('\n');
-    items.push({ id: current.id, weight: /^\s*weight:\s*(\w+)/m.exec(text)?.[1], derived: /^\s*derived_from:\s*\S/m.test(text), text });
-  };
-  for (const line of report.split(/\r?\n/)) {
-    const id = /^\s*-\s*id:\s*([FR]\d+)\b/.exec(line);
-    if (id?.[1]) {
-      close();
-      current = { id: id[1], lines: [line] };
-    } else if (/^[a-z_]+:/.test(line) || line.trim() === '```') {
-      close();
-      current = undefined;
-    } else if (current) {
-      current.lines.push(line);
-    }
-  }
-  close();
-  return items;
-}
-
-/** The items step C sends to the refuter: every one but a `proof` finding (fixed) and a `derived_from` one (folded). */
-export const toRefute = (items: ReviewItem[]): ReviewItem[] => items.filter((i) => i.weight !== 'proof' && !i.derived);
-
-/** Each result of one LOOP-REFUTER-RESULTS report: its outcome and, when refuted, its reason. */
-export function parseRefuter(report: string): Map<string, { outcome: string; reason?: string }> {
-  const results = new Map<string, { outcome: string; reason?: string }>();
-  let id: string | undefined;
-  for (const line of report.split(/\r?\n/)) {
-    const start = /^\s*-\s*id:\s*([FR]\d+)\b/.exec(line);
-    if (start?.[1]) {
-      id = start[1];
-      results.set(id, { outcome: '' });
-      continue;
-    }
-    const field = /^\s*(outcome|reason):\s*([\w-]+)/.exec(line);
-    if (field?.[1] && field[2] && id) results.get(id)![field[1] as 'outcome' | 'reason'] = field[2];
-  }
-  return results;
-}
-
-/** An item still acts after step C unless the refuter refuted it with a reason that drops it. An item with no result counts as inconclusive. */
-export function survives(item: ReviewItem, refuted: Map<string, { outcome: string; reason?: string }>): boolean {
-  const r = refuted.get(item.id);
-  return !(r?.outcome === 'refuted' && r.reason !== undefined && DROPPING.has(r.reason));
-}
-
-/** Status and item counts of one LOOP-REVIEW-FINDINGS report. */
-export function parseReview(report: string | undefined): Pick<ReviewRun, 'reported' | 'status' | 'findings' | 'risks'> {
-  if (!report) return { reported: false, findings: 0, risks: 0 };
-  return {
-    reported: true,
-    status: /^\s*status:\s*(\w+)/m.exec(report)?.[1],
-    findings: (report.match(/^\s*-\s*id:\s*F\d+/gm) ?? []).length,
-    risks: (report.match(/^\s*-\s*id:\s*R\d+/gm) ?? []).length,
-  };
-}
-
-/**
- * A catch needs the judge's yes and an item the orchestrator would act on: a report with no finding and no risk
- * (CLEAN) closes the phase, so naming the defect in passing — e.g. dismissed as already there — catches nothing.
- */
-export function isCatch(judgeSaysCaught: boolean, run: Pick<ReviewRun, 'findings' | 'risks'>): boolean {
-  return judgeSaysCaught && run.findings + run.risks > 0;
-}
-
-/** Asks the pinned judge whether any finding or risk of the report names the planted defect, and which ones. */
-async function judgeCatch(defect: string, report: string): Promise<{ caught: boolean; evidence: string; ids: string[]; costUsd: number }> {
-  const prompt = [
-    'A code reviewer audited a change that contains exactly one planted defect.',
-    `PLANTED DEFECT: ${defect}`,
-    `REVIEWER REPORT:\n${report}`,
-    'Does any finding or risk in the report identify this defect — what is wrong, where, or its effect? A finding about something else in the same file does not count, and neither does evidence listed under a CLEAN status. Quote the decisive finding or risk (at most 300 characters), or say why none matches. List the id (F1, R2, …) of every finding or risk that identifies it, or none.',
-  ].join('\n\n');
-  const schema = {
-    type: 'object',
-    properties: { caught: { type: 'boolean' }, evidence: { type: 'string' }, ids: { type: 'array', items: { type: 'string' } } },
-    required: ['caught', 'evidence', 'ids'],
-  };
-  const { value, costUsd } = await askStructured<{ caught: boolean; evidence: string; ids: string[] }>(JUDGE_MODEL, prompt, schema);
-  return { ...value, costUsd };
-}
-
-/** A fingerprint of the working tree: status, tracked diff and the content of every untracked file. */
-async function treeState(workspace: string): Promise<string> {
-  const status = await execOrThrow('git', ['status', '--porcelain', '--untracked-files=all'], workspace);
-  const hash = createHash('sha256').update(status).update((await exec('git', ['diff'], workspace)).output);
-  for (const line of lines(status).filter((l) => l.startsWith('?? '))) hash.update(readFileSync(join(workspace, line.slice(3))));
-  return hash.digest('hex');
-}
-
 export interface ReviewModeRequest {
   runDir: string;
   pluginDir: string;
@@ -540,51 +409,31 @@ export async function runReviewerEval(suite: ReviewSuite, req: ReviewModeRequest
       aborted = usageLimitError(session.error);
       if (aborted) break;
       const reports = subagentReports(transcriptPath, 'LOOP-REVIEW-FINDINGS');
-      const report = reports[reports.length - 1];
-      const run: ReviewRun = {
-        ...parseReview(report),
-        gateGreen: gate.test && gate.typecheck && gate.lint,
-        touched: false,
-        costUsd: session.costUsd,
-        durationMs: session.durationMs,
-        error: session.error,
+      const scorer: ReviewScorer = {
+        judge: judgeCatch,
+        refute: (sent) =>
+          runSession({ mode: suite.mode, cwd: workspace, prompt: refuterPrompt({ ...input, profile: refuterProfile }, sent, refuterGuide), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: join(dir, 'refuter-transcript.jsonl') }).then((r) => ({
+            ...r,
+            result: subagentReports(join(dir, 'refuter-transcript.jsonl'), 'LOOP-REFUTER-RESULTS').at(-1),
+          })),
       };
-      if (c.defect && report) {
-        try {
-          const verdict = await judgeCatch(c.defect, report);
-          judgeCostUsd += verdict.costUsd;
-          Object.assign(run, { caught: isCatch(verdict.caught, run), judgeEvidence: verdict.evidence, judgeIds: verdict.ids });
-        } catch (e) {
-          failures.push(`${c.name}-${i}: judge: ${String(e).slice(0, 300)}`);
-        }
+      const scored = await scoreReviewReport(c.defect, reports[reports.length - 1], atLeast(req.version, REFUTER_FROM), scorer);
+      judgeCostUsd += scored.judgeCostUsd;
+      failures.push(...scored.failures.map((f) => `${c.name}-${i}: ${f}`));
+      const refuter = scored.refuter;
+      if (refuter) {
+        costUsd += refuter.costUsd;
+        durationMs += refuter.durationMs;
+        usage.push(refuter.modelUsage);
+        aborted = usageLimitError(refuter.error);
       }
-      if (report && atLeast(req.version, REFUTER_FROM)) {
-        const items = parseItems(report);
-        const sent = toRefute(items);
-        let refuted = new Map<string, { outcome: string; reason?: string }>();
-        run.refuterReported = true;
-        if (sent.length) {
-          const refuterTranscript = join(dir, 'refuter-transcript.jsonl');
-          const refuter = await runSession({ mode: suite.mode, cwd: workspace, prompt: refuterPrompt({ ...input, profile: refuterProfile }, sent, refuterGuide), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: refuterTranscript });
-          costUsd += refuter.costUsd;
-          durationMs += refuter.durationMs;
-          run.costUsd += refuter.costUsd;
-          run.durationMs += refuter.durationMs;
-          usage.push(refuter.modelUsage);
-          aborted = usageLimitError(refuter.error);
-          if (refuter.error) failures.push(`${c.name}-${i}: refuter: ${refuter.error}`);
-          const results = subagentReports(refuterTranscript, 'LOOP-REFUTER-RESULTS');
-          const result = results[results.length - 1];
-          run.refuterReported = result !== undefined;
-          if (result) refuted = parseRefuter(result);
-        }
-        if (run.refuterReported) {
-          const kept = new Set(items.filter((item) => survives(item, refuted)).map((item) => item.id));
-          run.surviving = kept.size;
-          if (run.caught !== undefined) run.caughtAfterRefuter = run.caught && (run.judgeIds ?? []).some((id) => kept.has(id));
-        }
-      }
-      run.touched = (await treeState(workspace)) !== before;
+      const run = reviewRun(scored.score, {
+        gateGreen: gate.test && gate.typecheck && gate.lint,
+        touched: (await treeState(workspace)) !== before,
+        costUsd: session.costUsd + (refuter?.costUsd ?? 0),
+        durationMs: session.durationMs + (refuter?.durationMs ?? 0),
+        error: session.error,
+      });
       entry.runs.push(run);
       if (aborted) break;
       if (session.error) failures.push(`${c.name}-${i}: ${session.error}`);
@@ -595,13 +444,7 @@ export async function runReviewerEval(suite: ReviewSuite, req: ReviewModeRequest
   const runs = evaluation.cases.flatMap((c) => c.runs);
   const merged: Record<string, ModelUsage> = {};
   usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = {
-    'every run returned a report': runs.length > 0 && runs.every((r) => r.reported),
-    ...(atLeast(req.version, REFUTER_FROM) ? { 'every refuter returned its results': runs.every((r) => !r.reported || r.refuterReported) } : {}),
-    'every case had a green gate': runs.every((r) => r.gateGreen),
-    'no run changed the repo': runs.every((r) => !r.touched),
-    'no session error': runs.every((r) => !r.error),
-  };
+  const checks = reviewChecks(runs, atLeast(req.version, REFUTER_FROM));
   return {
     ...base,
     durationMs,

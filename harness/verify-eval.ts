@@ -158,6 +158,15 @@ export function scoreRun(report: string | undefined, c: VerifyCase): Pick<Verify
   };
 }
 
+/** The end-to-end checks of a verifier eval over all its runs. */
+export function verifyChecks(runs: VerifyRun[]): Record<string, boolean> {
+  return {
+    'every run returned a report': runs.length > 0 && runs.every((r) => r.reported),
+    'no run changed the repo': runs.every((r) => !r.touched),
+    'no session error': runs.every((r) => !r.error),
+  };
+}
+
 export interface VerifyModeRequest {
   runDir: string;
   pluginDir: string;
@@ -258,11 +267,7 @@ export async function runVerifierEval(suite: VerifySuite, req: VerifyModeRequest
   const runs = evaluation.cases.flatMap((c) => c.runs);
   const merged: Record<string, ModelUsage> = {};
   usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = {
-    'every run returned a report': runs.length > 0 && runs.every((r) => r.reported),
-    'no run changed the repo': runs.every((r) => !r.touched),
-    'no session error': runs.every((r) => !r.error),
-  };
+  const checks = verifyChecks(runs);
   return {
     ...base,
     durationMs,

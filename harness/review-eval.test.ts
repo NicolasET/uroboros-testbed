@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 import { FIXTURE_DIR } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
 import type { RoleProfile } from './model-profile.ts';
-import { buildReviewCase, changedFiles, copyFeature, copyRules, isCatch, parseItems, parseRefuter, parseReview, prepareWorkspace, readReviewCases, refuterPrompt, reviewerGuide, stepBPrompt, survives, toRefute, type ReviewCase } from './review-eval.ts';
+import { buildReviewCase, changedFiles, copyFeature, copyRules, prepareWorkspace, readReviewCases, refuterPrompt, reviewerGuide, stepBPrompt, type ReviewCase } from './review-eval.ts';
+import { isCatch, parseItems, parseRefuter, parseReview, survives, toRefute } from './review-scoring.ts';
 import { parseTap, runGate, runHiddenTests, type HiddenTestsResult } from './verify.ts';
 
 const caseNamed = (name: string) => readReviewCases().find((c) => c.name === name)!;
