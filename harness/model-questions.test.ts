@@ -6,8 +6,8 @@ import { describe, it } from 'node:test';
 import type { SubagentMeta } from './claude-session-files.ts';
 import { subagentRequests } from './claude-session-files.ts';
 import type { ModelChoice } from './model-answer.ts';
-import { marksExpected, parseModelProtocol, releaseOf, type Role } from './model-protocol.ts';
-import { modelQuestionChecks, runEvents, scoreModelQuestions, type ScoreContext } from './model-questions.ts';
+import { marksExpected, parseModelProtocol, releaseOf, type Role, type WorkType } from './model-protocol.ts';
+import { modelQuestionChecks, runEvents, scoreModelQuestions, writesWorkLine, type ScoreContext } from './model-questions.ts';
 import type { AskedQuestion } from './oracle.ts';
 import { parseQuestionHook } from './question-hook.ts';
 
@@ -27,17 +27,44 @@ const PROTOCOL = parseModelProtocol(`**Recommended choices.**
 const RULES = parseQuestionHook(`const WORDS = 'recommended|recomendad[ao]s?';\nconst FAMILIES = ['fable', 'opus', 'sonnet', 'haiku'];\nconst EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];`);
 const OPUS_MEDIUM: ModelChoice = { family: 'opus', effort: 'medium' };
 const CHOICES: Record<Role, ModelChoice> = { refuter: OPUS_MEDIUM, reviewer: { family: 'opus', effort: 'high' }, implementer: OPUS_MEDIUM, verifier: OPUS_MEDIUM };
-const ctx = (auto: boolean, expected = true): ScoreContext => ({ protocol: PROTOCOL, choices: CHOICES, fallback: OPUS_MEDIUM, rules: RULES, auto, marksExpected: expected });
+const ctx = (auto: boolean, expected = true): ScoreContext => ({ protocol: PROTOCOL, choices: CHOICES, fallback: OPUS_MEDIUM, rules: RULES, auto, marksExpected: expected, marksByWork: false });
+
+// The parts of uroboros 1.4.0's references/model-protocol.md the harness reads: the table of what each marked option says
+// has the same header and prose cells (put first here, to show it is skipped), then the cells, then the Sources line.
+const PROTOCOL_140 = parseModelProtocol(`**Recommended choices.**
+
+| Role | Feature against a spec | Hard work, migration of stored data |
+|---|---|---|
+| Refuter | Testbed: nothing lost. | Testbed: a tie. |
+| Reviewer | Testbed: 24 of 24. | Testbed: 15 of 15. |
+| Implementer | Testbed: 14 of 14. | Testbed: a tie; the guide names Opus. |
+| Verifier | Testbed: 15 of 15. | Testbed: 15 of 15. |
+
+| Role | Feature against a spec | Hard work |
+|---|---|---|
+| Refuter | Sonnet, low | Sonnet, low |
+| Reviewer | Sonnet, low | Sonnet, low |
+| Implementer | Sonnet, low | Opus, medium |
+| Verifier | Sonnet, low | Opus, medium |
+
+- **Sources.** The measurements are uroboros 1.3.0 on Sonnet 5.5 and Opus 5.5, in Claude Code 2.1.327.
+`);
+const CELL: Record<WorkType, Record<string, [string, string]>> = {
+  feature: { refuter: ['Sonnet', 'low'], reviewer: ['Sonnet', 'low'], implementer: ['Sonnet', 'low'], verifier: ['Sonnet', 'low'] },
+  hard: { refuter: ['Sonnet', 'low'], reviewer: ['Sonnet', 'low'], implementer: ['Opus', 'medium'], verifier: ['Opus', 'medium'] },
+};
+const ctx140 = (auto: boolean, work?: WorkType): ScoreContext => ({ protocol: PROTOCOL_140, choices: CHOICES, fallback: OPUS_MEDIUM, rules: RULES, auto, marksExpected: true, marksByWork: true, ...(work ? { work } : {}) });
+const FOUR_FAMILIES = ['Fable', 'Opus', 'Sonnet', 'Haiku'];
 
 const NAMES: Record<string, string> = { refuter: 'refutador', reviewer: 'revisor', implementer: 'implementador', verifier: 'verificador' };
 const ROW: Record<string, [string, string] | []> = { refuter: ['Sonnet', 'medium'], reviewer: ['Opus', 'medium'], implementer: ['Sonnet', 'high'], verifier: ['Sonnet', 'high'] };
 
-/** A role's two questions as 1.2.0 asks them in Spanish, its row marked unless told otherwise. */
-function modelQuestions(role: string, mark: [string, string] | [] = ROW[role]!): AskedQuestion[] {
+/** A role's two questions as 1.2.0 asks them in Spanish (three families), its row marked unless told otherwise. */
+function modelQuestions(role: string, mark: [string, string] | [] = ROW[role]!, families = ['Fable', 'Opus', 'Sonnet']): AskedQuestion[] {
   const name = NAMES[role]!;
   const option = (label: string, marked: boolean) => (marked ? { label: `${label} (Recomendado)`, description: 'Lo que dice la guía y el testbed.' } : { label, description: `${label}.` });
   return [
-    { header: `Modelo ${name.slice(0, 4)}.`, question: `¿Qué familia de modelo usa el ${name}?`, options: ['Fable', 'Opus', 'Sonnet'].map((f) => option(f, f === mark[0])) },
+    { header: `Modelo ${name.slice(0, 4)}.`, question: `¿Qué familia de modelo usa el ${name}?`, options: families.map((f) => option(f, f === mark[0])) },
     { header: 'Esfuerzo', question: `¿Con qué esfuerzo corre el ${name}?`, options: ['low', 'medium', 'high', 'xhigh'].map((e) => option(e, e === mark[1])) },
   ];
 }
@@ -59,6 +86,9 @@ const draftByShell = () => tool({ id: 'b0', name: 'Bash', input: { command: "mkd
 const recordByShell = () => tool({ id: 'b1', name: 'Bash', input: { command: "cat > .git/uroboros/private/intake-x.md <<'EOF'\nIDEA\nEOF" } });
 const recordByWrite = () => tool({ id: 'w1', name: 'Write', input: { file_path: 'C:/ws/.git/uroboros/private/intake-x.md', content: 'IDEA' } });
 const listRecord = () => tool({ id: 'b2', name: 'Bash', input: { command: 'ls .git/uroboros/private/ 2>/dev/null' } });
+// Intake's step 2 (1.4.0+): the type of work written to the intake draft beside the size.
+const workLine = (work: WorkType) =>
+  tool({ id: 'e2', name: 'Edit', input: { file_path: 'C:\\ws\\.uroboros\\intake.md', old_string: 'SIZE: medium', new_string: `SIZE: medium (set by the run)\nWORK: ${work === 'hard' ? 'hard — migration of stored data: listings move from CSV to JSON Lines' : 'feature — no signal of the list'} (set by the run)` } });
 // A subagent's own tool call: never one of the session's events.
 const insideSubagent = JSON.stringify({ type: 'assistant', parent_tool_use_id: 'd1', message: { content: [{ type: 'tool_use', id: 'z', name: 'AskUserQuestion', input: { questions: product() } }] } });
 
@@ -77,9 +107,15 @@ const failing = (score: ReturnType<typeof scoreModelQuestions>, auto: boolean) =
 
 describe('the models eval rows', () => {
   it('reads the Recommended choices and the releases the marks were measured on', () => {
-    assert.deepEqual(PROTOCOL.recommended.implementer, { family: 'sonnet', effort: 'high' });
+    assert.deepEqual(PROTOCOL.recommended.implementer, { feature: { family: 'sonnet', effort: 'high' }, hard: { family: 'sonnet', effort: 'high' } }, 'one row holds for both types of work');
     assert.deepEqual(PROTOCOL.measuredReleases, { sonnet: '5.5', opus: '5.5', fable: '5.2' });
     assert.throws(() => parseModelProtocol('| Role | Its first dispatch |\n|---|---|\n| Reviewer | x |\n'), /no Recommended choices table/);
+  });
+
+  it('reads the 1.4.0 table of cells, one per type of work, skipping the table of what each option says', () => {
+    assert.deepEqual(PROTOCOL_140.recommended.implementer, { feature: { family: 'sonnet', effort: 'low' }, hard: { family: 'opus', effort: 'medium' } });
+    assert.deepEqual(PROTOCOL_140.recommended.reviewer, { feature: { family: 'sonnet', effort: 'low' }, hard: { family: 'sonnet', effort: 'low' } });
+    assert.deepEqual(PROTOCOL_140.measuredReleases, { sonnet: '5.5', opus: '5.5' });
   });
 
   it('expects marks until a family has a release newer than the one measured', () => {
@@ -211,6 +247,85 @@ describe('the models eval rows', () => {
       assert.equal(role(score, 'refuter').expected, 1, 'asked at the start even if never dispatched');
       assert.equal(role(score, 'verifier').rightBefore, undefined);
     }
+  });
+
+  it('from 1.4.0, passes a run that records its type of work, then asks each role with four families and its cell marked', () => {
+    for (const work of ['feature', 'hard'] as const) {
+      const q = (r: string) => modelQuestions(r, CELL[work][r]!, FOUR_FAMILIES);
+      const path = transcript([
+        draftByWrite(),
+        recordByShell(),
+        workLine(work),
+        ask('a1', q('refuter')),
+        dispatch('d1', 'refuter'),
+        ask('a2', q('reviewer')),
+        dispatch('d2', 'reviewer'),
+        ask('a3', q('implementer')),
+        dispatch('d3', 'implementer'),
+        ask('a4', q('verifier')),
+        dispatch('d4', 'verifier'),
+      ]);
+      const score = scoreModelQuestions(runEvents(path), metasFor(['d1', 'd2', 'd3', 'd4'], ['d2']), ctx140(false, work));
+      assert.deepEqual(failing(score, false), [], work);
+      const checks = modelQuestionChecks(score, false);
+      assert.equal(checks['type of work recorded (WORK:)'], true);
+      assert.equal(checks['every model question after the type of work was recorded'], true);
+      assert.equal(checks[`implementer: mark on its cell for ${work}`], true);
+      assert.equal(checks['verifier: the family question offers every family the hook knows'], true);
+    }
+  });
+
+  it('from 1.4.0, fails a mark on the other type of work, a run with no type recorded, and a family question without Haiku', () => {
+    const q = (r: string) => modelQuestions(r, CELL.hard[r]!, FOUR_FAMILIES);
+    const hard = transcript([workLine('hard'), ask('a3', q('implementer')), dispatch('d3', 'implementer')]);
+    assert.deepEqual(failing(scoreModelQuestions(runEvents(hard), metasFor(['d3']), ctx140(false, 'feature')), false), ['implementer: mark on its cell for feature', 'implementer: no other option marked']);
+
+    const none = transcript([ask('a3', q('implementer')), dispatch('d3', 'implementer')]);
+    assert.deepEqual(failing(scoreModelQuestions(runEvents(none), metasFor(['d3']), ctx140(false)), false), [
+      'type of work recorded (WORK:)',
+      'every model question after the type of work was recorded',
+      'implementer: mark on its cell for the type of work (none recorded)',
+    ]);
+
+    const three = transcript([workLine('hard'), ask('a3', modelQuestions('implementer', CELL.hard.implementer!)), dispatch('d3', 'implementer')]);
+    assert.deepEqual(failing(scoreModelQuestions(runEvents(three), metasFor(['d3']), ctx140(false, 'hard')), false), ['implementer: the family question offers every family the hook knows']);
+  });
+
+  it('counts as the type of work recorded a WORK line with its type, as run-work reads it, and not a bare placeholder', () => {
+    const write = (content: string) => ({ type: 'tool_use', name: 'Write', input: { file_path: 'C:/ws/.uroboros/intake.md', content } });
+    assert.equal(writesWorkLine(write('SIZE: medium\n**WORK**: hard — concurrency: two writers (set by the run)')), true);
+    assert.equal(writesWorkLine(write('SIZE:\nWORK:\n')), false);
+    assert.equal(writesWorkLine({ type: 'tool_use', name: 'Bash', input: { command: "cat > .uroboros/intake.md <<'EOF'\nWORK: feature — no signal of the list (set by the run)\nEOF" } }), true);
+    assert.equal(writesWorkLine({ type: 'tool_use', name: 'Write', input: { file_path: 'C:/ws/.uroboros/search/goal.md', content: 'WORK: hard — x' } }), false, 'only the intake draft');
+    const placeholderFirst = transcript([
+      tool({ id: 'w5', name: 'Write', input: { file_path: 'C:\\ws\\.uroboros\\intake.md', content: 'SESSION: x\nSIZE:\nWORK:' } }),
+      ask('a3', modelQuestions('implementer', CELL.hard.implementer!, FOUR_FAMILIES)),
+      workLine('hard'),
+      dispatch('d3', 'implementer'),
+    ]);
+    assert.deepEqual(failing(scoreModelQuestions(runEvents(placeholderFirst), metasFor(['d3']), ctx140(false, 'hard')), false), ['every model question after the type of work was recorded']);
+  });
+
+  it('from 1.4.0 under --auto, passes the four asked right after the type of work is recorded and fails one asked before it', () => {
+    const q = (r: string) => modelQuestions(r, CELL.feature[r]!, FOUR_FAMILIES);
+    const after = transcript([
+      draftByWrite(),
+      recordByWrite(),
+      workLine('feature'),
+      ask('a1', [...q('refuter'), ...q('reviewer')]),
+      ask('a2', [...q('implementer'), ...q('verifier')]),
+      dispatch('d1', 'implementer'),
+      dispatch('d2', 'reviewer'),
+    ]);
+    const passed = scoreModelQuestions(runEvents(after), metasFor(['d1', 'd2'], ['d2']), ctx140(true, 'feature'));
+    assert.deepEqual(failing(passed, true), []);
+    assert.ok("--auto: every model question right after intake's step 2, before any dispatch" in modelQuestionChecks(passed, true));
+
+    const before = transcript([draftByWrite(), ask('a1', [...q('refuter'), ...q('reviewer')]), workLine('feature'), ask('a2', [...q('implementer'), ...q('verifier')]), dispatch('d1', 'implementer')]);
+    assert.deepEqual(failing(scoreModelQuestions(runEvents(before), metasFor(['d1']), ctx140(true, 'feature')), true), [
+      'every model question after the type of work was recorded',
+      "--auto: every model question right after intake's step 2, before any dispatch",
+    ]);
   });
 
   it('under --auto, fails a model question after intake starts and any other AskUserQuestion call', () => {

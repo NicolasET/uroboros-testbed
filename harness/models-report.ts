@@ -2,7 +2,7 @@
 import type { ModelChoice } from './model-answer.ts';
 import type { RoleQuestionScore } from './model-questions.ts';
 import type { ModelsEval, ModelsRun } from './models-eval.ts';
-import { ROLES } from './model-protocol.ts';
+import { ROLES, storedCell } from './model-protocol.ts';
 import { thousands } from './orchestrator-tokens.ts';
 import type { ModeResult } from './results.ts';
 
@@ -15,7 +15,8 @@ const ROLE_ROWS: Array<[name: string, show: (r: RoleQuestionScore) => string]> =
   ['asked right before its first dispatch (no other dispatch between)', (r) => yes(r.rightBefore)],
   ['one call, family and effort as two questions', (r) => (r.asked ? yes(r.twoQuestions) : 'n/a')],
   ['labels are families and efforts', (r) => yes(r.labels)],
-  ['marks as the protocol says (its row; none after a newer release)', (r) => (r.asked ? yes(r.markOnRow) : 'n/a')],
+  ['marks as the protocol says (its row, from 1.4.0 its cell for the type of work; none after a newer release)', (r) => (r.asked ? yes(r.markOnRow) : 'n/a')],
+  ['the family question offers every family the hook knows (from 1.4.0)', (r) => yes(r.familyOptions)],
   ['marked option described', (r) => (r.asked ? yes(r.markDescribed) : 'n/a')],
   ['no other option marked', (r) => (r.asked ? yes(r.noOtherMark) : 'n/a')],
   ['answered', (r) => pair(r.answered)],
@@ -31,12 +32,13 @@ function runSection(run: ModelsRun, models: ModelsEval): string[] {
     lines.push(
       `| | ${ROLES.join(' | ')} |`,
       `|---|${ROLES.map(() => '---|').join('')}`,
-      `| its row (the mark) | ${ROLES.map((role) => pair(models.protocol.recommended[role])).join(' | ')} |`,
+      `| its ${score.marksByWork ? `cell for ${run.work?.type ?? 'feature (no type recorded)'}` : 'row'} (the mark) | ${ROLES.map((role) => pair(storedCell(models.protocol.recommended[role], run.work?.type ?? 'feature'))).join(' | ')} |`,
       `| its agent's frontmatter | ${ROLES.map((role) => pair(models.frontmatter[role])).join(' | ')} |`,
     );
     for (const [name, show] of ROLE_ROWS) lines.push(`| ${name} | ${roles.map(show).join(' | ')} |`);
     lines.push('', `- options marked outside the model questions: ${score.marksOutside}; \`AskUserQuestion\` calls the hook refused: ${score.refused}`);
-    if (run.auto) lines.push(`- \`--auto\`: every model question before intake's first act: ${yes(score.allAtStart)}; no other \`AskUserQuestion\` call: ${yes(score.onlyModelCalls)}`);
+    if (score.marksByWork) lines.push(`- type of work: ${run.work ? `\`${run.work.line}\`` : 'none recorded'}; every model question after it was recorded: ${yes(score.workBeforeQuestions)}`);
+    if (run.auto) lines.push(`- \`--auto\`: every model question ${score.marksByWork ? "right after intake's step 2, before any dispatch" : "before intake's first act"}: ${yes(score.allAtStart)}; no other \`AskUserQuestion\` call: ${yes(score.onlyModelCalls)}`);
   }
   lines.push(`- other questions (the oracle): ${run.questionsAsked}; cost $${run.costUsd.toFixed(2)}; ${(run.durationMs / 60000).toFixed(1)} min`);
   if (run.orchestrator) lines.push(`- orchestrator: ${run.orchestrator.requests} requests · median / p90 context ${thousands(run.orchestrator.medianContext)} / ${thousands(run.orchestrator.p90Context)} · ${thousands(run.orchestrator.total)} tokens`);
@@ -50,7 +52,7 @@ export function modelsSection(current: ModeResult, previous?: ModeResult): strin
   const passed = (r: ModeResult) => Object.values(r.e2e.checks).filter(Boolean).length;
   const releases = Object.entries(models.protocol.measuredReleases).map(([f, v]) => `${f} ${v}`).join(', ') || 'none named';
   const lines = [
-    `The harness answered each role's question with neither its marked row nor its agent's frontmatter (the "answered" row). Marks and frontmatter: this version's \`references/model-protocol.md\` and \`agents/\`.`,
+    `The harness answered each role's question with neither a marked cell of the role nor its agent's frontmatter (the "answered" row). Marks and frontmatter: this version's \`references/model-protocol.md\` and \`agents/\`.`,
     `Marks measured on: ${releases}; latest at run start: ${Object.values(models.currentModels).join(', ')} — ${models.marksExpected ? 'marks expected' : 'a newer release shipped: no mark expected'}.`,
     '',
     `Checks passed: ${passed(current)}/${Object.keys(current.e2e.checks).length}${previous?.modelsEval ? ` (previous: ${passed(previous)}/${Object.keys(previous.e2e.checks).length})` : ''}.`,

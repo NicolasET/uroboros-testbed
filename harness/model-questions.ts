@@ -2,26 +2,31 @@
 // subagent ran on the answer. Read from the session's transcript (its main thread, in order: the questions asked, the
 // dispatches, the start of intake) and from Claude Code's record of each subagent (claude-session-files.ts), and held to
 // the measured version's model protocol: a role's question right before its first dispatch, the Recommended choices
-// marked unless a newer release has shipped, and under `--auto` every question at the very start and no other.
+// marked unless a newer release has shipped, and under `--auto` every question at the very start and no other. From
+// uroboros 1.4.0 the mark is the cell of the type of work the run recorded (`WORK:`, read from disk by run-work.ts),
+// every model question comes after that line is written, the family question offers every family the hook knows, and
+// under `--auto` the questions come right after intake's step 2 — after the `WORK:` line, before any dispatch.
 import { existsSync, readFileSync } from 'node:fs';
 import type { SubagentMeta } from './claude-session-files.ts';
 import { dispatchOf, type ToolUse } from './flow.ts';
 import { answerModelQuestions, isMarked, modelQuestionKinds, optionName, questionRoles, type ModelChoice, type ModelQuestionKind } from './model-answer.ts';
-import { ROLES, type ModelProtocol, type Role } from './model-protocol.ts';
+import { ROLES, type ModelProtocol, type Role, type WorkType } from './model-protocol.ts';
 import type { AskedQuestion } from './oracle.ts';
+import { parseWorkLine } from './run-work.ts';
 import type { QuestionRules } from './question-hook.ts';
 
 export type RunEvent =
   | { kind: 'ask'; id: string; questions: AskedQuestion[]; answered: boolean }
   | { kind: 'dispatch'; id: string; role: Role }
-  | { kind: 'intake' };
+  | { kind: 'intake' }
+  | { kind: 'work' };
 
 interface Block extends ToolUse {
   id?: string;
   name?: string;
   tool_use_id?: string;
   is_error?: boolean;
-  input?: ToolUse['input'] & { questions?: AskedQuestion[]; file_path?: unknown; command?: unknown };
+  input?: ToolUse['input'] & { questions?: AskedQuestion[]; file_path?: unknown; command?: unknown; content?: unknown; new_string?: unknown };
 }
 
 // The private record of what the user typed, inside `.git` (`…/uroboros/private/<name>.md`).
@@ -38,12 +43,27 @@ export function writesPrivateRecord(block: Block): boolean {
   return block.name === 'Bash' && REDIRECT_TO_RECORD.test(String(block.input?.command ?? ''));
 }
 
-/** The main thread's questions, dispatches and the start of intake, in order. A question the hook refused is not answered. */
+const INTAKE_DRAFT = /\.uroboros[\\/]+intake\.md/;
+
+/**
+ * Intake's step 2 recorded (uroboros 1.4.0+): a `WORK:` line with its type, as run-work.ts reads it, written to the intake
+ * draft with Write, Edit or the shell (a heredoc's lines). A bare `WORK:` placeholder is not the record.
+ */
+export function writesWorkLine(block: Block): boolean {
+  if (block.name === 'Write' || block.name === 'Edit') {
+    return INTAKE_DRAFT.test(String(block.input?.file_path ?? '')) && !!parseWorkLine(String(block.input?.content ?? block.input?.new_string ?? ''));
+  }
+  const command = String(block.input?.command ?? '');
+  return block.name === 'Bash' && INTAKE_DRAFT.test(command) && !!parseWorkLine(command);
+}
+
+/** The main thread's questions, dispatches, the start of intake and the type of work recorded, in order. A question the hook refused is not answered. */
 export function runEvents(transcriptPath: string): RunEvent[] {
   if (!existsSync(transcriptPath)) return [];
   const events: RunEvent[] = [];
   const refused = new Set<string>();
   let intake = false;
+  let work = false;
   for (const line of readFileSync(transcriptPath, 'utf8').split('\n')) {
     if (!line) continue;
     const m = JSON.parse(line) as { type?: string; parent_tool_use_id?: string | null; message?: { content?: unknown } };
@@ -57,6 +77,9 @@ export function runEvents(transcriptPath: string): RunEvent[] {
       else if (!intake && writesPrivateRecord(block)) {
         intake = true;
         events.push({ kind: 'intake' });
+      } else if (!work && writesWorkLine(block)) {
+        work = true;
+        events.push({ kind: 'work' });
       }
     }
   }
@@ -81,8 +104,10 @@ export interface RoleQuestionScore {
   twoQuestions: boolean;
   /** No question about this role's model or effort had labels other than the bare families and efforts. */
   labels: boolean;
-  /** With marks expected, its row's family and effort are marked; with a newer release shipped, nothing is. */
+  /** With marks expected, its row's family and effort are marked (from 1.4.0 its cell for the run's type of work); with a newer release shipped, nothing is. */
   markOnRow: boolean;
+  /** From 1.4.0, the role asked: every family question offered every family the hook knows. */
+  familyOptions?: boolean;
   /** Every marked option has a description. */
   markDescribed: boolean;
   /** No option but the row's is marked in its questions. */
@@ -97,12 +122,18 @@ export interface RoleQuestionScore {
 export interface ModelQuestionsScore {
   /** Whether the protocol marks its rows in this run (no newer release than those it was measured on). */
   marksExpected: boolean;
+  /** Whether the measured version marks by type of work (1.4.0+), and the type the run recorded. */
+  marksByWork: boolean;
+  work?: WorkType;
+  /** From 1.4.0: the run recorded its type of work, and every model question came after the `WORK:` line was written. */
+  workRecorded?: boolean;
+  workBeforeQuestions?: boolean;
   roles: RoleQuestionScore[];
   /** Options marked in a question that is not a model or effort question (answered calls). */
   marksOutside: number;
   /** `AskUserQuestion` calls the hook refused. */
   refused: number;
-  /** `--auto` only: every model question came before intake's first act and before any dispatch. */
+  /** `--auto` only: every model question came before any dispatch and — up to 1.3.0 — before intake's first act, from 1.4.0 after the `WORK:` line. */
   allAtStart?: boolean;
   /** `--auto` only: every `AskUserQuestion` call was a model question. */
   onlyModelCalls?: boolean;
@@ -116,6 +147,10 @@ export interface ScoreContext {
   rules: QuestionRules;
   auto: boolean;
   marksExpected: boolean;
+  /** The measured version marks by type of work (1.4.0+). */
+  marksByWork: boolean;
+  /** The type of work the run recorded (run-work.ts); undefined when it recorded none. */
+  work?: WorkType;
 }
 
 interface Asked {
@@ -142,6 +177,11 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
   });
   const model = asked.filter((a) => a.kind);
   const start = events.findIndex((e) => e.kind === 'intake' || e.kind === 'dispatch');
+  const workAt = events.findIndex((e) => e.kind === 'work');
+  const firstDispatch = events.findIndex((e) => e.kind === 'dispatch');
+  const afterWork = model.length > 0 && workAt >= 0 && model.every((a) => a.index > workAt);
+  // Before 1.4.0 one row for both types; from 1.4.0 the cell of the recorded type, and none when no type was recorded.
+  const work: WorkType | undefined = ctx.marksByWork ? ctx.work : 'feature';
 
   const roles = ROLES.map((role): RoleQuestionScore => {
     const own = model.filter((a) => a.role === role);
@@ -150,12 +190,16 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
     const dispatchIds = events.filter((e): e is Extract<RunEvent, { kind: 'dispatch' }> => e.kind === 'dispatch' && e.role === role).map((e) => e.id);
     const first = events.findIndex((e) => e.kind === 'dispatch' && e.role === role);
     const between = first > firstAsk && firstAsk >= 0 ? events.slice(firstAsk + 1, first) : [];
-    const row = ctx.protocol.recommended[role];
+    const row = work ? ctx.protocol.recommended[role][work] : undefined;
     const family = own.find((a) => a.kind === 'family');
     const effort = own.find((a) => a.kind === 'effort');
     const answeredChoice = family?.answer && effort?.answer ? { family: optionName(family.answer, rules), effort: optionName(effort.answer, rules) } : undefined;
     const marked = own.flatMap((a) => a.question.options.filter((o) => isMarked(o, rules)).map((o) => ({ kind: a.kind, option: o })));
-    const onRow = (m: (typeof marked)[number]) => optionName(m.option.label, rules) === (m.kind === 'family' ? row.family : row.effort);
+    const onCell = (m: (typeof marked)[number], cell: { family: string; effort: string }) => optionName(m.option.label, rules) === (m.kind === 'family' ? cell.family : cell.effort);
+    const onRow = (m: (typeof marked)[number]) => !!row && onCell(m, row);
+    // With no type recorded the mark's own row already fails; here a mark on either cell of the role is not "another" option.
+    const onSomeCell = (m: (typeof marked)[number]) => (row ? onRow(m) : Object.values(ctx.protocol.recommended[role]).some((cell) => onCell(m, cell)));
+    const familyQuestions = own.filter((a) => a.kind === 'family');
     const ran = metas.filter((m) => dispatchIds.includes(m.toolUseId) && answeredChoice && ranOn(m, answeredChoice));
     return {
       role,
@@ -166,8 +210,11 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
       twoQuestions: callIndexes.length > 0 && callIndexes.every((i) => own.filter((a) => a.index === i && a.kind === 'family').length === 1 && own.filter((a) => a.index === i && a.kind === 'effort').length === 1),
       labels: !asked.some((a) => !a.kind && a.role === role && looksLikeModelQuestion(a.question)),
       markOnRow: ctx.marksExpected ? (['family', 'effort'] as const).every((kind) => marked.some((m) => m.kind === kind && onRow(m))) : marked.length === 0,
+      ...(ctx.marksByWork && familyQuestions.length
+        ? { familyOptions: familyQuestions.every((a) => rules.families.every((f) => a.question.options.some((o) => optionName(o.label, rules) === f))) }
+        : {}),
       markDescribed: marked.every((m) => !!m.option.description?.trim()),
-      noOtherMark: marked.every(onRow),
+      noOtherMark: marked.every(onSomeCell),
       ...(answeredChoice ? { answered: answeredChoice } : {}),
       dispatches: dispatchIds.length,
       ranOnAnswer: ran.length,
@@ -176,12 +223,17 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
 
   return {
     marksExpected: ctx.marksExpected,
+    marksByWork: ctx.marksByWork,
+    ...(ctx.work ? { work: ctx.work } : {}),
+    ...(ctx.marksByWork ? { workRecorded: !!ctx.work, workBeforeQuestions: afterWork } : {}),
     roles,
     marksOutside: asked.filter((a) => !a.kind).reduce((n, a) => n + a.question.options.filter((o) => isMarked(o, rules)).length, 0),
     refused: calls.length - answered.length,
     ...(ctx.auto
       ? {
-          allAtStart: model.length > 0 && model.every((a) => start < 0 || a.index < start),
+          allAtStart: ctx.marksByWork
+            ? afterWork && model.every((a) => firstDispatch < 0 || a.index < firstDispatch)
+            : model.length > 0 && model.every((a) => start < 0 || a.index < start),
           onlyModelCalls: calls.every(({ e }) => modelQuestionKinds(e.questions, rules).every(Boolean)),
         }
       : {}),
@@ -191,13 +243,20 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
 /** Each row as a named check, for the mode's pass or fail. */
 export function modelQuestionChecks(score: ModelQuestionsScore, auto: boolean): Record<string, boolean> {
   const checks: Record<string, boolean> = {};
+  if (score.marksByWork) {
+    checks['type of work recorded (WORK:)'] = !!score.workRecorded;
+    checks['every model question after the type of work was recorded'] = !!score.workBeforeQuestions;
+  }
+  const markCheck = (role: Role) =>
+    !score.marksExpected ? `${role}: nothing marked (a newer release shipped)` : score.marksByWork ? `${role}: mark on its cell for ${score.work ?? 'the type of work (none recorded)'}` : `${role}: mark on its row`;
   for (const r of score.roles) {
     checks[`${r.role} asked ${r.expected === 1 ? 'once' : 'never (not dispatched)'}`] = r.asked === r.expected;
     if (r.noDispatchBefore !== undefined) checks[`${r.role}: no dispatch before its question`] = r.noDispatchBefore;
     if (r.rightBefore !== undefined) checks[`${r.role}: asked right before its first dispatch`] = r.rightBefore;
     if (r.asked) {
       checks[`${r.role}: one call, family and effort apart`] = r.twoQuestions;
-      checks[score.marksExpected ? `${r.role}: mark on its row` : `${r.role}: nothing marked (a newer release shipped)`] = r.markOnRow;
+      checks[markCheck(r.role)] = r.markOnRow;
+      if (r.familyOptions !== undefined) checks[`${r.role}: the family question offers every family the hook knows`] = r.familyOptions;
       if (score.marksExpected) checks[`${r.role}: marked option described`] = r.markDescribed;
       checks[`${r.role}: no other option marked`] = r.noOtherMark;
     }
@@ -206,7 +265,7 @@ export function modelQuestionChecks(score: ModelQuestionsScore, auto: boolean): 
   }
   checks['no option marked outside the model questions'] = score.marksOutside === 0;
   if (auto) {
-    checks['--auto: every model question before intake'] = !!score.allAtStart;
+    checks[score.marksByWork ? "--auto: every model question right after intake's step 2, before any dispatch" : '--auto: every model question before intake'] = !!score.allAtStart;
     checks['--auto: no other AskUserQuestion call'] = !!score.onlyModelCalls;
   }
   return checks;

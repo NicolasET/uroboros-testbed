@@ -76,19 +76,19 @@ export function questionRoles(questions: AskedQuestion[], rules: QuestionRules):
 
 /**
  * What the harness answers for each role (approved by the maintainer 2026-12-01): the role model's family, at its default
- * effort unless that pair is the role's marked row or its agent's frontmatter in the measured version — then the next
- * effort up that is neither. A subagent that ran on the mark, or on its agent's own model because the dispatch passed
- * none, then differs from one that ran on the answer.
+ * effort unless that pair is a marked cell of the role (from uroboros 1.4.0 one per type of work) or its agent's
+ * frontmatter in the measured version — then the next effort up that is none of them. A subagent that ran on a mark, or
+ * on its agent's own model because the dispatch passed none, then differs from one that ran on the answer.
  */
-export function pinnedChoices(roleModel: ModelChoice, rows: Record<Role, ModelChoice>, frontmatter: Record<Role, ModelChoice>, efforts: readonly string[]): Record<Role, ModelChoice> {
+export function pinnedChoices(roleModel: ModelChoice, marks: Record<Role, readonly ModelChoice[]>, frontmatter: Record<Role, ModelChoice>, efforts: readonly string[]): Record<Role, ModelChoice> {
   const same = (a: ModelChoice, b: ModelChoice) => a.family === b.family && a.effort === b.effort;
   const pick = (role: Role): ModelChoice => {
     const from = Math.max(0, efforts.indexOf(roleModel.effort));
     for (const effort of efforts.slice(from)) {
       const choice = { family: roleModel.family, effort };
-      if (!same(choice, rows[role]) && !same(choice, frontmatter[role])) return choice;
+      if (!marks[role].some((m) => same(choice, m)) && !same(choice, frontmatter[role])) return choice;
     }
-    throw new Error(`no effort of ${roleModel.family} from ${roleModel.effort} up differs from the ${role}'s row and its agent's frontmatter`);
+    throw new Error(`no effort of ${roleModel.family} from ${roleModel.effort} up differs from the ${role}'s marked cells and its agent's frontmatter`);
   };
   return Object.fromEntries(ROLES.map((role) => [role, pick(role)])) as Record<Role, ModelChoice>;
 }

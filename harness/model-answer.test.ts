@@ -35,6 +35,8 @@ const product: AskedQuestion = { question: '¿Qué hace la búsqueda con un prec
 const OPUS_MEDIUM: ModelChoice = { family: 'opus', effort: 'medium' };
 const all = (c: ModelChoice): Record<Role, ModelChoice> => ({ refuter: c, reviewer: c, implementer: c, verifier: c });
 const ROWS: Record<Role, ModelChoice> = { refuter: { family: 'sonnet', effort: 'medium' }, reviewer: { family: 'opus', effort: 'medium' }, implementer: { family: 'sonnet', effort: 'high' }, verifier: { family: 'sonnet', effort: 'high' } };
+/** Up to 1.3.0 a role has one marked row. */
+const ONE_ROW = Object.fromEntries(Object.entries(ROWS).map(([role, row]) => [role, [row]])) as Record<Role, ModelChoice[]>;
 
 describe('the harness answer to the model and effort question', () => {
   it("reads the measured version's hook: its mark words, families and efforts", () => {
@@ -100,7 +102,7 @@ describe('the harness answer to the model and effort question', () => {
   it("picks, per role, the role model's family at the first effort from its default that is neither the row nor the agent's frontmatter", () => {
     // uroboros 1.2.0: the agents' frontmatter was the old headless fallback.
     const v120 = { refuter: { family: 'fable', effort: 'high' }, reviewer: { family: 'fable', effort: 'high' }, implementer: { family: 'opus', effort: 'xhigh' }, verifier: { family: 'fable', effort: 'high' } };
-    assert.deepEqual(pinnedChoices(OPUS_MEDIUM, ROWS, v120, RULES.efforts), {
+    assert.deepEqual(pinnedChoices(OPUS_MEDIUM, ONE_ROW, v120, RULES.efforts), {
       refuter: OPUS_MEDIUM,
       reviewer: { family: 'opus', effort: 'high' },
       implementer: OPUS_MEDIUM,
@@ -108,14 +110,26 @@ describe('the harness answer to the model and effort question', () => {
     });
     // uroboros 1.3.0: each agent's frontmatter repeats its role's row; the refuter runs on the reviewer agent.
     const v130 = { refuter: ROWS.reviewer, reviewer: ROWS.reviewer, implementer: ROWS.implementer, verifier: ROWS.verifier };
-    assert.deepEqual(pinnedChoices(OPUS_MEDIUM, ROWS, v130, RULES.efforts), {
+    assert.deepEqual(pinnedChoices(OPUS_MEDIUM, ONE_ROW, v130, RULES.efforts), {
       refuter: { family: 'opus', effort: 'high' },
       reviewer: { family: 'opus', effort: 'high' },
       implementer: OPUS_MEDIUM,
       verifier: OPUS_MEDIUM,
     });
-    const stuck = { ...ROWS, reviewer: { family: 'opus', effort: 'max' } };
+    const stuck = { ...ONE_ROW, reviewer: [{ family: 'opus', effort: 'max' }] };
     assert.throws(() => pinnedChoices({ family: 'opus', effort: 'max' }, stuck, v130, RULES.efforts), /no effort of opus from max up differs/);
+  });
+
+  it('from 1.4.0, avoids every marked cell of the role, both types of work, and its frontmatter', () => {
+    const sonnetLow = { family: 'sonnet', effort: 'low' };
+    const marks: Record<Role, ModelChoice[]> = { refuter: [sonnetLow, sonnetLow], reviewer: [sonnetLow, sonnetLow], implementer: [sonnetLow, OPUS_MEDIUM], verifier: [sonnetLow, OPUS_MEDIUM] };
+    const v140 = { refuter: sonnetLow, reviewer: sonnetLow, implementer: OPUS_MEDIUM, verifier: OPUS_MEDIUM };
+    assert.deepEqual(pinnedChoices(OPUS_MEDIUM, marks, v140, RULES.efforts), {
+      refuter: OPUS_MEDIUM,
+      reviewer: OPUS_MEDIUM,
+      implementer: { family: 'opus', effort: 'high' },
+      verifier: { family: 'opus', effort: 'high' },
+    });
   });
 
   it("reads an agent's frontmatter", () => {

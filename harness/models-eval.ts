@@ -1,8 +1,9 @@
 // The models eval (`models` mode, uroboros 1.2.0+): every role's model and effort question, which the other modes skip by
 // naming all four by flag. Two runs with no role flag — the medium idea interactive, the small idea under `--auto` — on
 // the fixture, each with its idea's own oracle for every other question. The harness, not the oracle, answers the model
-// question (model-answer.ts): per role, an answer that is neither the role's marked row nor its agent's frontmatter in the
-// measured version, so a subagent that ran on the mark, or on its agent's own model, shows. Rows: model-questions.ts.
+// question (model-answer.ts): per role, an answer that is neither a marked cell of the role nor its agent's frontmatter in
+// the measured version, so a subagent that ran on a mark, or on its agent's own model, shows. Rows: model-questions.ts.
+// From uroboros 1.4.0 the mark is the cell of the type of work the run recorded (run-work.ts), kept as data per run.
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAgentDefaults } from './agent-defaults.ts';
@@ -10,15 +11,16 @@ import { readSubagentMetas, sessionFiles } from './claude-session-files.ts';
 import { MODELS_EVAL_VERSION, ROLE_MODEL_ALIAS } from './config.ts';
 import { answerModelQuestions, pinnedChoices, type ModelChoice } from './model-answer.ts';
 import { resolveModelId, type RoleProfile } from './model-profile.ts';
-import { marksExpected, readModelProtocol, type ModelProtocol, type Role } from './model-protocol.ts';
+import { markedCells, marksExpected, readModelProtocol, ROLES, type ModelProtocol, type Role } from './model-protocol.ts';
 import { modelQuestionChecks, runEvents, scoreModelQuestions, type ModelQuestionsScore, type ScoreContext } from './model-questions.ts';
 import { Oracle, type AskedQuestion } from './oracle.ts';
 import { readOrchestratorTokens, type OrchestratorTokens } from './orchestrator-tokens.ts';
 import { readQuestionHook, type QuestionRules } from './question-hook.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { readRunWork, type RunWork } from './run-work.ts';
 import { runSession } from './session.ts';
 import { MEDIUM_DIR, SMALL_DIR } from './small-eval.ts';
-import { atLeast, EVERY_ROLE_ASKED_FROM } from './versions.ts';
+import { atLeast, EVERY_ROLE_ASKED_FROM, MARKS_BY_WORK_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
 export interface ModelsRun {
@@ -29,6 +31,8 @@ export interface ModelsRun {
   costUsd: number;
   /** Questions the oracle answered: every question but the model ones. */
   questionsAsked: number;
+  /** The type of work the run recorded (uroboros 1.4.0+), as data: which type is right is not scored. */
+  work?: RunWork;
   /** Absent when the run's records could not be read (`error` says why). */
   score?: ModelQuestionsScore;
   checks: Record<string, boolean>;
@@ -98,7 +102,9 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
   const rules = readQuestionHook(req.pluginDir);
   const frontmatter = readAgentDefaults(req.pluginDir);
   const fallback: ModelChoice = { family: ROLE_MODEL_ALIAS, effort: req.profile.effort };
-  const choices = pinnedChoices(fallback, protocol.recommended, frontmatter, rules.efforts);
+  const marks = Object.fromEntries(ROLES.map((role) => [role, markedCells(protocol, role)])) as Record<Role, ModelChoice[]>;
+  const choices = pinnedChoices(fallback, marks, frontmatter, rules.efforts);
+  const marksByWork = atLeast(req.version, MARKS_BY_WORK_FROM);
   const currentModels: Record<string, string> = { [ROLE_MODEL_ALIAS]: req.profile.modelId };
   for (const family of Object.keys(protocol.measuredReleases)) currentModels[family] ??= await resolveModelId(family);
   const expected = marksExpected(protocol, currentModels);
@@ -128,7 +134,8 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
     usage.push(session.modelUsage);
     harnessCostUsd += oracle.costUsd;
     aborted = usageLimitError(session.error);
-    const scored = scoreRun(transcriptPath, workspace, session.sessionId, { protocol, choices, fallback, rules, auto: spec.auto, marksExpected: expected });
+    const work = marksByWork ? readRunWork(workspace) : undefined;
+    const scored = scoreRun(transcriptPath, workspace, session.sessionId, { protocol, choices, fallback, rules, auto: spec.auto, marksExpected: expected, marksByWork, ...(work ? { work: work.type } : {}) });
     const checks = { 'session ended without error': !session.error, ...scored.checks };
     const errors = [session.error, scored.error].filter(Boolean);
     runs.push({
@@ -138,6 +145,7 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
       durationMs: session.durationMs,
       costUsd: session.costUsd,
       questionsAsked: oracle.asked,
+      ...(work ? { work } : {}),
       ...(scored.score ? { score: scored.score } : {}),
       checks: Object.fromEntries(Object.entries(checks).map(([k, ok]) => [`${spec.name}: ${k}`, ok])),
       ...(scored.orchestrator ? { orchestrator: scored.orchestrator } : {}),
