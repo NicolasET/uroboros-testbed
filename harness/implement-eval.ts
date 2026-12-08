@@ -10,6 +10,7 @@ import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
 import { everyTaskChecked } from './checks.ts';
 import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
+import { implementPlan } from './implement-pilot.ts';
 import { readImplementerTimeline, summarizeImplementers, type ImplementerSummary } from './implementers.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
@@ -192,6 +193,8 @@ export interface ImplementModeRequest {
   implementer?: RoleProfile;
   /** The run's oracle log: this mode's oracle answers from its own truth file and logs there. */
   oracleLog: string;
+  /** Pilot only: the variants to run, once each (`--cases default`). */
+  cases?: string[];
 }
 
 /**
@@ -225,7 +228,7 @@ export const ORDER_IMPLEMENT: ImplementSuite = {
 /** Runs the `implement` mode. */
 export const runImplementMode = (req: ImplementModeRequest): Promise<ModeResult> => runImplementEval(ORDER_IMPLEMENT, req);
 
-/** Runs every variant of an implement eval `IMPLEMENT_EVAL_RUNS` times, sequentially, and measures each run. */
+/** Runs every variant of an implement eval `IMPLEMENT_EVAL_RUNS` times (a pilot: the named variants once), sequentially, and measures each run. */
 export async function runImplementEval(suite: ImplementSuite, req: ImplementModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
   const base = { mode: suite.mode, startedAt, harnessCostUsd: 0, questionsAsked: 0 };
@@ -233,7 +236,8 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
   const oracle = new Oracle(readFileSync(suite.truth, 'utf8'), req.oracleLog);
-  const evaluation: ImplementEval = { version: suite.evalVersion, variants: suite.variants(req.version).map((v) => ({ ...v, runs: [] })) };
+  const plan = implementPlan(suite.variants(req.version), IMPLEMENT_EVAL_RUNS, req.cases);
+  const evaluation: ImplementEval = { version: suite.evalVersion, variants: plan.variants.map((v) => ({ ...v, runs: [] })) };
   const usage: Record<string, ModelUsage>[] = [];
   const failures: string[] = [];
   let costUsd = 0;
@@ -241,12 +245,12 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   let aborted: string | undefined;
 
   // The variants alternate run by run, so a slower hour of the API weighs on each of them alike.
-  for (let i = 1; i <= IMPLEMENT_EVAL_RUNS && !aborted; i++) {
+  for (let i = 1; i <= plan.runs && !aborted; i++) {
     for (const variant of evaluation.variants) {
       const workspace = await suite.prepare(req.version, req.profile, req.implementer);
       const dir = join(req.runDir, suite.mode, `${variant.name}-${i}`);
       mkdirSync(dir, { recursive: true });
-      console.log(`[${suite.mode}] ${variant.name} ${i}/${IMPLEMENT_EVAL_RUNS} in ${workspace}`);
+      console.log(`[${suite.mode}] ${variant.name} ${i}/${plan.runs} in ${workspace}`);
       const askedBefore = oracle.asked;
       const transcriptPath = join(dir, 'transcript.jsonl');
       const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
@@ -269,7 +273,7 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   const merged: Record<string, ModelUsage> = {};
   usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
   const checks = {
-    'every run measured': runs.length === IMPLEMENT_EVAL_RUNS * evaluation.variants.length,
+    'every run measured': runs.length === plan.runs * evaluation.variants.length,
     'an implementer ran in every run': runs.every((r) => r.dispatches > 0),
     'gate green in every run': runs.every((r) => r.gateGreen),
     [goalForm(req.version) ? 'the marker closed as complete in every run' : 'every task checked in every run']: runs.every((r) => r.everyTaskChecked),

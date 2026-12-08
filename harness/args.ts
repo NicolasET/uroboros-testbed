@@ -5,7 +5,7 @@ export interface RunArgs {
   /** A local path to a uroboros checkout, or a git ref (tag or branch) of the published repo. */
   uroboros: string;
   modes: Mode[];
-  /** Pilot only: the eval cases to run (`--cases rule,rank`); the result then stays in the run directory, never in `results/`. */
+  /** Pilot only: the eval cases to run (`--cases rule,rank`), or for an implement eval its variants, run once each (`--cases default`); the result then stays in the run directory, never in `results/`. */
   cases?: string[];
   /** One role on another model and effort (`--reviewer=sonnet:high`): the run measures that role's eval and is stored as a variant. */
   variant?: RoleVariant;

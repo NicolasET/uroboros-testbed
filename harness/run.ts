@@ -218,9 +218,9 @@ async function main(): Promise<void> {
           : mode === 'review-hard'
             ? await runReviewHardMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, reviewer: roleOf('reviewer'), refuter: roleOf('refuter'), oracle, cases: args.cases })
           : mode === 'implement-hard'
-            ? await runImplementHardMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog })
+            ? await runImplementHardMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog, cases: args.cases })
           : mode === 'implement'
-            ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog })
+            ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog, cases: args.cases })
             : mode === 'parts'
               ? await runPartsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
             : mode === 'models'
