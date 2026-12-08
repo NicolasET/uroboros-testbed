@@ -22,7 +22,7 @@ Check: `npm test` exits 0; and on the running server (`npm start`), `POST /listi
 
 - Only the status of a listing changes on pause and resume: no other field.
 - No other route, field or existing behavior of the API changes.
-- A listing id that does not exist keeps answering 404 `listing_not_found`, as `GET /listings/:id` does today (D6).
+- A listing id that does not exist keeps answering 404 `listing_not_found`, as `GET /listings/:id` does today (D6). A request without a caller is refused with 401 `unauthenticated` before the listing is looked up, whatever its id, as `POST /listings/:id/orders` does today (D8).
 - Refusals keep the API's existing error style: a JSON body `{ "error": "<snake_case_code>" }` with a 4xx status.
 
 ## Stop when

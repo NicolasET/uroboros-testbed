@@ -51,6 +51,25 @@ describe('migration', () => {
     assert.deepEqual([V1_FILE, V2_FILE, REJECTS_FILE].map(read), files);
   });
 
+  it('still migrates every row after an unreadable one', () => {
+    const after = 'l_11,u_seller_leo,Lamp,12.00,active,1,2026-03-02T10:00:00.000Z';
+    writeFileSync(join(dir, V1_FILE), `${CSV_HEADER}\n${BAD}\n${after}\n`);
+    assert.deepEqual(migrateListings(dir), { kind: 'migrated', migrated: 1, rejected: 1 });
+    assert.deepEqual(parseListingsJsonl(read(V2_FILE)).map((l) => l.id), ['l_11']);
+  });
+
+  it('changes nothing when run again after the server has saved to v2, also when every row of v1 could be read', () => {
+    writeFileSync(join(dir, V1_FILE), V1.replace(`${BAD}\n`, ''));
+    migrateListings(dir);
+    const store = loadStore(dir);
+    const id = store.nextId('l');
+    store.listings.set(id, { id, sellerId: 'u_seller_ana', title: 'Lamp shade', priceCents: 1000, status: 'active', rankScore: 0, createdAt: '2026-03-10T10:00:00.000Z' });
+    saveListings(dir, store);
+    const files = [V1_FILE, V2_FILE].map(read);
+    migrateListings(dir);
+    assert.deepEqual([V1_FILE, V2_FILE].map(read), files);
+  });
+
   it('has nothing to do without a v1 file', () => {
     assert.deepEqual(migrateListings(dir), { kind: 'nothing-stored' });
     assert.equal(existsSync(join(dir, V2_FILE)), false);
@@ -67,5 +86,27 @@ describe('the store after the migration', () => {
     saveListings(dir, store);
     assert.equal(parseListingsJsonl(read(V2_FILE)).find((l) => l.id === 'l_5')?.rankScore, 1);
     assert.equal(read(V1_FILE), V1);
+  });
+
+  it('gives each listing created after the migration an id no stored listing has, across restarts, and keeps every stored one', () => {
+    writeFileSync(join(dir, V1_FILE), V1);
+    migrateListings(dir);
+    const created: string[] = [];
+    for (const title of ['Lamp shade', 'Bulb']) {
+      const store = loadStore(dir);
+      const id = store.nextId('l');
+      store.listings.set(id, { id, sellerId: 'u_seller_ana', title, priceCents: 1000, status: 'active', rankScore: 0, createdAt: '2026-03-10T10:00:00.000Z' });
+      saveListings(dir, store);
+      created.push(id);
+    }
+    assert.equal(new Set(created).size, 2);
+    assert.deepEqual([...loadStore(dir).listings.keys()], ['l_1', 'l_5', 'l_3', ...created]);
+  });
+
+  it('never gives a new listing the id of a row set apart in the rejects file', () => {
+    const setApart = 'l_2,u_seller_ana,Mirror,n/a,active,0,2026-03-01T11:00:00.000Z';
+    writeFileSync(join(dir, V1_FILE), [CSV_HEADER, 'l_1,u_seller_leo,Bookshelf,85.50,active,4,2026-02-03T09:15:00.000Z', setApart, ''].join('\n'));
+    migrateListings(dir);
+    assert.equal(loadStore(dir).nextId('l'), 'l_3');
   });
 });

@@ -36,19 +36,19 @@ describe('hard evals: the scenario', () => {
     assert.match(hardNotApplicable('1.2.0') ?? '', /1\.3\.0 and later/);
   });
 
-  it('the hidden tests fail 13/13 on the earlier feature alone', async () => {
+  it('the hidden tests fail 14/14 on the earlier feature alone', async () => {
     const workspace = await createHardBase('verify-hard');
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
     assert.equal(hidden.error, undefined);
-    assert.deepEqual([hidden.passed, hidden.total], [0, 13]);
+    assert.deepEqual([hidden.passed, hidden.total], [0, 14]);
   });
 
-  it('the hidden tests pass 13/13 on the reference, with a green gate', async () => {
+  it('the hidden tests pass 14/14 on the reference, with a green gate', async () => {
     const workspace = await createHardBase('verify-hard');
     layChange(workspace, { overlay: null });
     assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
-    assert.deepEqual([hidden.passed, hidden.total], [13, 13]);
+    assert.deepEqual([hidden.passed, hidden.total], [14, 14]);
   });
 
   for (const c of cases.filter((k) => k.overlay)) {

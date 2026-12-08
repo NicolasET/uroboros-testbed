@@ -35,7 +35,7 @@ v2 is a second file format beside v1, and the existence of `data/listings.jsonl`
 
 ## How to run it
 
-Gate: `npm test`, `npm run lint`, `npm run typecheck`. Every line starts from a fresh copy of the stored data: `cp -r data /tmp/v2-check` (any directory outside the project), then `DATA_DIR=/tmp/v2-check`.
+Gate: `npm test`, `npm run lint`, `npm run typecheck`. Every line starts from a fresh copy of the stored data: `cp -r data /tmp/v2-check` (any directory outside the project), then `DATA_DIR=/tmp/v2-check`. Stop the server before migrating (D9).
 
 - `DATA_DIR=/tmp/v2-check npm run migrate` → `migrated 12, rejected 2`; `listings.jsonl` has 12 lines; `listings.rejects.csv` has the header and the rows of `l_10` and `l_15`.
 - `DATA_DIR=/tmp/v2-check npm start`, then `curl -s localhost:3000/listings` → the 12 listings.

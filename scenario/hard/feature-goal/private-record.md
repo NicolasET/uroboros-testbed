@@ -25,4 +25,5 @@ Quiero pasar los listings guardados del CSV (`data/listings.csv`) a un formato n
 - D6: "Que nunca repita un id"
 - D7: "Sí, que imprima cuántos migró y cuántos apartó"
 - D8: "Ninguna"
+- D9: "Se migra con el servidor apagado; con el servidor corriendo no hace falta"
 - Shared-understanding check: "Coincide"

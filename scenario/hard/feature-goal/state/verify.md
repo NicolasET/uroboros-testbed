@@ -29,9 +29,10 @@ SIZE: large — Risk: a migration of stored data (set by the run)
 - D3 v1 is left as it was after the migration; nothing deletes it or moves the data back.
 - D4 No route, request or answer of the API changes.
 - D5 Until the data is migrated, the server and the report keep reading and writing v1 as today.
-- D6 A listing created after the migration never gets the id of a stored listing.
+- D6 A listing created after the migration never gets the id of a stored listing, nor of a row set apart in the rejects file.
 - D7 The migration prints how many rows it migrated and how many it set apart; running it again changes nothing.
 - D8 Stop when: none.
+- D9 The migration runs with the server stopped; migrating while it runs is out of scope.
 - Shared-understanding check: matches. Out of scope: deleting v1, moving the data back, fixing unreadable rows, any change to the API, the seed, users or orders.
 
 ## ASSUMPTION LOG

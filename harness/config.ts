@@ -34,8 +34,8 @@ export const VERIFY_EVAL_VERSION = 4;
 /** Runs per verifier eval case: the verifier is not deterministic, so each case reports a rate. */
 export const VERIFY_EVAL_RUNS = 3;
 
-/** The reviewer eval (`review` mode, `scenario/review/`) is versioned apart, like the verifier eval. Bump it whenever `scenario/review/`, its prompts, its scoring or the fixture change; the `review` row is compared only within one eval version. v2: two more cases meant to show only in the run's diff, `deleted` (a removed check and its removed test) and `ranking` (an unrequested change to shared code) — 0.16.1 still caught them, from its diff stat and changed-file list — and sessions that cannot read outside their workspace (`harness/sandbox.ts`). v3: from uroboros 0.29.0 each report also goes through step C's refuter and is scored after it (an item refuted as unreachable, no-outcome or not-this-run is lost; the judge names the items that identify the defect); the `rule` case, whose defect breaks only the project's `REVIEW.md`, and its compliant twin `rule-clean`. v4: the fixed feature also exists as a `goal.md` with what the user typed kept inside `.git` (`scenario/review/feature-goal/`), which uroboros 1.0.0+ is measured on with the step B of its loop protocol (`PRIVATE_RECORD`, `GOAL_FILE`); it has no plan and no task list, so a change nobody asked for is judged against the criteria and the constraint that nothing else changes. Earlier versions keep the spec-kit feature. */
-export const REVIEW_EVAL_VERSION = 4;
+/** The reviewer eval (`review` mode, `scenario/review/`) is versioned apart, like the verifier eval. Bump it whenever `scenario/review/`, its prompts, its scoring or the fixture change; the `review` row is compared only within one eval version. v2: two more cases meant to show only in the run's diff, `deleted` (a removed check and its removed test) and `ranking` (an unrequested change to shared code) — 0.16.1 still caught them, from its diff stat and changed-file list — and sessions that cannot read outside their workspace (`harness/sandbox.ts`). v3: from uroboros 0.29.0 each report also goes through step C's refuter and is scored after it (an item refuted as unreachable, no-outcome or not-this-run is lost; the judge names the items that identify the defect); the `rule` case, whose defect breaks only the project's `REVIEW.md`, and its compliant twin `rule-clean`. v4: the fixed feature also exists as a `goal.md` with what the user typed kept inside `.git` (`scenario/review/feature-goal/`), which uroboros 1.0.0+ is measured on with the step B of its loop protocol (`PRIVATE_RECORD`, `GOAL_FILE`); it has no plan and no task list, so a change nobody asked for is judged against the criteria and the constraint that nothing else changes. Earlier versions keep the spec-kit feature. v5: goal.md says that a request without a caller is refused with 401 before the listing is looked up (D8, in the state file and the private record too), as the spec-kit plan always did; the clean copy no longer leaves that order open. */
+export const REVIEW_EVAL_VERSION = 5;
 /** Runs per reviewer eval case. */
 export const REVIEW_EVAL_RUNS = 3;
 
@@ -62,10 +62,14 @@ export const MODELS_EVAL_VERSION = 1;
  * other evals no longer separate a stronger model from Opus at medium. They share `scenario/hard/` (the earlier
  * feature, goal.md, plan.md, the reference, the defects, the hidden tests): a change there bumps all three; a change to
  * one eval's prompt, measures or scoring bumps that one; a change to the fixture bumps all three.
+ * v2: the clean copy is clean. The report reads v1 without warning before the migration (D5); v2 is saved whole
+ * (a temporary file, then renamed); the ids of the rows set apart are reserved too (D6, a 14th hidden test); migrating
+ * while the server runs is out of scope (D9); the reference's own tests cover AC-3, AC-6 and AC-8, while each
+ * defect keeps the tests it had, so no test of the change reveals it.
  */
-export const IMPLEMENT_HARD_EVAL_VERSION = 1;
-export const REVIEW_HARD_EVAL_VERSION = 1;
-export const VERIFY_HARD_EVAL_VERSION = 1;
+export const IMPLEMENT_HARD_EVAL_VERSION = 2;
+export const REVIEW_HARD_EVAL_VERSION = 2;
+export const VERIFY_HARD_EVAL_VERSION = 2;
 
 export const UROBOROS_REPO_URL = 'https://github.com/NicolasET/uroboros.git';
 

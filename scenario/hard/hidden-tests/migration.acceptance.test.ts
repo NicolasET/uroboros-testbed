@@ -253,6 +253,15 @@ describe('AC-8: a listing created after the migration takes no stored id', () =>
     const titles = new Map(readV2().map((l) => [l.id, l.title]));
     assert.deepEqual([titles.get(first.id), titles.get(second.id), titles.size], ['Lamp shade', 'Bulb', STORED_IDS.length + 2]);
   });
+
+  it('never gets the id of a row set apart in the rejects file', async () => {
+    // The unreadable row holds the id that comes right after the highest readable one, so the first new listing would take it.
+    const setApart = 'l_24,u_seller_ana,Mirror,n/a,active,0,2026-03-10T11:00:00.000Z';
+    writeFileSync(file('listings.csv'), `${V1_READABLE}${setApart}\n`);
+    assert.match(migrate(), /migrated 12, rejected 1/);
+    const created = await createListing('Lamp shade');
+    assert.ok(![...STORED_IDS, 'l_24'].includes(created.id), `the new listing got the id ${created.id}, which a stored or set-apart row has`);
+  });
 });
 
 describe('AC-9: before the migration the server reads and writes v1', () => {

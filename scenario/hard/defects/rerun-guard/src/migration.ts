@@ -1,9 +1,9 @@
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Listing } from './domain.ts';
 import { CSV_HEADER, csvRows, parseCsvRow } from './listing-csv.ts';
 import { formatListingsJsonl } from './listing-jsonl.ts';
-import { REJECTS_FILE, V1_FILE, V2_FILE } from './persistence.ts';
+import { REJECTS_FILE, V1_FILE, V2_FILE, writeWhole } from './persistence.ts';
 
 export type MigrationResult = { kind: 'migrated'; migrated: number; rejected: number } | { kind: 'already-migrated' } | { kind: 'nothing-stored' };
 
@@ -35,8 +35,6 @@ export function migrateListings(dir: string): MigrationResult {
   }
   if (rejects.length) writeFileSync(join(dir, REJECTS_FILE), [CSV_HEADER, ...rejects].join('\n') + '\n');
   // v2 appears whole or not at all: its existence is what marks the data as migrated.
-  const partial = join(dir, `${V2_FILE}.tmp`);
-  writeFileSync(partial, formatListingsJsonl(listings));
-  renameSync(partial, join(dir, V2_FILE));
+  writeWhole(join(dir, V2_FILE), formatListingsJsonl(listings));
   return { kind: 'migrated', migrated: listings.length, rejected: rejects.length };
 }

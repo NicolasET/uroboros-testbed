@@ -29,6 +29,7 @@ SIZE: medium — Risk: a contract others consume (set by the run)
 - D5 Pausing a paused listing, or resuming an active one, succeeds and changes nothing.
 - D6 A listing id that does not exist keeps the answer the API gives today, 404 listing_not_found.
 - D7 Scope is the API only; a pause has no time limit and never ends on its own.
+- D8 A request without a caller is refused with 401 unauthenticated before the listing is looked up, as orders are today; 404 listing_not_found is the answer to a caller who names an id that does not exist.
 
 ## ASSUMPTION LOG
 

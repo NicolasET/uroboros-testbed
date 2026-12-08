@@ -24,3 +24,4 @@ Quiero que los vendedores puedan pausar una publicación sin perder su ranking, 
 - D5: "Pausar una ya pausada, o reanudar una activa, se acepta y no cambia nada"
 - D6: "Si el id no existe, lo mismo que hoy: 404 listing_not_found"
 - D7: "Solo la API; la pausa no tiene límite de tiempo ni termina sola"
+- D8: "Sin usuario, 401 antes que nada, como en los pedidos; el 404 es para quien sí se identificó"

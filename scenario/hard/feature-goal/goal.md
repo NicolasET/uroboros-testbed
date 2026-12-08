@@ -14,7 +14,7 @@ Check: `npm test` exits 0; and on a copy of the stored data (`DATA_DIR=<copy>`),
 - AC-5: Given the stored v1 file, when it is migrated, then v1 is left byte for byte as it was.
 - AC-6: Given data that was migrated, when `npm run migrate` runs again, then no file changes — also when the server has written v2 since the first run.
 - AC-7: Given data that was migrated, when the server starts (`npm start`), then it serves exactly the listings of v2, and every change it saves goes to v2; v1 is never written again.
-- AC-8: Given data that was migrated, when a seller creates a listing on the server, then it gets an id no stored listing has, and every stored listing is still there after it.
+- AC-8: Given data that was migrated, when a seller creates a listing on the server, then it gets an id no stored listing and no row of the rejects file has, and every stored listing is still there after it.
 - AC-9: Given data that was not migrated (only v1 present), when the server starts, then it reads and writes v1 as it does today, and a later migration takes what it wrote.
 - AC-10: Given data that was migrated, when `npm run report` runs, then it reads v2 (v1 before the migration), so a listing created after the migration is counted.
 
@@ -33,6 +33,7 @@ none
 - Deleting v1 after the migration, or a command that moves the data back (D3).
 - Fixing the rows that cannot be read (D2).
 - Any change to the API, to the seed, to users or to orders (shared-understanding check).
+- Migrating while the server runs: stop the server, then run `npm run migrate` (D9).
 
 ## Surfaces
 
@@ -44,7 +45,7 @@ none
 
 ## Readers
 
-- The server at start (`loadStore` in `src/persistence.ts`): reads the stored listings and gives new ids after the highest stored one.
+- The server at start (`loadStore` in `src/persistence.ts`): reads the stored listings and gives new ids after the highest stored or set-apart one.
 - The server after every change (`saveListings` in `src/persistence.ts`): writes the stored listings back.
 - The report (`src/report.ts`): reads the stored listings.
 
