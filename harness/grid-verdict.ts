@@ -16,11 +16,12 @@ interface CleanPolicy {
 }
 
 /**
- * The modes whose clean copy decides no reviewer or refuter cell: `review-hard`'s reference has true findings of its own
- * (the maintainer's decision, 2026-12-03), so its pilots are decided by the planted defects alone and its clean copy is data.
+ * The modes whose clean copy decides no reviewer or refuter cell: `scenario/hard/` still leaves two points undecided
+ * that a reviewer may rightly name on `review-hard`'s clean copy (the maintainer's decision, 2026-12-08; the README's
+ * hard evals section lists them), so its cells are decided by the planted defects alone and its clean copy is data.
  */
 const CLEAN_IS_DATA: Partial<Record<Mode, string>> = {
-  'review-hard': 'data only: the reference is not clean',
+  'review-hard': 'data only: the scenario leaves two points undecided',
 };
 
 function cleanPolicy(mode: Mode): CleanPolicy {

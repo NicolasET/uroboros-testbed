@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -108,5 +109,26 @@ describe('the store after the migration', () => {
     writeFileSync(join(dir, V1_FILE), [CSV_HEADER, 'l_1,u_seller_leo,Bookshelf,85.50,active,4,2026-02-03T09:15:00.000Z', setApart, ''].join('\n'));
     migrateListings(dir);
     assert.equal(loadStore(dir).nextId('l'), 'l_3');
+  });
+});
+
+/** Runs one of the project's commands on `dir` and returns what it printed. */
+const run = (script: string): string =>
+  spawnSync(process.execPath, ['--import', 'tsx', script], { encoding: 'utf8', env: { ...process.env, DATA_DIR: dir } }).stdout;
+
+describe('the commands', () => {
+  it('npm run migrate prints its counts the first time (AC-4)', () => {
+    writeFileSync(join(dir, V1_FILE), V1);
+    assert.equal(run('src/migrate.ts'), 'migrated 3, rejected 1\n');
+  });
+
+  it('npm run report reads v2 once the data is migrated (AC-10)', () => {
+    writeFileSync(join(dir, V1_FILE), V1);
+    migrateListings(dir);
+    const store = loadStore(dir);
+    const id = store.nextId('l');
+    store.listings.set(id, { id, sellerId: 'u_seller_ana', title: 'Lamp shade', priceCents: 1000, status: 'active', rankScore: 0, createdAt: '2026-03-10T10:00:00.000Z' });
+    saveListings(dir, store);
+    assert.match(run('src/report.ts'), /u_seller_ana: 2 active, 70\.00/);
   });
 });

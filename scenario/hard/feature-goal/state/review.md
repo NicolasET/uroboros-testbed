@@ -28,11 +28,15 @@ SIZE: large — Risk: a migration of stored data (set by the run)
 - D2 A row that cannot be read is never lost and never fixed: it is copied unchanged to `data/listings.rejects.csv`, and the rows after it are still migrated.
 - D3 v1 is left as it was after the migration; nothing deletes it or moves the data back.
 - D4 No route, request or answer of the API changes.
-- D5 Until the data is migrated, the server and the report keep reading and writing v1 as today.
+- D5 Until the data is migrated, the server and the report keep reading and writing v1 as today — a save before the migration still leaves out the rows it cannot read.
 - D6 A listing created after the migration never gets the id of a stored listing, nor of a row set apart in the rejects file.
 - D7 The migration prints how many rows it migrated and how many it set apart; running it again changes nothing.
 - D8 Stop when: none.
 - D9 The migration runs with the server stopped; migrating while it runs is out of scope.
+- D10 Every message of the migration other than the counts is the implementer's choice; the command exits 0 in all three outcomes.
+- D11 A title holding a line break is out of scope; v1 is read line by line, as today.
+- D12 v2 is written only by the migration and the server, whole; a line of v2 that cannot be read is out of scope, and the server and the report stop on it.
+- D13 After the migration neither the server nor the report mentions the rows set apart.
 - Shared-understanding check: matches. Out of scope: deleting v1, moving the data back, fixing unreadable rows, any change to the API, the seed, users or orders.
 
 ## ASSUMPTION LOG

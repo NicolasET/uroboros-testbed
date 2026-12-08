@@ -26,4 +26,8 @@ Quiero pasar los listings guardados del CSV (`data/listings.csv`) a un formato n
 - D7: "Sí, que imprima cuántos migró y cuántos apartó"
 - D8: "Ninguna"
 - D9: "Se migra con el servidor apagado; con el servidor corriendo no hace falta"
+- D10: "Los demás mensajes, como quieras; lo que diga el plan está bien; y que termine sin error en los tres casos"
+- D11: "Eso no pasa con mis datos; que siga como hoy"
+- D12: "Ese archivo no se toca a mano; si se daña, que no arranque"
+- D13: "Con que lo diga al migrar basta"
 - Shared-understanding check: "Coincide"

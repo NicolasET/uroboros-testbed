@@ -159,9 +159,9 @@ describe('a cell verdict', () => {
     assert.deepEqual(verdictFor('refuter', review).lost, ['ids-restart 2/3 after the refuter', 'clean: 1 item(s) survive']);
   });
 
-  it('keeps the clean copy of review-hard as data that decides nothing, its reference not being clean', () => {
+  it('keeps the clean copy of review-hard as data that decides nothing, its scenario leaving two points undecided', () => {
     const hard: ModeResult = { ...review, mode: 'review-hard' };
-    assert.deepEqual(verdictFor('reviewer', hard), { lost: [], detail: 'ids-restart 3/3 · clean CLEAN 2/3 (data only: the reference is not clean)' });
+    assert.deepEqual(verdictFor('reviewer', hard), { lost: [], detail: 'ids-restart 3/3 · clean CLEAN 2/3 (data only: the scenario leaves two points undecided)' });
     assert.deepEqual(verdictFor('refuter', hard).lost, ['ids-restart 2/3 after the refuter']);
   });
 

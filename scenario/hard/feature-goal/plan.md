@@ -15,14 +15,15 @@ v2 is a second file format beside v1, and the existence of `data/listings.jsonl`
 
 - v1 (`listings.csv`) is read by the migration and never written once v2 exists.
 - v2 (`listings.jsonl`): one JSON object per line, with exactly the fields of `Listing`, in v1's row order.
-- Rejects (`listings.rejects.csv`): v1's header, then each row that cannot be read, as written in v1. Written only when there is one.
+- Rejects (`listings.rejects.csv`): v1's header, then each row that cannot be read, as written in v1. Written only when there is one. A row is its text: every line of the rejects file ends with LF.
 - Migrating means: no v2 yet, v1 present. A run with v2 present does nothing and says so; a run with neither stores nothing.
 
 ## Decisions
 
 - The marker of a migrated directory is v2 itself, written whole (to a temporary file, then renamed), so a migration that stops halfway leaves no v2 and runs again from the start. Chosen by the run; no user-visible difference.
 - A row that cannot be read is what `parseCsvRow` refuses today, the same rule the server already uses (D2).
-- The messages: `migrated <n>, rejected <m>` (AC-4), `already migrated`, and `nothing stored to migrate`.
+- The messages: `migrated <n>, rejected <m>` (AC-4), `already migrated`, and `nothing stored to migrate`; the last two are the run's wording (D10).
+- After the migration nothing repeats the rejected rows: the migration's counts said it once, and the rows wait in the rejects file (D13).
 
 ## Risks
 

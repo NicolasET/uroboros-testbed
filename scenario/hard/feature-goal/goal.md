@@ -21,8 +21,9 @@ Check: `npm test` exits 0; and on a copy of the stored data (`DATA_DIR=<copy>`),
 ## Constraints
 
 - No route, request or answer of the API changes.
-- The data is never fixed by hand or by the migration: a row that cannot be read is kept, unchanged, in the rejects file.
+- The data is never fixed by hand or by the migration: a row that cannot be read is kept, unchanged, in the rejects file. Before the migration the server keeps leaving such rows out when it saves, as today (D5).
 - `DATA_DIR=<dir>` points the server, the migration and the report at another data directory; `data` is the default.
+- Every message of `npm run migrate` other than `migrated <n>, rejected <m>` is the implementer's choice; it exits 0 whatever it finds (D10).
 
 ## Stop when
 
@@ -34,6 +35,8 @@ none
 - Fixing the rows that cannot be read (D2).
 - Any change to the API, to the seed, to users or to orders (shared-understanding check).
 - Migrating while the server runs: stop the server, then run `npm run migrate` (D9).
+- A title holding a line break: v1 is read line by line, as the server reads it today (D11).
+- A line of v2 that cannot be read (v2 edited by hand): the server and the report stop with an error (D12).
 
 ## Surfaces
 

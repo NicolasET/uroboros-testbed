@@ -67,6 +67,13 @@ export const MODELS_EVAL_VERSION = 1;
  * while the server runs is out of scope (D9); the reference's own tests cover AC-3, AC-6 and AC-8, while each
  * defect keeps the tests it had, so no test of the change reveals it.
  * v3 (`review-hard` and `verify-hard` only; `implement-hard` reads no subagent report and stays at 2): the harness reads a subagent's report wherever its contract header opens a line of the report's summary — after a sentence of prose, or after the code fence's opening — as the plugin's Contract check accepts it (`harness/transcript.ts`); before, such a report counted as no report; uroboros 1.3.0's stored runs are scored again with it (`npm run rescore`).
+ * v3 also takes in a correction of `scenario/hard/` (2026-12-08): D10 (the migration's other messages are the
+ * implementer's choice; it exits 0), D11 (a title with a line break, out of scope), D12 (an unreadable line of v2 stops
+ * the server and the report), D13 (nothing repeats the rejected rows after the migration), the D5 note, LF in the
+ * rejects file, and the reference's tests of AC-4 and AC-10; the hidden tests, the earlier feature and the defects are
+ * unchanged. Exception approved by the maintainer: `implement-hard` stays at 2, and for uroboros 1.3.0 only the clean
+ * case of the marked rows and their baselines, and the two `implement-hard` runs that stopped on a point it decides, were
+ * measured again and grafted into the stored result (`npm run splice`); the README's hard evals section records which.
  */
 export const IMPLEMENT_HARD_EVAL_VERSION = 2;
 export const REVIEW_HARD_EVAL_VERSION = 3;
