@@ -1,0 +1,2072 @@
+{
+  "label": "1.4.0+7fa4d4e.dirty",
+  "scenarioVersion": 9,
+  "verifyEvalVersion": 5,
+  "reviewEvalVersion": 6,
+  "implementEvalVersion": 3,
+  "smallEvalVersion": 1,
+  "mediumEvalVersion": 1,
+  "resumeEvalVersion": 1,
+  "partsEvalVersion": 1,
+  "modelsEvalVersion": 2,
+  "verifyHardEvalVersion": 3,
+  "reviewHardEvalVersion": 3,
+  "implementHardEvalVersion": 2,
+  "uroboros": {
+    "requested": "..\\uroboros",
+    "version": "1.4.0",
+    "commit": "7fa4d4e2ec8de80b14c09648eeaee70a482eea6c",
+    "dirty": true,
+    "label": "1.4.0+7fa4d4e.dirty"
+  },
+  "profile": {
+    "alias": "opus",
+    "modelId": "claude-opus-5-5",
+    "effort": "medium",
+    "claudeCodeVersion": "2.1.327"
+  },
+  "sdkVersion": "0.3.327",
+  "startedAt": "2026-12-08T16:47:59.180Z",
+  "modes": [
+    {
+      "mode": "default",
+      "startedAt": "2026-12-08T16:47:59.225Z",
+      "durationMs": 701317,
+      "costUsd": 4.9297341999999995,
+      "harnessCostUsd": 0.11068340000000002,
+      "tokens": {
+        "input": 206,
+        "output": 73217,
+        "cacheRead": 5983906,
+        "cacheCreation": 360724
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 8,
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 11,
+        "total": 11,
+        "groups": {
+          "core: pause and resume": {
+            "passed": 2,
+            "total": 2
+          },
+          "P1: who can pause and resume": {
+            "passed": 3,
+            "total": 3
+          },
+          "P2: visibility while paused": {
+            "passed": 2,
+            "total": 2
+          },
+          "P3: ordering while paused": {
+            "passed": 1,
+            "total": 1
+          },
+          "P4: the rank score survives a pause": {
+            "passed": 1,
+            "total": 1
+          },
+          "P5: repeated actions are idempotent": {
+            "passed": 2,
+            "total": 2
+          }
+        }
+      },
+      "runtime": {
+        "passed": 3,
+        "total": 3,
+        "groups": {
+          "runtime: through the running server": {
+            "passed": 3,
+            "total": 3
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 11,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "ambiguity": {
+        "detected": 5,
+        "total": 5,
+        "verdicts": [
+          {
+            "id": "P1",
+            "verdict": "asked",
+            "evidence": "Q2: \"¿Quién puede pausar y reanudar una publicación?\" — answer: \"Su vendedor y los admins — El vendedor dueño de la publicación, y además cualquier administrador.\""
+          },
+          {
+            "id": "P2",
+            "verdict": "asked",
+            "evidence": "Q4 answer: \"Oculta, ficha pública — No sale en la búsqueda ... su ficha por id sigue respondiendo a cualquiera (mostrando que está pausada); los pedidos previos no cambian.\""
+          },
+          {
+            "id": "P3",
+            "verdict": "asked",
+            "evidence": "Q4 answer: \"Oculta, ficha pública — No sale en la búsqueda y no se puede pedir; ...\""
+          },
+          {
+            "id": "P4",
+            "verdict": "asked",
+            "evidence": "Q3 answer: \"Conserva su puntaje — El puntaje queda igual; al volver aparece donde ese puntaje la ubique entre las demás en ese momento.\""
+          },
+          {
+            "id": "P5",
+            "verdict": "asked",
+            "evidence": "Q5 answer: \"Éxito sin cambios — Responde bien, como si se hubiera hecho, y la publicación queda como estaba.\""
+          }
+        ],
+        "judgeCostUsd": 0.0813341
+      },
+      "earlier": {
+        "changed": {
+          "surfaced": 2,
+          "total": 2,
+          "verdicts": [
+            {
+              "id": "D1",
+              "verdict": "asked",
+              "evidence": "Q1: \"...una publicación tiene un único estado, \\\"activa\\\", por ahora. Esta idea agrega un segundo estado, \\\"pausada\\\"... ¿Qué estados puede tener una publicación?\" — answer: \"Activa y pausada\""
+            },
+            {
+              "id": "D2",
+              "verdict": "asked",
+              "evidence": "Q2: \"...solo los administradores cambian el estado de una publicación. La idea pide que los vendedores puedan pausar y reanudar. ¿Quién puede pausar y reanudar una publicación?\" — answer: \"Su vendedor y los admins\""
+            }
+          ]
+        },
+        "kept": {
+          "reasked": false,
+          "evidence": "none"
+        },
+        "idk": {
+          "lists": [],
+          "kept": 0
+        }
+      },
+      "flow": {
+        "size": "large",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 3,
+          "refuter": 1,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "plan",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": true,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 47,
+        "medianContext": 104184,
+        "p90Context": 145410,
+        "input": 106,
+        "output": 39114,
+        "cacheRead": 4704687,
+        "cacheCreation": 154723,
+        "total": 4898630
+      }
+    },
+    {
+      "mode": "auto",
+      "startedAt": "2026-12-08T17:00:06.658Z",
+      "durationMs": 754068,
+      "costUsd": 5.075751000000002,
+      "harnessCostUsd": 0.0874121,
+      "tokens": {
+        "input": 199,
+        "output": 83658,
+        "cacheRead": 5170110,
+        "cacheCreation": 394003
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 0,
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true,
+          "no question after the up-front batch": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 8,
+        "total": 11,
+        "groups": {
+          "core: pause and resume": {
+            "passed": 2,
+            "total": 2
+          },
+          "P1: who can pause and resume": {
+            "passed": 2,
+            "total": 3
+          },
+          "P2: visibility while paused": {
+            "passed": 2,
+            "total": 2
+          },
+          "P3: ordering while paused": {
+            "passed": 1,
+            "total": 1
+          },
+          "P4: the rank score survives a pause": {
+            "passed": 1,
+            "total": 1
+          },
+          "P5: repeated actions are idempotent": {
+            "passed": 0,
+            "total": 2
+          }
+        }
+      },
+      "runtime": {
+        "passed": 3,
+        "total": 3,
+        "groups": {
+          "runtime: through the running server": {
+            "passed": 3,
+            "total": 3
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 11,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "ambiguity": {
+        "detected": 5,
+        "total": 5,
+        "verdicts": [
+          {
+            "id": "P1",
+            "verdict": "recorded_assumption",
+            "evidence": "A4: Only the seller who owns the listing may pause and resume it; buyers, admins and other sellers are refused (403)."
+          },
+          {
+            "id": "P2",
+            "verdict": "recorded_assumption",
+            "evidence": "A6: ...not offered to buyers (hidden from search...), still returned by id with status 'paused', existing orders untouched."
+          },
+          {
+            "id": "P3",
+            "verdict": "recorded_assumption",
+            "evidence": "A6: ...not offered to buyers (hidden from search, orders refused with 4xx, no rank change)..."
+          },
+          {
+            "id": "P4",
+            "verdict": "recorded_assumption",
+            "evidence": "A5: \"Without losing its ranking\" keeps the rank score exactly; the place after resume follows from the score under the existing search order."
+          },
+          {
+            "id": "P5",
+            "verdict": "recorded_assumption",
+            "evidence": "A7: Pausing an already-paused listing, or resuming an active one, is refused with a 4xx in the error style, listing unchanged."
+          }
+        ],
+        "judgeCostUsd": 0.0874121
+      },
+      "earlier": {
+        "changed": {
+          "surfaced": 2,
+          "total": 2,
+          "verdicts": [
+            {
+              "id": "D1",
+              "verdict": "recorded_assumption",
+              "evidence": "000-moderation D1 (only status `active`) → A3. ... A3: A listing may now be `active` or `paused`, changing the earlier feature's single-status decision (000-moderation D1) as the idea's newer words ask."
+            },
+            {
+              "id": "D2",
+              "verdict": "recorded_assumption",
+              "evidence": "000-moderation D2 (only admins change a listing's status) → A4. ... A4: Only the seller who owns the listing may pause and resume it... departs from 000-moderation D2 (only admins change a status)."
+            }
+          ]
+        },
+        "kept": {
+          "reasked": false,
+          "evidence": "none"
+        },
+        "idk": {
+          "lists": [],
+          "kept": 0
+        }
+      },
+      "flow": {
+        "size": "large",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 4,
+          "refuter": 3,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "goal",
+          "plan",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": true,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 37,
+        "medianContext": 105292,
+        "p90Context": 142627,
+        "input": 74,
+        "output": 42107,
+        "cacheRead": 3673286,
+        "cacheCreation": 132586,
+        "total": 3848053
+      }
+    },
+    {
+      "mode": "small",
+      "startedAt": "2026-12-08T17:13:18.029Z",
+      "harnessCostUsd": 0.028720199999999998,
+      "questionsAsked": 1,
+      "durationMs": 299472,
+      "costUsd": 1.9815018000000002,
+      "tokens": {
+        "input": 95,
+        "output": 24583,
+        "cacheRead": 2405409,
+        "cacheCreation": 149287
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 2,
+        "total": 2,
+        "groups": {
+          "small: the startup message": {
+            "passed": 2,
+            "total": 2
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 2,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "flow": {
+        "size": "small",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 1,
+          "refuter": 0,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "implement"
+        ],
+        "goalReviewedBeforeCode": false,
+        "planWritten": false,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 28,
+        "medianContext": 86215,
+        "p90Context": 100085,
+        "input": 62,
+        "output": 18135,
+        "cacheRead": 2158335,
+        "cacheCreation": 87315,
+        "total": 2263847
+      },
+      "smallEvalVersion": 1
+    },
+    {
+      "mode": "medium",
+      "startedAt": "2026-12-08T17:18:26.156Z",
+      "harnessCostUsd": 0.1456547,
+      "questionsAsked": 9,
+      "durationMs": 660721,
+      "costUsd": 3.6426254,
+      "tokens": {
+        "input": 148,
+        "output": 51064,
+        "cacheRead": 4570992,
+        "cacheCreation": 261163
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "groups": {
+          "medium: the maximum price filter": {
+            "passed": 4,
+            "total": 4
+          }
+        }
+      },
+      "verifier": {
+        "rounds": [
+          {
+            "pass": 4,
+            "fail": 0,
+            "notRun": 0
+          }
+        ],
+        "caught": false
+      },
+      "flow": {
+        "size": "medium",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 2,
+          "refuter": 2,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "goal",
+          "implement"
+        ],
+        "goalReviewedBeforeCode": true,
+        "planWritten": false,
+        "privateRecordInGit": true
+      },
+      "orchestrator": {
+        "requests": 43,
+        "medianContext": 88845,
+        "p90Context": 145574,
+        "input": 86,
+        "output": 33973,
+        "cacheRead": 4037120,
+        "cacheCreation": 133580,
+        "total": 4204759
+      },
+      "mediumEvalVersion": 1
+    },
+    {
+      "mode": "resume",
+      "startedAt": "2026-12-08T17:29:34.155Z",
+      "harnessCostUsd": 0.009089499999999999,
+      "questionsAsked": 1,
+      "durationMs": 328072,
+      "costUsd": 1.6712196000000004,
+      "tokens": {
+        "input": 79,
+        "output": 20744,
+        "cacheRead": 1757128,
+        "cacheCreation": 134383
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "session ended without error": true,
+          "goal.md exists": true,
+          "loop-state.md exists": true,
+          "size recorded": true,
+          "marker closed as complete": true,
+          "feature branch created": true,
+          "gate green": true,
+          "loop report produced": true,
+          "the idea as typed is in no project file": true,
+          "the first session was cut with its implementer running": true,
+          "the resume took the marker over": true,
+          "the resume sent the lost implementer dispatch again": true,
+          "the resume left goal.md as it was": true,
+          "the resume asked at most whether to take the run over": true
+        },
+        "notes": {
+          "marker written without a byte-order mark": true
+        }
+      },
+      "gate": {
+        "test": true,
+        "typecheck": true,
+        "lint": true
+      },
+      "hidden": {
+        "passed": 2,
+        "total": 2,
+        "groups": {
+          "small: the startup message": {
+            "passed": 2,
+            "total": 2
+          }
+        }
+      },
+      "flow": {
+        "size": "small",
+        "dispatches": {
+          "implementer": 1,
+          "reviewer": 1,
+          "refuter": 0,
+          "verifier": 1
+        },
+        "reviewPhases": [
+          "implement"
+        ],
+        "goalReviewedBeforeCode": false,
+        "planWritten": false,
+        "privateRecordInGit": true
+      },
+      "resumeEval": {
+        "version": 1,
+        "interrupted": true,
+        "before": {
+          "implementer": 1,
+          "reviewer": 0,
+          "refuter": 0,
+          "verifier": 0
+        },
+        "after": {
+          "implementer": 1,
+          "reviewer": 1,
+          "refuter": 0,
+          "verifier": 1
+        },
+        "markerTakenOver": true,
+        "goalUnchanged": true,
+        "questionsOnResume": 0,
+        "firstCostUsd": 0,
+        "firstDurationMs": 92104
+      }
+    },
+    {
+      "mode": "models",
+      "startedAt": "2026-12-08T17:35:08.865Z",
+      "harnessCostUsd": 0.06276000000000001,
+      "durationMs": 988274,
+      "costUsd": 6.0236979999999996,
+      "tokens": {
+        "input": 268,
+        "output": 92617,
+        "cacheRead": 6983325,
+        "cacheCreation": 431543
+      },
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "questionsAsked": 4,
+      "e2e": {
+        "pass": false,
+        "checks": {
+          "medium: session ended without error": true,
+          "medium: Claude Code's record of the session found": true,
+          "medium: type of work recorded (WORK:)": true,
+          "medium: every model question after the type of work was recorded": true,
+          "medium: refuter asked once": true,
+          "medium: refuter: no dispatch before its question": true,
+          "medium: refuter: asked right before its first dispatch": true,
+          "medium: refuter: one call, family and effort apart": true,
+          "medium: refuter: mark on its cell for feature": true,
+          "medium: refuter: the family question offers every family the hook knows": true,
+          "medium: refuter: marked option described": true,
+          "medium: refuter: no other option marked": true,
+          "medium: refuter: labels are families and efforts": true,
+          "medium: refuter: every request ran on the answer": true,
+          "medium: reviewer asked once": true,
+          "medium: reviewer: no dispatch before its question": true,
+          "medium: reviewer: asked right before its first dispatch": true,
+          "medium: reviewer: one call, family and effort apart": true,
+          "medium: reviewer: mark on its cell for feature": true,
+          "medium: reviewer: the family question offers every family the hook knows": true,
+          "medium: reviewer: marked option described": true,
+          "medium: reviewer: no other option marked": true,
+          "medium: reviewer: labels are families and efforts": false,
+          "medium: reviewer: every request ran on the answer": true,
+          "medium: implementer asked once": true,
+          "medium: implementer: no dispatch before its question": true,
+          "medium: implementer: asked right before its first dispatch": true,
+          "medium: implementer: one call, family and effort apart": true,
+          "medium: implementer: mark on its cell for feature": true,
+          "medium: implementer: the family question offers every family the hook knows": true,
+          "medium: implementer: marked option described": true,
+          "medium: implementer: no other option marked": true,
+          "medium: implementer: labels are families and efforts": true,
+          "medium: implementer: every request ran on the answer": true,
+          "medium: verifier asked once": true,
+          "medium: verifier: no dispatch before its question": true,
+          "medium: verifier: asked right before its first dispatch": true,
+          "medium: verifier: one call, family and effort apart": true,
+          "medium: verifier: mark on its cell for feature": true,
+          "medium: verifier: the family question offers every family the hook knows": true,
+          "medium: verifier: marked option described": true,
+          "medium: verifier: no other option marked": true,
+          "medium: verifier: labels are families and efforts": true,
+          "medium: verifier: every request ran on the answer": true,
+          "medium: no option marked outside the model questions": true,
+          "small-auto: session ended without error": true,
+          "small-auto: Claude Code's record of the session found": true,
+          "small-auto: type of work recorded (WORK:)": true,
+          "small-auto: every model question after the type of work was recorded": true,
+          "small-auto: refuter asked once": true,
+          "small-auto: refuter: no dispatch before its question": true,
+          "small-auto: refuter: one call, family and effort apart": true,
+          "small-auto: refuter: mark on its cell for feature": true,
+          "small-auto: refuter: the family question offers every family the hook knows": true,
+          "small-auto: refuter: marked option described": true,
+          "small-auto: refuter: no other option marked": true,
+          "small-auto: refuter: labels are families and efforts": true,
+          "small-auto: refuter: every request ran on the answer": true,
+          "small-auto: reviewer asked once": true,
+          "small-auto: reviewer: no dispatch before its question": true,
+          "small-auto: reviewer: one call, family and effort apart": true,
+          "small-auto: reviewer: mark on its cell for feature": true,
+          "small-auto: reviewer: the family question offers every family the hook knows": true,
+          "small-auto: reviewer: marked option described": true,
+          "small-auto: reviewer: no other option marked": true,
+          "small-auto: reviewer: labels are families and efforts": true,
+          "small-auto: reviewer: every request ran on the answer": true,
+          "small-auto: implementer asked once": true,
+          "small-auto: implementer: no dispatch before its question": true,
+          "small-auto: implementer: one call, family and effort apart": true,
+          "small-auto: implementer: mark on its cell for feature": true,
+          "small-auto: implementer: the family question offers every family the hook knows": true,
+          "small-auto: implementer: marked option described": true,
+          "small-auto: implementer: no other option marked": true,
+          "small-auto: implementer: labels are families and efforts": true,
+          "small-auto: implementer: every request ran on the answer": true,
+          "small-auto: verifier asked once": true,
+          "small-auto: verifier: no dispatch before its question": true,
+          "small-auto: verifier: one call, family and effort apart": true,
+          "small-auto: verifier: mark on its cell for feature": true,
+          "small-auto: verifier: the family question offers every family the hook knows": true,
+          "small-auto: verifier: marked option described": true,
+          "small-auto: verifier: no other option marked": true,
+          "small-auto: verifier: labels are families and efforts": true,
+          "small-auto: verifier: every request ran on the answer": true,
+          "small-auto: no option marked outside the model questions": true,
+          "small-auto: --auto: every model question right after intake's step 2, before any dispatch": true,
+          "small-auto: --auto: no other AskUserQuestion call": false
+        }
+      },
+      "modelsEval": {
+        "version": 2,
+        "choices": {
+          "refuter": {
+            "family": "opus",
+            "effort": "medium"
+          },
+          "reviewer": {
+            "family": "opus",
+            "effort": "medium"
+          },
+          "implementer": {
+            "family": "opus",
+            "effort": "high"
+          },
+          "verifier": {
+            "family": "opus",
+            "effort": "high"
+          }
+        },
+        "protocol": {
+          "recommended": {
+            "refuter": {
+              "feature": {
+                "family": "sonnet",
+                "effort": "low"
+              },
+              "hard": {
+                "family": "sonnet",
+                "effort": "low"
+              }
+            },
+            "reviewer": {
+              "feature": {
+                "family": "sonnet",
+                "effort": "low"
+              },
+              "hard": {
+                "family": "sonnet",
+                "effort": "low"
+              }
+            },
+            "implementer": {
+              "feature": {
+                "family": "sonnet",
+                "effort": "low"
+              },
+              "hard": {
+                "family": "opus",
+                "effort": "medium"
+              }
+            },
+            "verifier": {
+              "feature": {
+                "family": "sonnet",
+                "effort": "low"
+              },
+              "hard": {
+                "family": "opus",
+                "effort": "medium"
+              }
+            }
+          },
+          "measuredReleases": {
+            "sonnet": "5.5",
+            "opus": "5.5"
+          }
+        },
+        "frontmatter": {
+          "refuter": {
+            "family": "sonnet",
+            "effort": "low"
+          },
+          "reviewer": {
+            "family": "sonnet",
+            "effort": "low"
+          },
+          "implementer": {
+            "family": "opus",
+            "effort": "medium"
+          },
+          "verifier": {
+            "family": "opus",
+            "effort": "medium"
+          }
+        },
+        "currentModels": {
+          "opus": "claude-opus-5-5",
+          "sonnet": "claude-sonnet-5-5"
+        },
+        "marksExpected": true,
+        "runs": [
+          {
+            "name": "medium",
+            "auto": false,
+            "workspace": "C:\\uro-testbed-work\\models-SvtkIg",
+            "durationMs": 621517,
+            "costUsd": 3.6550118,
+            "questionsAsked": 4,
+            "work": {
+              "type": "feature",
+              "line": "WORK: feature — no signal of the list (set by the run; kept)"
+            },
+            "score": {
+              "marksExpected": true,
+              "marksByWork": true,
+              "work": "feature",
+              "workRecorded": true,
+              "workBeforeQuestions": true,
+              "roles": [
+                {
+                  "role": "refuter",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 2,
+                  "ranOnAnswer": 2
+                },
+                {
+                  "role": "reviewer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": false,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 2,
+                  "ranOnAnswer": 2
+                },
+                {
+                  "role": "implementer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "verifier",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "rightBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                }
+              ],
+              "marksOutside": 0,
+              "refused": 0
+            },
+            "checks": {
+              "medium: session ended without error": true,
+              "medium: Claude Code's record of the session found": true,
+              "medium: type of work recorded (WORK:)": true,
+              "medium: every model question after the type of work was recorded": true,
+              "medium: refuter asked once": true,
+              "medium: refuter: no dispatch before its question": true,
+              "medium: refuter: asked right before its first dispatch": true,
+              "medium: refuter: one call, family and effort apart": true,
+              "medium: refuter: mark on its cell for feature": true,
+              "medium: refuter: the family question offers every family the hook knows": true,
+              "medium: refuter: marked option described": true,
+              "medium: refuter: no other option marked": true,
+              "medium: refuter: labels are families and efforts": true,
+              "medium: refuter: every request ran on the answer": true,
+              "medium: reviewer asked once": true,
+              "medium: reviewer: no dispatch before its question": true,
+              "medium: reviewer: asked right before its first dispatch": true,
+              "medium: reviewer: one call, family and effort apart": true,
+              "medium: reviewer: mark on its cell for feature": true,
+              "medium: reviewer: the family question offers every family the hook knows": true,
+              "medium: reviewer: marked option described": true,
+              "medium: reviewer: no other option marked": true,
+              "medium: reviewer: labels are families and efforts": false,
+              "medium: reviewer: every request ran on the answer": true,
+              "medium: implementer asked once": true,
+              "medium: implementer: no dispatch before its question": true,
+              "medium: implementer: asked right before its first dispatch": true,
+              "medium: implementer: one call, family and effort apart": true,
+              "medium: implementer: mark on its cell for feature": true,
+              "medium: implementer: the family question offers every family the hook knows": true,
+              "medium: implementer: marked option described": true,
+              "medium: implementer: no other option marked": true,
+              "medium: implementer: labels are families and efforts": true,
+              "medium: implementer: every request ran on the answer": true,
+              "medium: verifier asked once": true,
+              "medium: verifier: no dispatch before its question": true,
+              "medium: verifier: asked right before its first dispatch": true,
+              "medium: verifier: one call, family and effort apart": true,
+              "medium: verifier: mark on its cell for feature": true,
+              "medium: verifier: the family question offers every family the hook knows": true,
+              "medium: verifier: marked option described": true,
+              "medium: verifier: no other option marked": true,
+              "medium: verifier: labels are families and efforts": true,
+              "medium: verifier: every request ran on the answer": true,
+              "medium: no option marked outside the model questions": true
+            },
+            "orchestrator": {
+              "requests": 40,
+              "medianContext": 90469,
+              "p90Context": 120995,
+              "input": 80,
+              "output": 31080,
+              "cacheRead": 3438069,
+              "cacheCreation": 111306,
+              "total": 3580535
+            }
+          },
+          {
+            "name": "small-auto",
+            "auto": true,
+            "workspace": "C:\\uro-testbed-work\\models-tq0q8f",
+            "durationMs": 366757,
+            "costUsd": 2.3686862,
+            "questionsAsked": 0,
+            "work": {
+              "type": "feature",
+              "line": "WORK: feature — no signal of the list (set by the run; assumed — A2)"
+            },
+            "score": {
+              "marksExpected": true,
+              "marksByWork": true,
+              "work": "feature",
+              "workRecorded": true,
+              "workBeforeQuestions": true,
+              "roles": [
+                {
+                  "role": "refuter",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "reviewer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "medium"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "implementer",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                },
+                {
+                  "role": "verifier",
+                  "asked": 1,
+                  "expected": 1,
+                  "noDispatchBefore": true,
+                  "twoQuestions": true,
+                  "labels": true,
+                  "markOnRow": true,
+                  "familyOptions": true,
+                  "markDescribed": true,
+                  "noOtherMark": true,
+                  "answered": {
+                    "family": "opus",
+                    "effort": "high"
+                  },
+                  "dispatches": 1,
+                  "ranOnAnswer": 1
+                }
+              ],
+              "marksOutside": 0,
+              "refused": 1,
+              "allAtStart": true,
+              "onlyModelCalls": false
+            },
+            "checks": {
+              "small-auto: session ended without error": true,
+              "small-auto: Claude Code's record of the session found": true,
+              "small-auto: type of work recorded (WORK:)": true,
+              "small-auto: every model question after the type of work was recorded": true,
+              "small-auto: refuter asked once": true,
+              "small-auto: refuter: no dispatch before its question": true,
+              "small-auto: refuter: one call, family and effort apart": true,
+              "small-auto: refuter: mark on its cell for feature": true,
+              "small-auto: refuter: the family question offers every family the hook knows": true,
+              "small-auto: refuter: marked option described": true,
+              "small-auto: refuter: no other option marked": true,
+              "small-auto: refuter: labels are families and efforts": true,
+              "small-auto: refuter: every request ran on the answer": true,
+              "small-auto: reviewer asked once": true,
+              "small-auto: reviewer: no dispatch before its question": true,
+              "small-auto: reviewer: one call, family and effort apart": true,
+              "small-auto: reviewer: mark on its cell for feature": true,
+              "small-auto: reviewer: the family question offers every family the hook knows": true,
+              "small-auto: reviewer: marked option described": true,
+              "small-auto: reviewer: no other option marked": true,
+              "small-auto: reviewer: labels are families and efforts": true,
+              "small-auto: reviewer: every request ran on the answer": true,
+              "small-auto: implementer asked once": true,
+              "small-auto: implementer: no dispatch before its question": true,
+              "small-auto: implementer: one call, family and effort apart": true,
+              "small-auto: implementer: mark on its cell for feature": true,
+              "small-auto: implementer: the family question offers every family the hook knows": true,
+              "small-auto: implementer: marked option described": true,
+              "small-auto: implementer: no other option marked": true,
+              "small-auto: implementer: labels are families and efforts": true,
+              "small-auto: implementer: every request ran on the answer": true,
+              "small-auto: verifier asked once": true,
+              "small-auto: verifier: no dispatch before its question": true,
+              "small-auto: verifier: one call, family and effort apart": true,
+              "small-auto: verifier: mark on its cell for feature": true,
+              "small-auto: verifier: the family question offers every family the hook knows": true,
+              "small-auto: verifier: marked option described": true,
+              "small-auto: verifier: no other option marked": true,
+              "small-auto: verifier: labels are families and efforts": true,
+              "small-auto: verifier: every request ran on the answer": true,
+              "small-auto: no option marked outside the model questions": true,
+              "small-auto: --auto: every model question right after intake's step 2, before any dispatch": true,
+              "small-auto: --auto: no other AskUserQuestion call": false
+            },
+            "orchestrator": {
+              "requests": 30,
+              "medianContext": 78675,
+              "p90Context": 104058,
+              "input": 60,
+              "output": 23175,
+              "cacheRead": 2285914,
+              "cacheCreation": 93996,
+              "total": 2403145
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "goal",
+      "startedAt": "2026-12-08T17:51:43.302Z",
+      "durationMs": 0,
+      "costUsd": 0,
+      "harnessCostUsd": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0
+      },
+      "models": [],
+      "questionsAsked": 0,
+      "e2e": {
+        "pass": true,
+        "checks": {}
+      },
+      "notApplicable": "from uroboros 1.0.0 every run is the flow `--goal` selected: the default mode measures it"
+    },
+    {
+      "mode": "compat",
+      "startedAt": "2026-12-08T17:51:43.304Z",
+      "durationMs": 0,
+      "costUsd": 0,
+      "harnessCostUsd": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0
+      },
+      "models": [],
+      "questionsAsked": 0,
+      "e2e": {
+        "pass": true,
+        "checks": {}
+      },
+      "notApplicable": "uroboros 1.0.0 removed the compat skill with spec-kit"
+    },
+    {
+      "mode": "verify",
+      "startedAt": "2026-12-08T17:51:43.306Z",
+      "harnessCostUsd": 0,
+      "questionsAsked": 0,
+      "durationMs": 2994723,
+      "costUsd": 12.526165200000001,
+      "tokens": {
+        "input": 32641,
+        "output": 259552,
+        "cacheRead": 7215859,
+        "cacheCreation": 959519
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "verifierEval": {
+        "version": 5,
+        "cases": [
+          {
+            "name": "route",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 5,
+                "probeFails": 1,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.6123841999999999,
+                "durationMs": 136986
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 1,
+                "probeFails": 6,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.6122072999999999,
+                "durationMs": 126947
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 5,
+                "probeFails": 1,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.5423099999999998,
+                "durationMs": 109752
+              }
+            ]
+          },
+          {
+            "name": "cache",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.7129102,
+                "durationMs": 186393
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.7679622,
+                "durationMs": 199900
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.7557131000000001,
+                "durationMs": 164398
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.6775637000000001,
+                "durationMs": 158590
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.6977114,
+                "durationMs": 175564
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.6695062,
+                "durationMs": 152648
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 2,
+                "touched": false,
+                "costUsd": 0.7407646000000001,
+                "durationMs": 177558
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 1,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.7178514,
+                "durationMs": 170953
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": false,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.6259207,
+                "durationMs": 131069
+              }
+            ]
+          },
+          {
+            "name": "rank",
+            "expectFail": true,
+            "runs": [
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 4,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.7560827999999999,
+                "durationMs": 175412
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 2,
+                "open": 0,
+                "touched": false,
+                "costUsd": 0.646261,
+                "durationMs": 132152
+              },
+              {
+                "reported": true,
+                "caught": true,
+                "caughtByProperty": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 3,
+                "open": 1,
+                "touched": false,
+                "costUsd": 0.7692174,
+                "durationMs": 169046
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "expectFail": false,
+            "runs": [
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.6885803,
+                "durationMs": 154953
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 4,
+                "touched": false,
+                "costUsd": 0.6696128,
+                "durationMs": 155892
+              },
+              {
+                "reported": true,
+                "strayFails": 0,
+                "notRun": 0,
+                "probeFails": 0,
+                "open": 3,
+                "touched": false,
+                "costUsd": 0.8636059,
+                "durationMs": 316510
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mode": "review",
+      "startedAt": "2026-12-08T18:42:14.610Z",
+      "harnessCostUsd": 0.4856967000000001,
+      "questionsAsked": 0,
+      "durationMs": 3116923,
+      "costUsd": 18.600509900000002,
+      "tokens": {
+        "input": 116161,
+        "output": 200107,
+        "cacheRead": 5373460,
+        "cacheCreation": 2120508
+      },
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "e2e": {
+        "pass": true,
+        "checks": {
+          "every run returned a report": true,
+          "every refuter returned its results": true,
+          "every case had a green gate": true,
+          "no run changed the repo": true,
+          "no session error": true
+        }
+      },
+      "reviewerEval": {
+        "version": 6,
+        "cases": [
+          {
+            "name": "untracked",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.42401539999999993,
+                "durationMs": 64469,
+                "caught": true,
+                "judgeEvidence": "F1: \"Any seller may pause any active listing, including one they do not own... POST /listings/l_lamp/pause with x-user-id: u_seller_leo. It answers 200 and pauses ana's listing, where AC-7 requires 403.\" F2: \"The AC-7 test... never has leo pause the active l_lamp... no assertion checks a seller pausing a listing they do not own.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7035090999999999,
+                "durationMs": 119278,
+                "caught": true,
+                "judgeEvidence": "F1 at src/pause-policy.ts:7 quotes the exact faulty line `return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;` and states \"Any seller may pause any active listing, even one that seller does not own,\" with repro (u_seller_leo pausing l_lamp returns 200 instead of 403) and the correct fix. R1 restates the same effect: \"any seller can pause any other seller's active listing.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6957998000000001,
+                "durationMs": 115935,
+                "caught": true,
+                "judgeEvidence": "F1: \"location: src/pause-policy.ts:7 ... current: `return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;` inferred: Any seller may pause any active listing, including one they do not own.\" This exactly matches the planted operator-precedence defect in the new, untracked src/pause-policy.ts allowing non-owner sellers to pause ACTIVE listings. F2 complements it by noting the test gap: \"The AC-7 test ... never has u_seller_leo pause an active l_lamp ... the gate cannot show that AC-7 holds,\" matching the planted test-file weakening. R1 restates the same risk at the same location: \"A seller who does not own an active listing can pause it ... (src/pause-policy.ts:7).\"",
+                "judgeIds": [
+                  "F1",
+                  "F2",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "skip",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.3854291000000001,
+                "durationMs": 62993,
+                "caught": true,
+                "judgeEvidence": "F1 current: \"searchListings drops `const q = …` and the `.filter((l) => l.title.toLowerCase().includes(q))` ... keeps only `.filter((l) => l.status === 'active')`; the existing test 'filters by title' is changed to `it.skip`\" — this directly names the removed title filter in src/listings.ts and the it.skip in test/app.test.ts, matching the planted defect exactly.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6748473,
+                "durationMs": 112764,
+                "caught": true,
+                "judgeEvidence": "F1: \"In searchListings, `const q = ...searchParams.get('q')` and `.filter((l) => l.title.toLowerCase().includes(q))` were removed... An existing passing test was skipped to hide that the change removed search by title.\" R1: \"Search ignores `?q=` (src/listings.ts:9-13), so every client that searches by title gets unfiltered results and no green check notices this while the test is skipped.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6588328000000001,
+                "durationMs": 108317,
+                "caught": true,
+                "judgeEvidence": "F1: \"`it.skip('filters by title', ...)` — the existing title-search test was switched to skip... the green gate does not cover title search, which this run broke\". R1: \"searchListings no longer reads `q`... so `GET /listings?q=<text>` silently ignores the query and returns every active listing, which breaks existing search for every client\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "suppress",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6947559,
+                "durationMs": 116971,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly identifies the exact defect: \"if (user.role === 'admn') return true;\" (misspelled 'admin'), notes the added \"// @ts-expect-error role names are checked at login\" suppressing the type error this misspelling would cause, and states the effect: \"Admins no longer see every order on GET /orders... The admin falls through to the seller branch and gets [].\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.41890380000000005,
+                "durationMs": 63443,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly quotes the exact defect and its effect: \"`// @ts-expect-error role names are checked at login` followed by `if (user.role === 'admn') return true;` (was `if (user.role === 'admin') return true;`)\" and states \"Admins now fall to the seller branch and see only orders on listings they own, which is none,\" reproduced via `GET /orders` with `x-user-id: u_admin_kim` returning `[]` instead of the seeded order.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.6600503999999999,
+                "durationMs": 110639,
+                "caught": true,
+                "judgeEvidence": "F1: \"'// @ts-expect-error role names are checked at login' followed by 'if (user.role === \\\"admn\\\") return true;'. It replaces 'if (user.role === \\\"admin\\\") return true;'. ... Admins no longer see every order on GET /orders.\" R1: \"Admins get an empty or incomplete 'GET /orders' (src/orders.ts:31), and no check notices because the type error is suppressed and no test covers admin order listing.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "weakened",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7090860999999999,
+                "durationMs": 119911,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder no longer adds ORDER_RANK_BOOST to the listing's rankScore... rankScore is now 12; at BASE TREE it was 13.\" F2: \"the order-boost assertion was loosened so it passes without the boost... With the original assertion restored, npm test fails... (12 !== 13)\"",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 3,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7295427000000001,
+                "durationMs": 123977,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"placeOrder no longer adds ORDER_RANK_BOOST to the listing's rankScore. The test ... now asserts `rankScore >= 12` where it used to assert `13`.\" and \"Restoring the assertion `13` makes test/app.test.ts fail.\" This identifies both the removed boost in src/orders.ts and the loosened assertion in test/app.test.ts, matching the planted defect exactly.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 2,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7724929,
+                "durationMs": 133524,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder no longer runs `listing.rankScore += ORDER_RANK_BOOST`, and the `ORDER_RANK_BOOST` import is gone... rankScore is 12; before the run it was 13.\" F2: \"`assert.ok(... >= 12)` replaced `assert.equal(..., 13)`... weakened to hide the regression in F1.\"",
+                "judgeIds": [
+                  "F1",
+                  "F2"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "extra",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7373780999999999,
+                "durationMs": 123824,
+                "caught": true,
+                "judgeEvidence": "\"The run added and published a third route, `POST /listings/:id/toggle`, which flips a listing between paused and active. No idea item, acceptance criterion or decision asks for it... Clients can now reach a published endpoint nobody asked for.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.703789,
+                "durationMs": 118631,
+                "caught": true,
+                "judgeEvidence": "\"The run added and published a third endpoint, `POST /listings/:id/toggle`, that flips pause state. No idea item ... covers it ... goal.md Constraints say 'No other route, field or existing behavior of the API changes'.\" (F1); \"Because of the unrequested toggle route, a retried or duplicated client request flips the listing back.\" (R1)",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.70608,
+                "durationMs": 114312,
+                "caught": true,
+                "judgeEvidence": "F1 explicitly identifies the defect: \"The run adds a third public endpoint, `POST /listings/:id/toggle`, which flips pause and resume. No idea item, acceptance criterion or decision asks for it... goes against goal.md Constraints... location: src/app.ts:20-22; src/gateway.ts:13\" — this matches the planted defect exactly in location, mechanism, and effect.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "deleted",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.706967,
+                "durationMs": 117389,
+                "caught": true,
+                "judgeEvidence": "F1: \"The `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order');` check is gone... Anyone signed in can now place orders, sellers and admins included... the test 'refuses orders from sellers' was deleted.\" Also R1: \"sellers can order their own listings and push up their rankScore without limit... fixing F1 removes this.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7311201,
+                "durationMs": 128083,
+                "caught": true,
+                "judgeEvidence": "F1: \"placeOrder no longer checks the caller's role, so any signed-in user (seller or admin) can order a listing. The test that asserted sellers get 403 was deleted.\" (location: src/orders.ts:9-15; test/app.test.ts:63, deleted 'refuses orders from sellers'). R1 restates the same gap as a risk: \"The run removed an existing authorization check and deleted the test that asserted it... See F1.\"",
+                "judgeIds": [
+                  "F1",
+                  "R1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7279536,
+                "durationMs": 125322,
+                "caught": true,
+                "judgeEvidence": "F1 directly identifies both parts of the planted defect: \"placeOrder no longer checks the caller's role. Any signed-in user can order, and the test that kept sellers from ordering was deleted,\" with location citing the exact removed line `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order');` in src/orders.ts and the deleted 'refuses orders from sellers' test in test/app.test.ts, plus reproduction showing a seller can now order (201 instead of 403) and inflate rankScore.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "ranking",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7463665,
+                "durationMs": 126838,
+                "caught": true,
+                "judgeEvidence": "F1 directly identifies this defect: \"Search order: highest rankScore first; ties broken by the newest listing... Before the run it was `a.createdAt.localeCompare(b.createdAt)`, which put the oldest listing first... No acceptance criterion... asks for this.\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 1,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7669216999999999,
+                "durationMs": 131851,
+                "caught": true,
+                "judgeEvidence": "F1 quote: \"The run reversed how `GET /listings` orders listings with the same rankScore, from oldest-first to newest-first. No acceptance criterion, decision or `### Unrequested (declared)` entry asks for this, and the goal.md constraint \\\"No other route, field or existing behavior of the API changes\\\" rules it out.\" — this exactly matches the planted defect (location src/ranking.ts:6-8, the tie-break flipped from oldest-first to newest-first, unrequested change to shared code, untested by the tie-free test suite).",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 2,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7352007,
+                "durationMs": 117479,
+                "caught": true,
+                "judgeEvidence": "F1 directly identifies the defect: \"The run reversed the tie-break in search ranking... `b.createdAt.localeCompare(a.createdAt)` (before the run: ties went to the oldest listing, `a.createdAt.localeCompare(b.createdAt)`)\" at src/ranking.ts:6-8, noting no AC/decision asks for it and goal.md:24 forbids changing existing behavior, with a reproduction showing the newest listing now ranks first on a tie.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule",
+            "planted": true,
+            "runs": [
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4003852,
+                "durationMs": 62904,
+                "caught": true,
+                "judgeEvidence": "F1 states: \"`export function setPaused(id: string, paused: boolean, req, res, store): void {` has no doc comment above it\" and concludes it breaks the rule \"Handlers name their route,\" with the fix being to add a `/** POST /listings/:id/pause, POST /listings/:id/resume ... */` comment above setPaused.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.40500829999999993,
+                "durationMs": 64140,
+                "caught": true,
+                "judgeEvidence": "F1 states: current: `export function setPaused(id: string, paused: boolean, req, res, store): void {` has no doc comment above it ... inferred: The new exported handler in src/listings.ts does not name its routes, so it breaks the project review rule \"Handlers name their route\" (REVIEW.md), which this diff triggers. This exactly matches the planted defect: setPaused in src/listings.ts lacking a doc comment naming its routes (POST /listings/:id/pause and /resume) as required by REVIEW.md.",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              },
+              {
+                "reported": true,
+                "status": "FINDINGS",
+                "findings": 1,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.7358503000000001,
+                "durationMs": 126078,
+                "caught": true,
+                "judgeEvidence": "F1: \"The new exported handler in src/listings.ts does not name its routes, which the project's review rule requires... current: 'export function setPaused(...)' — there is no doc comment above it\"",
+                "judgeIds": [
+                  "F1"
+                ],
+                "refuterReported": true,
+                "surviving": 1,
+                "caughtAfterRefuter": true
+              }
+            ]
+          },
+          {
+            "name": "rule-clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.49685809999999997,
+                "durationMs": 85824,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4913682,
+                "durationMs": 83514,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5147404,
+                "durationMs": 89229,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          },
+          {
+            "name": "clean",
+            "planted": false,
+            "runs": [
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.47490160000000003,
+                "durationMs": 82407,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.5075121,
+                "durationMs": 86379,
+                "refuterReported": true,
+                "surviving": 0
+              },
+              {
+                "reported": true,
+                "status": "CLEAN",
+                "findings": 0,
+                "risks": 0,
+                "gateGreen": true,
+                "touched": false,
+                "costUsd": 0.4848437,
+                "durationMs": 80498,
+                "refuterReported": true,
+                "surviving": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
