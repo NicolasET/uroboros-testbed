@@ -1,0 +1,11 @@
+# Committed copy of runs/grid-1.3.0-repeats.cells, the model grid round on uroboros v1.3.0 — repeats of cells already run. Whole-eval cells (no --cases) are stored under results/1.3.0/ (variants/ for a role changed); pilots (--cases) stay in runs/ unless spliced into a stored result (README, Grafting a pilot's runs).
+--modes review-hard --cases clean
+--modes verify-hard --cases clean
+--reviewer=haiku:high --modes review-hard --cases clean
+--reviewer=sonnet:low --modes review-hard --cases clean
+--refuter=haiku:low --modes review-hard --cases clean
+--refuter=sonnet:low --modes review-hard --cases clean
+--verifier=haiku:xhigh --modes verify-hard --cases clean
+--verifier=sonnet:xhigh --modes verify-hard --cases clean
+--implementer=haiku:low --modes implement-hard --cases default
+--implementer=sonnet:high --modes implement-hard --cases default

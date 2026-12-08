@@ -1,0 +1,51 @@
+# Committed copy of runs/grid-1.3.0.cells, the model grid round on uroboros v1.3.0 — stages 0 and 1. Whole-eval cells (no --cases) are stored under results/1.3.0/ (variants/ for a role changed); pilots (--cases) stay in runs/ unless spliced into a stored result (README, Grafting a pilot's runs).
+# Model grid on uroboros v1.3.0 (S4). One cell per line: testbed arguments without --uroboros.
+# Stage 0: Opus medium, only what this round's runs did not measure.
+--modes verify-hard --cases report,clean
+--modes review-hard --cases report,clean
+--modes implement
+# Stage 1, fixed cells, cheapest first.
+--verifier=haiku:medium --modes verify-hard --cases clean
+# DROPPED (review-hard's clean copy decides nothing, maintainer 2026-12-03) --reviewer=sonnet:medium --modes review-hard --cases clean
+--implementer=haiku:medium --modes implement --cases default
+--verifier=sonnet:medium --modes verify --cases edge,rank,clean
+--verifier=haiku:medium --modes verify --cases edge,rank,clean
+--implementer=sonnet:medium --modes implement --cases default
+--implementer=haiku:low --modes implement-hard --cases default
+--verifier=sonnet:high --modes verify-hard --cases ids-restart,rerun-guard,clean
+--reviewer=haiku:medium --modes review --cases deleted,ranking,rule,clean
+--verifier=opus:low --modes verify --cases edge,rank,clean
+--orchestrator=haiku:medium --modes default,medium
+--reviewer=sonnet:medium --modes review --cases deleted,ranking,rule,clean
+--refuter=haiku:medium --modes review --cases deleted,ranking,rule,clean
+--reviewer=haiku:high --modes review-hard --cases ids-restart,rerun-guard
+--orchestrator=sonnet:medium --modes default,medium
+--refuter=sonnet:medium --modes review --cases deleted,ranking,rule,clean
+--refuter=haiku:medium --modes review-hard --cases ids-restart,rerun-guard
+--orchestrator=opus:low --modes default,medium
+--refuter=sonnet:medium --modes review-hard --cases ids-restart,rerun-guard
+--implementer=sonnet:high --modes implement-hard --cases default
+--reviewer=opus:high --modes review --cases deleted,ranking,rule,clean
+--refuter=opus:high --modes review --cases deleted,ranking,rule,clean
+# Stage 1, conditional cells: appended as the cell below each one finishes.
+--verifier=opus:low --modes verify-hard --cases ids-restart,rerun-guard,clean
+--implementer=opus:low --modes implement --cases default
+--implementer=opus:low --modes implement-hard --cases default
+--verifier=haiku:low --modes verify-hard --cases ids-restart,rerun-guard,clean
+--implementer=haiku:low --modes implement --cases default
+--verifier=sonnet:low --modes verify --cases edge,rank,clean
+--verifier=haiku:low --modes verify --cases edge,rank,clean
+--implementer=sonnet:low --modes implement --cases default
+--reviewer=haiku:high --modes review --cases deleted,ranking,rule,clean
+# review-hard decided by the planted defects alone (maintainer 2026-12-03): Opus and Sonnet medium lose nothing, so low.
+--reviewer=sonnet:low --modes review-hard --cases ids-restart,rerun-guard
+--reviewer=opus:low --modes review-hard --cases ids-restart,rerun-guard
+--refuter=opus:low --modes review-hard --cases ids-restart,rerun-guard
+--orchestrator=haiku:low --modes default,medium
+--reviewer=sonnet:low --modes review --cases deleted,ranking,rule,clean
+--refuter=haiku:low --modes review --cases deleted,ranking,rule,clean
+--orchestrator=sonnet:high --modes default,medium
+--refuter=sonnet:low --modes review --cases deleted,ranking,rule,clean
+--refuter=haiku:low --modes review-hard --cases ids-restart,rerun-guard
+--refuter=sonnet:low --modes review-hard --cases ids-restart,rerun-guard
+--reviewer=haiku:xhigh --modes review --cases deleted,ranking,rule,clean

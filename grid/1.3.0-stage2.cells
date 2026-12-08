@@ -1,0 +1,46 @@
+# Committed copy of runs/grid-1.3.0-stage2.cells, the model grid round on uroboros v1.3.0 — stage 2. Whole-eval cells (no --cases) are stored under results/1.3.0/ (variants/ for a role changed); pilots (--cases) stay in runs/ unless spliced into a stored result (README, Grafting a pilot's runs).
+# Stage 2 on uroboros v1.3.0 (review v5, hard v2), form (1): Sonnet and Haiku candidates by lowest passing effort, the ties, and the hard Opus medium baselines. Whole eval per cell, cheapest first.
+# Pilot that decides the Haiku reviewer of `review` (low, if it passes; medium otherwise): its whole-eval cell is inserted below once it is done.
+--reviewer=haiku:low --modes review --cases deleted,ranking,rule
+--verifier=haiku:low --modes verify
+--verifier=sonnet:low --modes verify
+# Haiku low lost cache 2/3 and rank 2/3 on the whole `verify`: its neighbour above, Haiku medium, pilot on the lost cases first; its whole eval is appended here only if the pilot passes.
+--verifier=haiku:medium --modes verify --cases cache,rank
+--verifier=haiku:medium --modes verify
+--orchestrator=sonnet:medium --modes default,medium
+--implementer=opus:low --modes implement-hard
+--verifier=haiku:medium --modes verify-hard
+# Haiku reviewer of `review`: low passed its pilot (9/9 before the refuter; clean copy CLEAN 3/3 on v5).
+--reviewer=haiku:low --modes review
+# Haiku medium lost ids-restart 2/3 on the whole `verify-hard`: its neighbour above, Haiku high, pilot on the lost case first (maintainer, 2026-12-06, cap raised to $520); its whole eval is appended here only if the pilot passes 3/3.
+--verifier=haiku:high --modes verify-hard --cases ids-restart
+--verifier=haiku:high --modes verify-hard
+# Haiku high lost ids-restart 2/3 on the whole `verify-hard` after 3/3 on its pilot: Haiku xhigh, pilot on that case, then its whole eval only if it passes 3/3 (maintainer, 2026-12-06, cap raised to $535). xhigh is the last effort measured in this row.
+--verifier=haiku:xhigh --modes verify-hard --cases ids-restart
+--reviewer=sonnet:low --modes review-hard
+--reviewer=haiku:high --modes review-hard
+--verifier=sonnet:high --modes verify-hard
+# Haiku xhigh passed its `ids-restart` pilot 3/3: its whole `verify-hard`, after the Sonnet high cell the sandbox cut.
+--verifier=haiku:xhigh --modes verify-hard
+# Sonnet high lost ids-restart 2/3 on the whole `verify-hard`: Sonnet xhigh, pilot on that case, then its whole eval only if it passes 3/3 (maintainer, 2026-12-07, "Medir ya", cap raised to $547). xhigh is the last effort measured in this row.
+--verifier=sonnet:xhigh --modes verify-hard --cases ids-restart
+--implementer=haiku:low --modes implement-hard
+# Sonnet xhigh passed its `ids-restart` pilot 3/3: its whole `verify-hard` (maintainer, 2026-12-07, "Medir ya").
+--verifier=sonnet:xhigh --modes verify-hard
+--refuter=haiku:low --modes review-hard
+--refuter=sonnet:low --modes review-hard
+--reviewer=sonnet:low --modes review
+--implementer=sonnet:high --modes implement-hard
+# Sonnet low lost suppress 2/3 on the whole `review`: Sonnet medium, pilot on that case, then its whole eval only if it passes 3/3 (maintainer, 2026-12-07, "Medir (Recomendado)"). The refuter Sonnet medium `review-hard` cell left the queue: dominated by Sonnet low, which won the tie on the whole eval.
+--reviewer=sonnet:medium --modes review --cases suppress
+# Sonnet high lost `implement-hard` (run 3 not complete): Sonnet xhigh, whole eval, no pilot (maintainer, 2026-12-07, "Medir, tope a $590 (Recomendado)"). xhigh is the last effort measured in this row.
+--implementer=sonnet:xhigh --modes implement-hard
+# Sonnet medium passed its `suppress` pilot 3/3: its whole `review`.
+--reviewer=sonnet:medium --modes review
+--implementer=haiku:low --modes implement
+--modes review-hard
+--refuter=sonnet:low --modes review
+--refuter=haiku:low --modes review
+--implementer=sonnet:low --modes implement
+--modes verify-hard
+--modes implement-hard
