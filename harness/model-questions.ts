@@ -86,9 +86,17 @@ export function runEvents(transcriptPath: string): RunEvent[] {
   return events.map((e) => (e.kind === 'ask' && refused.has(e.id) ? { ...e, answered: false } : e));
 }
 
-/** A question that reads like a model or effort question but is not one the hook would know (its labels are not the bare names). */
-const looksLikeModelQuestion = (q: AskedQuestion): boolean =>
-  /\b(model|modelo|effort|esfuerzo)\b/i.test(`${q.header ?? ''} ${q.question}`) || q.options.some((o) => /\b(fable|opus|sonnet|haiku)\b/i.test(o.label));
+/** Whether a label names one of `names` as a word once its mark is taken off ("Fable (último lanzamiento)" names fable). */
+const namesOne = (label: string, names: readonly string[], rules: QuestionRules): boolean =>
+  optionName(label, rules).split(/[^\p{L}\p{N}]+/u).some((word) => names.includes(word));
+
+/**
+ * A question that offers model families or effort levels but is not one the hook would know (its labels are not the bare
+ * names): one option names a family, or two name an effort level, in the measured hook's own words. Its text is not read:
+ * from uroboros 1.4.0 step 5's summary says what the type of work decides, naming the model, and offers neither.
+ */
+const looksLikeModelQuestion = (q: AskedQuestion, rules: QuestionRules): boolean =>
+  q.options.some((o) => namesOne(o.label, rules.families, rules)) || q.options.filter((o) => namesOne(o.label, rules.efforts, rules)).length >= 2;
 
 export interface RoleQuestionScore {
   role: Role;
@@ -208,7 +216,7 @@ export function scoreModelQuestions(events: RunEvent[], metas: SubagentMeta[], c
       noDispatchBefore: first >= 0 && firstAsk >= 0 ? firstAsk < first : undefined,
       rightBefore: ctx.auto || first < 0 || firstAsk < 0 || first < firstAsk ? undefined : !between.some((e) => e.kind === 'dispatch'),
       twoQuestions: callIndexes.length > 0 && callIndexes.every((i) => own.filter((a) => a.index === i && a.kind === 'family').length === 1 && own.filter((a) => a.index === i && a.kind === 'effort').length === 1),
-      labels: !asked.some((a) => !a.kind && a.role === role && looksLikeModelQuestion(a.question)),
+      labels: !asked.some((a) => !a.kind && a.role === role && looksLikeModelQuestion(a.question, rules)),
       markOnRow: ctx.marksExpected ? (['family', 'effort'] as const).every((kind) => marked.some((m) => m.kind === kind && onRow(m))) : marked.length === 0,
       ...(ctx.marksByWork && familyQuestions.length
         ? { familyOptions: familyQuestions.every((a) => rules.families.every((f) => a.question.options.some((o) => optionName(o.label, rules) === f))) }

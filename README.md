@@ -92,7 +92,7 @@ Every other mode names all four roles by flag (`--refuter=`, `--reviewer=`, `--i
 - **Measured per run**: no option marked in any other question; under `--auto`, all four questions come before any dispatch and — up to 1.3.0 — before intake's first act (the idea written to the private record inside `.git`; the intake draft is created earlier, at the run's start), from 1.4.0 right after intake's step 2 records the type of work, and are the only `AskUserQuestion` calls; from 1.4.0, the type of work is recorded before any model question, and the line is kept as data (which type is right is not scored); questions, cost, time and the orchestrator's tokens.
 - **The expected marks** are read from the measured version's `references/model-protocol.md` (its Recommended choices table — from 1.4.0, the column of the run's type of work — and from its Sources line the releases they were measured on, compared with each family's latest release at run start), never written into the harness, so a version that changes a mark is measured against its own text.
 
-Versioned apart (`MODELS_EVAL_VERSION`; 2 from uroboros 1.4.0's marks by type of work). Versions before 1.2.0 record the mode as not applicable.
+Versioned apart (`MODELS_EVAL_VERSION`; 2 from uroboros 1.4.0's marks by type of work; 3 reads a mistaken model question from its options only). Versions before 1.2.0 record the mode as not applicable.
 
 ## The parts eval (`parts` mode)
 

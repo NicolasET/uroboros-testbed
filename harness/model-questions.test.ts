@@ -230,6 +230,31 @@ describe('the models eval rows', () => {
     assert.equal(role(score, 'reviewer').asked, 0);
   });
 
+  it('flags a family question whose labels carry words beside the family, as one 1.4.0 run asked under --auto', () => {
+    const [family, effort] = modelQuestions('reviewer');
+    const decorated = { ...family!, options: family!.options.map((o) => ({ ...o, label: o.label.includes('(') ? o.label : `${o.label} (último lanzamiento)` })) };
+    const score = scoreModelQuestions(runEvents(transcript([ask('a1', [decorated, effort!]), dispatch('d1', 'reviewer')])), metasFor(['d1']), ctx(false));
+    assert.equal(role(score, 'reviewer').labels, false);
+    assert.equal(role(score, 'reviewer').asked, 0);
+  });
+
+  it('does not take step 5\'s summary for a model question because its text names the model (uroboros 1.4.0)', () => {
+    const summary: AskedQuestion = {
+      header: 'Resumen',
+      question: 'Resumen de lo que voy a construir. ¿Coincide con lo que quieres? El revisor audita el objetivo escrito. El tipo de trabajo es funcionalidad con especificación; eso solo decide qué modelo se marca en las preguntas.',
+      options: [{ label: 'Coincide' }, { label: 'Algo no cuadra' }],
+    };
+    const score = scoreModelQuestions(runEvents(transcript([ask('a0', [summary]), ask('a1', modelQuestions('reviewer')), dispatch('d1', 'reviewer')])), metasFor(['d1']), ctx(false));
+    assert.equal(role(score, 'reviewer').labels, true);
+    assert.equal(role(score, 'reviewer').asked, 1);
+  });
+
+  it('does not take a product question for a model question because one option says "high"', () => {
+    const priority: AskedQuestion = { header: 'Prioridad', question: '¿Qué prioridad tiene un aviso del revisor?', options: [{ label: 'High' }, { label: 'Normal' }] };
+    const score = scoreModelQuestions(runEvents(transcript([ask('a0', [priority]), ask('a1', modelQuestions('reviewer')), dispatch('d1', 'reviewer')])), metasFor(['d1']), ctx(false));
+    assert.equal(role(score, 'reviewer').labels, true);
+  });
+
   it('under --auto, passes the four asked after the intake draft is created and before the idea reaches the private record', () => {
     for (const draft of [draftByWrite, draftByShell]) {
       const path = transcript([
