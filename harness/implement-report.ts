@@ -13,6 +13,7 @@ const MEASURES: Measure[] = [
   ['implementer minutes, added up', (r) => r.implementerSumMs, minutes],
   ['implementer dispatches', (r) => r.dispatches, String],
   ['implementers at once (max)', (r) => r.maxConcurrent, String],
+  ['implementer dispatches with a `GROUP:` line (very large)', (r) => r.groupDispatches, String],
   ['implementer tokens', (r) => r.implementerTokens, String],
   ['session cost (USD, estimate)', (r) => r.costUsd, (n) => n.toFixed(2)],
   ['session duration (min)', (r) => r.durationMs, minutes],

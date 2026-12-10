@@ -35,10 +35,10 @@ function markerStateFile(workspace: string): string | undefined {
 }
 
 /**
- * The run's `WORK:` line: from the state file the marker names first, then any feature's `loop-state.md`, then the intake
- * draft; undefined when none has one.
+ * The first value `parse` finds in the run's state: the state file the marker names first, then any feature's
+ * `loop-state.md`, then the intake draft; undefined when none has one. Shared by every line intake's step 2 records.
  */
-export function readRunWork(workspace: string): RunWork | undefined {
+export function readFromRunState<T>(workspace: string, parse: (text: string) => T | undefined): T | undefined {
   const root = join(workspace, '.uroboros');
   if (!existsSync(root)) return undefined;
   const marked = markerStateFile(workspace);
@@ -48,8 +48,11 @@ export function readRunWork(workspace: string): RunWork | undefined {
     .filter((p) => existsSync(p));
   for (const path of [...(marked ? [marked] : []), ...states, join(root, 'intake.md')]) {
     if (!existsSync(path)) continue;
-    const work = parseWorkLine(readFileSync(path, 'utf8'));
-    if (work) return work;
+    const found = parse(readFileSync(path, 'utf8'));
+    if (found) return found;
   }
   return undefined;
 }
+
+/** The run's `WORK:` line, read as `readFromRunState` reads any line. */
+export const readRunWork = (workspace: string): RunWork | undefined => readFromRunState(workspace, parseWorkLine);

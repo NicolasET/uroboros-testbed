@@ -14,6 +14,10 @@ export interface OracleExchange {
   mode: Mode;
   questions: AskedQuestion[];
   answers: Record<string, string>;
+  /** Set on questions the harness answered itself, never the oracle (the models eval's model question, the raise question). */
+  answeredBy?: 'harness';
+  /** What the harness answered: `raise`, the question that offers to raise a role's choice (uroboros 1.5.0+). */
+  kind?: string;
 }
 
 const RULES = `You are role-playing the user of a software project who asked for a feature. You know ONLY the facts under WHAT YOU KNOW below.
@@ -92,5 +96,11 @@ export class Oracle {
     const exchange: OracleExchange = { at: new Date().toISOString(), mode, questions, answers };
     appendFileSync(this.logPath, JSON.stringify(exchange) + '\n');
     return answers;
+  }
+
+  /** Logs questions the harness answered itself beside the oracle's exchanges; they count in neither `asked` nor `costUsd`. */
+  logHarnessAnswers(mode: Mode, questions: AskedQuestion[], answers: Record<string, string>, kind: string): void {
+    const exchange: OracleExchange = { at: new Date().toISOString(), mode, questions, answers, answeredBy: 'harness', kind };
+    appendFileSync(this.logPath, JSON.stringify(exchange) + '\n');
   }
 }

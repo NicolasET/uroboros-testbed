@@ -8,6 +8,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node
 import { dirname, join, resolve } from 'node:path';
 import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
 import { everyTaskChecked } from './checks.ts';
+import { readGroupDispatches } from './group-dispatches.ts';
 import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { implementPlan } from './implement-pilot.ts';
@@ -17,8 +18,9 @@ import { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { markerFields } from './run-marker.ts';
 import { runSession, type SessionOutcome } from './session.ts';
+import { classifiedState, type StateClassification } from './state-classification.ts';
 import { runGate, runHiddenTestFile, type HiddenTestsResult } from './verify.ts';
-import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
+import { atLeast, MARKS_BY_LEVEL_FROM, SINGLE_FLOW_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
 export const IMPLEMENT_DIR = join(SCENARIO_DIR, 'implement');
@@ -37,12 +39,18 @@ export const FIRST_VERSION = '0.24.0';
 export const PARALLEL_FROM = '0.25.0';
 /** The cap the parallel variant passes: the fixed feature has three independent user stories. */
 const PARALLEL_CAP = 3;
+/** The type of work the maintainer fixed for the orders feature (uroboros 1.5.0+): a feature, at level 3 as large. */
+const ORDERS_WORK = 'WORK: feature — no signal of the list (set by the run; confirmed at the shared-understanding check)';
+/** The plan's groups (`- G<n> — ` lines of its Work order): a very large run dispatches one implementer per group. */
+export const planGroups = (plan: string): number => plan.split(/\r?\n/).filter((line) => /^- G\d+ — /.test(line)).length;
 
 export interface ImplementVariant {
   /** `single`: before 0.25.0, the one way implement runs; `default`: the plugin with no flag; `parallel=<N>`: with `--parallel=N`. */
   name: string;
   /** The flags the variant adds to the resume. */
   flags: string[];
+  /** A size the user gave in the state file the run resumes (`very-large`, uroboros 1.5.0+: the group-by-group route). */
+  userSize?: 'very large';
 }
 
 export interface ImplementRun extends ImplementerSummary {
@@ -55,6 +63,8 @@ export interface ImplementRun extends ImplementerSummary {
   hidden: HiddenTestsResult;
   /** The `### Waves` section the run wrote in `loop-state.md` (0.25.0+); undefined when it wrote none. */
   waves?: string;
+  /** A run of a variant with a size the user gave: the implementer dispatches whose prompt carries a `GROUP:` line. */
+  groupDispatches?: number;
   error?: string;
 }
 
@@ -63,15 +73,25 @@ export interface ImplementEval {
   variants: Array<ImplementVariant & { runs: ImplementRun[] }>;
 }
 
-/** Before 0.25.0 implement has one implementer and no `--parallel`; from it, the default and `--parallel=3`. */
+/**
+ * Before 0.25.0 implement has one implementer and no `--parallel`; from it, the default and `--parallel=3`; from 1.5.0
+ * also `very-large`, the default on a state file whose size the user gave as very large — its first round group by group.
+ */
 export function variantsFor(version: string): ImplementVariant[] {
-  return atLeast(version, PARALLEL_FROM)
-    ? [
-        { name: 'default', flags: [] },
-        { name: `parallel=${PARALLEL_CAP}`, flags: [`--parallel=${PARALLEL_CAP}`] },
-      ]
-    : [{ name: 'single', flags: [] }];
+  if (!atLeast(version, PARALLEL_FROM)) return [{ name: 'single', flags: [] }];
+  return [
+    { name: 'default', flags: [] },
+    { name: `parallel=${PARALLEL_CAP}`, flags: [`--parallel=${PARALLEL_CAP}`] },
+    ...(atLeast(version, MARKS_BY_LEVEL_FROM) ? [{ name: 'very-large', flags: [], userSize: 'very large' as const }] : []),
+  ];
 }
+
+/** The type of work, and a size the user gave, that a variant's state file records. */
+export const classificationOf = (workLine: string, variant?: ImplementVariant): StateClassification => ({
+  work: /^WORK: hard\b/.test(workLine) ? 'hard' : 'feature',
+  workLine,
+  ...(variant?.userSize ? { userSize: variant.userSize } : {}),
+});
 
 /** The resume: no idea, the role model flags (so no model question), and the variant's flags. */
 export function promptFor(version: string, profile: RoleProfile, variant: ImplementVariant, implementer: RoleProfile = profile): string {
@@ -108,8 +128,8 @@ export function fillState(template: string, values: Record<string, string>): str
  * and the run's marker left uncommitted, as a run interrupted after analyze leaves them. The state file records the
  * measured version and the role model, so the resume sees neither a version change nor a model to ask about.
  */
-export async function prepareWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile = profile): Promise<string> {
-  if (goalForm(version)) return prepareGoalWorkspace(version, profile, implementer);
+export async function prepareWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile = profile, variant?: ImplementVariant): Promise<string> {
+  if (goalForm(version)) return prepareGoalWorkspace(version, profile, implementer, variant);
   const workspace = await createWorkspace('implement');
   const base = await execOrThrow('git', ['rev-parse', 'HEAD'], workspace);
   await execOrThrow('git', ['checkout', '--quiet', '-b', FEATURE], workspace);
@@ -127,9 +147,10 @@ export async function prepareWorkspace(version: string, profile: RoleProfile, im
 /**
  * The same for uroboros 1.0.0+: the fixture committed on `main`, then the feature branch with goal.md, the reviewed plan and the
  * state file left uncommitted under `.uroboros/`, what the user typed inside `.git`, and the marker of a session that is gone —
- * a large run interrupted once its plan was CLEAN, before the first implementer.
+ * a large run interrupted once its plan was CLEAN, before the first implementer. From 1.5.0 the state file also records
+ * the type of work and the level, and the `very-large` variant records the size as the user's.
  */
-async function prepareGoalWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile): Promise<string> {
+async function prepareGoalWorkspace(version: string, profile: RoleProfile, implementer: RoleProfile, variant?: ImplementVariant): Promise<string> {
   const workspace = await createWorkspace('implement');
   const base = await execOrThrow('git', ['rev-parse', 'HEAD'], workspace);
   await execOrThrow('git', ['checkout', '--quiet', '-b', `goal/${GOAL_FEATURE}`], workspace);
@@ -142,7 +163,7 @@ async function prepareGoalWorkspace(version: string, profile: RoleProfile, imple
   cpSync(join(source, 'private-record.md'), privateRecord);
   const values = { BASE_SHA: base, UROBOROS_VERSION: version, PRIVATE_RECORD: privateRecord.replace(/\\/g, '/') };
   const state = recordedState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), values, profile, implementer);
-  writeFileSync(join(feature, 'loop-state.md'), state);
+  writeFileSync(join(feature, 'loop-state.md'), classifiedState(state, version, classificationOf(ORDERS_WORK, variant)));
   const dir = `.uroboros/${GOAL_FEATURE}`;
   const marker = { mode: 'goal', feature: GOAL_FEATURE, dir, state_file: `${dir}/loop-state.md`, session_id: EARLIER_SESSION, status: 'active', rounds_used: 0, relaunches: 0, rounds_max: 3 };
   writeFileSync(join(workspace, '.uroboros', 'active-run.json'), `${JSON.stringify(marker)}\n`);
@@ -166,7 +187,7 @@ export function wavesSection(state: string): string | undefined {
 const readIfThere = (path: string): string => (existsSync(path) ? readFileSync(path, 'utf8') : '');
 
 /** What one session left: the gate, the tasks, the hidden tests (copied in after the gate ran) and the implementers' timeline. */
-async function measureRun(suite: ImplementSuite, workspace: string, transcriptPath: string, session: SessionOutcome, questionsAsked: number, version: string): Promise<ImplementRun> {
+async function measureRun(suite: ImplementSuite, workspace: string, transcriptPath: string, session: SessionOutcome, questionsAsked: number, version: string, variant: ImplementVariant): Promise<ImplementRun> {
   const feature = join(workspace, suite.featurePath(version));
   const gate = await runGate(workspace);
   return {
@@ -180,6 +201,7 @@ async function measureRun(suite: ImplementSuite, workspace: string, transcriptPa
     everyTaskChecked: goalForm(version) ? markerComplete(workspace, version) : everyTaskChecked(readIfThere(join(feature, 'tasks.md'))),
     hidden: await runHiddenTestFile(workspace, suite.hiddenTests),
     waves: wavesSection(readIfThere(join(feature, 'loop-state.md'))),
+    ...(variant.userSize ? { groupDispatches: readGroupDispatches(transcriptPath) } : {}),
     error: session.error,
   };
 }
@@ -208,9 +230,11 @@ export interface ImplementSuite {
   notApplicable(version: string): string | undefined;
   truth: string;
   variants(version: string): ImplementVariant[];
-  prepare(version: string, profile: RoleProfile, implementer?: RoleProfile): Promise<string>;
+  prepare(version: string, profile: RoleProfile, implementer?: RoleProfile, variant?: ImplementVariant): Promise<string>;
   featurePath(version: string): string;
   hiddenTests: string;
+  /** How many groups the plan the run resumes has: a very large run dispatches one implementer per group. */
+  planGroups?: number;
 }
 
 /** The implement eval on the order-lifecycle feature (`implement` mode). */
@@ -223,19 +247,25 @@ export const ORDER_IMPLEMENT: ImplementSuite = {
   prepare: prepareWorkspace,
   featurePath,
   hiddenTests: HIDDEN_TESTS,
+  planGroups: planGroups(readFileSync(join(IMPLEMENT_DIR, 'feature-goal', 'plan.md'), 'utf8')),
 };
 
 /** Runs the `implement` mode. */
 export const runImplementMode = (req: ImplementModeRequest): Promise<ModeResult> => runImplementEval(ORDER_IMPLEMENT, req);
 
-/** The implement eval's end-to-end checks over its measured runs, `expected` of them planned. */
-export function implementChecks(runs: ImplementRun[], expected: number, version: string): Record<string, boolean> {
+/**
+ * The implement eval's end-to-end checks over its measured runs, `expected` of them planned. A run of a variant with a
+ * size the user gave as very large (1.5.0+) also builds group by group: at least one `GROUP:` dispatch per plan group.
+ */
+export function implementChecks(runs: ImplementRun[], expected: number, version: string, groups = ORDER_IMPLEMENT.planGroups ?? 0): Record<string, boolean> {
+  const grouped = runs.filter((r) => r.groupDispatches !== undefined);
   return {
     'every run measured': runs.length === expected,
     'an implementer ran in every run': runs.every((r) => r.dispatches > 0),
     'gate green in every run': runs.every((r) => r.gateGreen),
     [goalForm(version) ? 'the marker closed as complete in every run' : 'every task checked in every run']: runs.every((r) => r.everyTaskChecked),
     'no session error': runs.every((r) => !r.error),
+    ...(grouped.length ? { [`a very large run dispatches an implementer per group (${groups}, \`GROUP:\`)`]: grouped.every((r) => r.groupDispatches! >= groups) } : {}),
   };
 }
 
@@ -258,7 +288,7 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   // The variants alternate run by run, so a slower hour of the API weighs on each of them alike.
   for (let i = 1; i <= plan.runs && !aborted; i++) {
     for (const variant of evaluation.variants) {
-      const workspace = await suite.prepare(req.version, req.profile, req.implementer);
+      const workspace = await suite.prepare(req.version, req.profile, req.implementer, variant);
       const dir = join(req.runDir, suite.mode, `${variant.name}-${i}`);
       mkdirSync(dir, { recursive: true });
       console.log(`[${suite.mode}] ${variant.name} ${i}/${plan.runs} in ${workspace}`);
@@ -272,7 +302,7 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
       if (aborted) break;
       // Measuring must never crash the run: a run that could not be measured is recorded as a failure.
       try {
-        variant.runs.push(await measureRun(suite, workspace, transcriptPath, session, oracle.asked - askedBefore, req.version));
+        variant.runs.push(await measureRun(suite, workspace, transcriptPath, session, oracle.asked - askedBefore, req.version, variant));
       } catch (e) {
         failures.push(`${variant.name}-${i}: measuring: ${String(e).slice(0, 300)}`);
       }
@@ -283,7 +313,7 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   const runs = evaluation.variants.flatMap((v) => v.runs);
   const merged: Record<string, ModelUsage> = {};
   usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = implementChecks(runs, plan.runs * evaluation.variants.length, req.version);
+  const checks = implementChecks(runs, plan.runs * evaluation.variants.length, req.version, suite.planGroups);
   return {
     ...base,
     durationMs,

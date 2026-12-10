@@ -6,13 +6,13 @@ import { describe, it } from 'node:test';
 import type { SubagentMeta } from './claude-session-files.ts';
 import { subagentRequests } from './claude-session-files.ts';
 import type { ModelChoice } from './model-answer.ts';
-import { marksExpected, parseModelProtocol, releaseOf, type Role, type WorkType } from './model-protocol.ts';
+import { marksExpected, parseModelProtocol, releaseOf, type CellsProtocol, type Role, type WorkType } from './model-protocol.ts';
 import { modelQuestionChecks, runEvents, scoreModelQuestions, writesWorkLine, type ScoreContext } from './model-questions.ts';
 import type { AskedQuestion } from './oracle.ts';
 import { parseQuestionHook } from './question-hook.ts';
 
 // The parts of uroboros 1.2.0's references/model-protocol.md the harness reads.
-const PROTOCOL = parseModelProtocol(`**Recommended choices.**
+const PROTOCOL = <CellsProtocol>parseModelProtocol(`**Recommended choices.**
 
 | Role | Family | Effort | What the mark rests on |
 |---|---|---|---|
@@ -31,7 +31,7 @@ const ctx = (auto: boolean, expected = true): ScoreContext => ({ protocol: PROTO
 
 // The parts of uroboros 1.4.0's references/model-protocol.md the harness reads: the table of what each marked option says
 // has the same header and prose cells (put first here, to show it is skipped), then the cells, then the Sources line.
-const PROTOCOL_140 = parseModelProtocol(`**Recommended choices.**
+const PROTOCOL_140 = <CellsProtocol>parseModelProtocol(`**Recommended choices.**
 
 | Role | Feature against a spec | Hard work, migration of stored data |
 |---|---|---|

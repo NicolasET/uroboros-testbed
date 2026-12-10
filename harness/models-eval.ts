@@ -3,24 +3,29 @@
 // the fixture, each with its idea's own oracle for every other question. The harness, not the oracle, answers the model
 // question (model-answer.ts): per role, an answer that is neither a marked cell of the role nor its agent's frontmatter in
 // the measured version, so a subagent that ran on a mark, or on its agent's own model, shows. Rows: model-questions.ts.
-// From uroboros 1.4.0 the mark is the cell of the type of work the run recorded (run-work.ts), kept as data per run.
+// From uroboros 1.4.0 the mark is the cell of the type of work the run recorded (run-work.ts), kept as data per run; from
+// 1.5.0 the marks of the ladder at the level the run recorded (run-level.ts): each role's answer then stays clear of its
+// mark at the level recorded when its question arrives (run-answers.ts), and a question that offers to raise a role's
+// choice is answered with that answer (session.ts, raise-question.ts).
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAgentDefaults } from './agent-defaults.ts';
 import { readSubagentMetas, sessionFiles } from './claude-session-files.ts';
 import { MODELS_EVAL_VERSION, ROLE_MODEL_ALIAS } from './config.ts';
-import { answerModelQuestions, pinnedChoices, type ModelChoice } from './model-answer.ts';
+import type { ModelChoice } from './model-answer.ts';
 import { resolveModelId, type RoleProfile } from './model-profile.ts';
-import { markedCells, marksExpected, readModelProtocol, ROLES, type ModelProtocol, type Role } from './model-protocol.ts';
+import { expectedMarks, newerFamilies, readModelProtocol, ROLES, type ExpectedMarks, type ModelProtocol, type Role } from './model-protocol.ts';
 import { modelQuestionChecks, runEvents, scoreModelQuestions, type ModelQuestionsScore, type ScoreContext } from './model-questions.ts';
 import { Oracle, type AskedQuestion } from './oracle.ts';
 import { readOrchestratorTokens, type OrchestratorTokens } from './orchestrator-tokens.ts';
-import { readQuestionHook, type QuestionRules } from './question-hook.ts';
+import { readQuestionHook } from './question-hook.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { RunAnswers } from './run-answers.ts';
+import { readLevelNow, readRunLevel, type RunLevel } from './run-level.ts';
 import { readRunWork, type RunWork } from './run-work.ts';
 import { runSession } from './session.ts';
 import { MEDIUM_DIR, SMALL_DIR } from './small-eval.ts';
-import { atLeast, EVERY_ROLE_ASKED_FROM, MARKS_BY_WORK_FROM } from './versions.ts';
+import { atLeast, EVERY_ROLE_ASKED_FROM, MARKS_BY_LEVEL_FROM, MARKS_BY_WORK_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
 export interface ModelsRun {
@@ -31,8 +36,14 @@ export interface ModelsRun {
   costUsd: number;
   /** Questions the oracle answered: every question but the model ones. */
   questionsAsked: number;
+  /** What the harness answered for each role in this run (a role never asked: its pair at no level); from 1.5.0 it may differ by run, with the level. */
+  choices?: Record<Role, ModelChoice>;
   /** The type of work the run recorded (uroboros 1.4.0+), as data: which type is right is not scored. */
   work?: RunWork;
+  /** The level the run recorded (uroboros 1.5.0+), as data. */
+  level?: RunLevel;
+  /** From 1.5.0: what each role's questions should mark at the run's level (absent for a role when nothing is to be marked by). */
+  expectedMarks?: Partial<Record<Role, ExpectedMarks>>;
   /** Absent when the run's records could not be read (`error` says why). */
   score?: ModelQuestionsScore;
   checks: Record<string, boolean>;
@@ -42,7 +53,7 @@ export interface ModelsRun {
 
 export interface ModelsEval {
   version: number;
-  /** What the harness answered for each role. */
+  /** What the harness answers each role with no level to go by: clear of every cell it may mark (up to 1.4.x, every run's answer; from 1.5.0 each run's are in `runs`). */
   choices: Record<Role, ModelChoice>;
   /** The measured version's protocol the rows hold it to, and its agents' frontmatter the answers stay clear of. */
   protocol: ModelProtocol;
@@ -50,6 +61,8 @@ export interface ModelsEval {
   /** Each family's latest model id at run start, and whether the protocol marks its rows with them. */
   currentModels: Record<string, string>;
   marksExpected: boolean;
+  /** From 1.5.0: the families whose latest release is newer than the one their rungs rest on (their efforts carry no mark). */
+  newerFamilies?: string[];
   runs: ModelsRun[];
 }
 
@@ -67,9 +80,9 @@ const RUNS: { name: ModelsRun['name']; dir: string; auto: boolean }[] = [
 ];
 
 /** The harness's answer to each model and effort question, logged beside the oracle's exchanges. */
-function presetAnswerer(choices: Record<Role, ModelChoice>, fallback: ModelChoice, rules: QuestionRules, oracleLog: string) {
+function presetAnswerer(runAnswers: RunAnswers, oracleLog: string) {
   return (questions: AskedQuestion[]): (string | undefined)[] => {
-    const answers = answerModelQuestions(questions, choices, fallback, rules);
+    const answers = runAnswers.answer(questions);
     const answered = questions.filter((_, i) => answers[i] !== undefined);
     if (answered.length) {
       const byQuestion = Object.fromEntries(questions.flatMap((q, i) => (answers[i] === undefined ? [] : [[q.question, answers[i]]])));
@@ -77,6 +90,17 @@ function presetAnswerer(choices: Record<Role, ModelChoice>, fallback: ModelChoic
     }
     return answers;
   };
+}
+
+/** What each role's questions should have marked, at the level its score held them to (1.5.0+): kept with the run, for its report. */
+function expectedMarksAt(protocol: ModelProtocol, score: ModelQuestionsScore | undefined, newer: readonly string[]): Partial<Record<Role, ExpectedMarks>> {
+  const byRole: Partial<Record<Role, ExpectedMarks>> = {};
+  for (const role of ROLES) {
+    const level = score?.roles.find((r) => r.role === role)?.level ?? score?.level;
+    const marks = expectedMarks(protocol, role, { ...(level !== undefined ? { level } : {}), marksExpected: newer.length === 0, newer });
+    if (marks) byRole[role] = marks;
+  }
+  return byRole;
 }
 
 /** Reads one run's records and scores them; a record that cannot be read fails the run's checks instead of the mode. */
@@ -102,12 +126,15 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
   const rules = readQuestionHook(req.pluginDir);
   const frontmatter = readAgentDefaults(req.pluginDir);
   const fallback: ModelChoice = { family: ROLE_MODEL_ALIAS, effort: req.profile.effort };
-  const marks = Object.fromEntries(ROLES.map((role) => [role, markedCells(protocol, role)])) as Record<Role, ModelChoice[]>;
-  const choices = pinnedChoices(fallback, marks, frontmatter, rules.efforts);
+  const marksByLevel = atLeast(req.version, MARKS_BY_LEVEL_FROM);
+  const answersFor = (workspace: string) => new RunAnswers({ protocol, frontmatter, fallback, rules, levelNow: () => (marksByLevel ? readLevelNow(workspace) : undefined) });
+  // With no level to go by: clear of every cell a role may mark.
+  const choices = new RunAnswers({ protocol, frontmatter, fallback, rules, levelNow: () => undefined }).pairs();
   const marksByWork = atLeast(req.version, MARKS_BY_WORK_FROM);
   const currentModels: Record<string, string> = { [ROLE_MODEL_ALIAS]: req.profile.modelId };
   for (const family of Object.keys(protocol.measuredReleases)) currentModels[family] ??= await resolveModelId(family);
-  const expected = marksExpected(protocol, currentModels);
+  const newer = newerFamilies(protocol, currentModels);
+  const expected = newer.length === 0;
   const runs: ModelsRun[] = [];
   const usage: Parameters<typeof sumTokens>[0][] = [];
   let harnessCostUsd = 0;
@@ -120,6 +147,7 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
     const dir = join(req.runDir, 'models', spec.name);
     mkdirSync(dir, { recursive: true });
     const transcriptPath = join(dir, 'transcript.jsonl');
+    const runAnswers = answersFor(workspace);
     console.log(`[models/${spec.name}] running in ${workspace}`);
     const session = await runSession({
       mode: 'models',
@@ -129,13 +157,22 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
       profile: req.profile,
       oracle,
       transcriptPath,
-      presetAnswers: presetAnswerer(choices, fallback, rules, req.oracleLog),
+      presetAnswers: presetAnswerer(runAnswers, req.oracleLog),
+      roleChoices: () => runAnswers.current(),
     });
     usage.push(session.modelUsage);
     harnessCostUsd += oracle.costUsd;
     aborted = usageLimitError(session.error);
     const work = marksByWork ? readRunWork(workspace) : undefined;
-    const scored = scoreRun(transcriptPath, workspace, session.sessionId, { protocol, choices, fallback, rules, auto: spec.auto, marksExpected: expected, marksByWork, ...(work ? { work: work.type } : {}) });
+    const level = marksByLevel ? readRunLevel(workspace) : undefined;
+    const runChoices = runAnswers.pairs();
+    const ctx: ScoreContext = {
+      protocol, choices: runChoices, fallback, rules, auto: spec.auto, marksExpected: expected, marksByWork,
+      ...(work ? { work: work.type } : {}),
+      ...(marksByLevel ? { marksByLevel, newer, ...(level ? { level: level.level } : {}) } : {}),
+    };
+    const scored = scoreRun(transcriptPath, workspace, session.sessionId, ctx);
+    const marks = marksByLevel ? expectedMarksAt(protocol, scored.score, newer) : undefined;
     const checks = { 'session ended without error': !session.error, ...scored.checks };
     const errors = [session.error, scored.error].filter(Boolean);
     runs.push({
@@ -145,7 +182,10 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
       durationMs: session.durationMs,
       costUsd: session.costUsd,
       questionsAsked: oracle.asked,
+      choices: runChoices,
       ...(work ? { work } : {}),
+      ...(level ? { level } : {}),
+      ...(marks ? { expectedMarks: marks } : {}),
       ...(scored.score ? { score: scored.score } : {}),
       checks: Object.fromEntries(Object.entries(checks).map(([k, ok]) => [`${spec.name}: ${k}`, ok])),
       ...(scored.orchestrator ? { orchestrator: scored.orchestrator } : {}),
@@ -165,7 +205,7 @@ export async function runModelsMode(req: ModelsRequest): Promise<ModeResult> {
     models: [...new Set(usage.flatMap((u) => Object.keys(u)))],
     questionsAsked: runs.reduce((n, r) => n + r.questionsAsked, 0),
     e2e: { pass: !aborted && Object.values(checks).every(Boolean), checks },
-    modelsEval: { version: MODELS_EVAL_VERSION, choices, protocol, frontmatter, currentModels, marksExpected: expected, runs },
+    modelsEval: { version: MODELS_EVAL_VERSION, choices, protocol, frontmatter, currentModels, marksExpected: expected, ...(marksByLevel ? { newerFamilies: newer } : {}), runs },
     ...(aborted ? { aborted } : {}),
     ...(errors.length ? { error: errors.join(' | ') } : {}),
   };

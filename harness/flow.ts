@@ -3,12 +3,16 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { featureDir, readIfExists } from './artifacts.ts';
+import { recordedLevel } from './run-level.ts';
 
-export type Size = 'small' | 'medium' | 'large';
+/** The sizes a run records; `very large` from uroboros 1.5.0. */
+export type Size = 'small' | 'medium' | 'large' | 'very large';
 
 export interface FlowShape {
   /** The last `SIZE:` line of loop-state.md; absent when the run recorded none. */
   size?: Size;
+  /** The last `LEVEL:` line of loop-state.md (uroboros 1.5.0+); absent when the run recorded none. */
+  level?: number;
   dispatches: { implementer: number; reviewer: number; refuter: number; verifier: number };
   /** The `PHASE:` of each reviewer dispatch, in order (`goal`, `plan`, `implement`). */
   reviewPhases: string[];
@@ -58,8 +62,9 @@ export function dispatches(transcriptPath: string): Dispatch[] {
 /** The size loop-state.md records last: a run may raise it mid-way. */
 export function recordedSize(state: string): Size | undefined {
   // Written as a `SIZE: <size>` line or, in some runs, as a `## SIZE` section whose first line opens with the size.
-  const all = [...state.matchAll(/^(?:SIZE:[ \t]*|#+[ \t]*SIZE[ \t]*\r?\n+)[`*]*[ \t]*(small|medium|large)\b/gim)];
-  return all.at(-1)?.[1]?.toLowerCase() as Size | undefined;
+  // `very large` (uroboros 1.5.0+) is matched before `large`, which it ends with.
+  const all = [...state.matchAll(/^(?:SIZE:[ \t]*|#+[ \t]*SIZE[ \t]*\r?\n+)[`*]*[ \t]*(very[ \t]+large|small|medium|large)\b/gim)];
+  return all.at(-1)?.[1]?.toLowerCase().replace(/[ \t]+/, ' ') as Size | undefined;
 }
 
 /** Where the plugin keeps what the user typed: in the repository's shared `.git`, which a worktree's `.git` file points into. */
@@ -82,8 +87,11 @@ export function readFlow(workspace: string, transcriptPath: string): FlowShape {
   const count = (role: Dispatch['role']) => all.filter((d) => d.role === role).length;
   const firstImplementer = all.findIndex((d) => d.role === 'implementer');
   const beforeCode = firstImplementer < 0 ? all : all.slice(0, firstImplementer);
+  const state = readIfExists(dir && join(dir, 'loop-state.md'), Number.MAX_SAFE_INTEGER);
+  const level = recordedLevel(state);
   return {
-    size: recordedSize(readIfExists(dir && join(dir, 'loop-state.md'), Number.MAX_SAFE_INTEGER)),
+    size: recordedSize(state),
+    ...(level ? { level } : {}),
     dispatches: { implementer: count('implementer'), reviewer: count('reviewer'), refuter: count('refuter'), verifier: count('verifier') },
     reviewPhases: all.filter((d) => d.role === 'reviewer').map((d) => d.phase ?? '?'),
     goalReviewedBeforeCode: beforeCode.some((d) => d.role === 'reviewer' && d.phase === 'goal'),

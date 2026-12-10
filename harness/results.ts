@@ -28,6 +28,8 @@ export interface ModeResult {
   tokens: { input: number; output: number; cacheRead: number; cacheCreation: number };
   models: string[];
   questionsAsked: number;
+  /** Questions that offered to raise a role's choice (uroboros 1.5.0+): the harness answered each with the current pair, so none counts in `questionsAsked`. */
+  raiseQuestions?: number;
   e2e: EndToEnd;
   gate?: GateResult;
   hidden?: HiddenTestsResult;

@@ -64,7 +64,14 @@ function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: stri
   }
 }
 
-function readExchanges(logPath: string, mode: Mode): OracleExchange[] {
+/** The oracle's exchanges of a mode, for the judge: the questions the harness answered itself are not the oracle's. */
+const readExchanges = (logPath: string, mode: Mode): OracleExchange[] => readLog(logPath, mode).filter((x) => x.answeredBy !== 'harness');
+
+/** The questions of a mode that offered to raise a role's choice (uroboros 1.5.0+), which the harness answered with the current pair. */
+const raiseQuestions = (logPath: string, mode: Mode): number =>
+  readLog(logPath, mode).filter((x) => x.answeredBy === 'harness' && x.kind === 'raise').reduce((n, x) => n + x.questions.length, 0);
+
+function readLog(logPath: string, mode: Mode): OracleExchange[] {
   if (!existsSync(logPath)) return [];
   return readFileSync(logPath, 'utf8')
     .split('\n')
@@ -230,7 +237,8 @@ async function main(): Promise<void> {
             : mode === 'small' || mode === 'medium'
               ? await runSizedMode(mode, { runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog, orchestrator: roleOf('orchestrator') })
               : await runMode(mode, runDir, uroboros.dir, uroboros.version, profile, oracle, oracleLog, roleOf('orchestrator')));
-    run.modes.push(result);
+    const raised = raiseQuestions(oracleLog, mode);
+    run.modes.push(raised ? { ...result, raiseQuestions: raised } : result);
     run.modes.sort((a, b) => MODES.indexOf(a.mode) - MODES.indexOf(b.mode));
     // Written after every mode so an interrupted run keeps what it measured.
     writeFileSync(metricsPath, JSON.stringify(run, null, 2) + '\n');

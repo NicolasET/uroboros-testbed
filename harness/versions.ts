@@ -23,6 +23,14 @@ export const MARKER_BOM_READ_FROM = '1.3.0';
 /** From this uroboros version intake records the type of work (`WORK:`), the model question marks the cell of that type, Haiku is a family option, and under `--auto` the model questions come right after intake's step 2. */
 export const MARKS_BY_WORK_FROM = '1.4.0';
 
+/**
+ * From this uroboros version intake records a level from 1 to 5 (`LEVEL:`, the size counted 1 to 4 — `very large` is the
+ * fourth size — plus 1 for hard work) beside `SIZE:` and `WORK:`; the model questions mark by the ladder of Recommended
+ * choices at that level, the effort question one effort per family; a question offers mid-run to raise a role's choice
+ * (options `<Family> · <effort>`); a very large run builds its first round group by group.
+ */
+export const MARKS_BY_LEVEL_FROM = '1.5.0';
+
 /** How a dispatch names a role's agent for the measured version: the agent type and the model, and from 0.32.0 the effort on the call. */
 export function agentCall(role: 'reviewer' | 'implementer' | 'verifier', profile: { alias: string; effort: string }, version: string): string {
   return atLeast(version, ONE_AGENT_FROM)

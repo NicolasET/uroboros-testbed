@@ -2,8 +2,12 @@ import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { query, type ModelUsage, type SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
 import { IDLE_CLOSE_MS, ROOT, SESSION_TIMEOUT_MS, WORKSPACES_ROOT, type Mode } from './config.ts';
+import type { ModelChoice } from './model-answer.ts';
 import type { RoleProfile } from './model-profile.ts';
+import type { Role } from './model-protocol.ts';
 import type { AskedQuestion, Oracle } from './oracle.ts';
+import { readQuestionHook, type QuestionRules } from './question-hook.ts';
+import { raiseAnswers, roleChoicesFromFlags } from './raise-question.ts';
 import { killsHarness, outsidePath, type Fence } from './sandbox.ts';
 
 export interface SessionOutcome {
@@ -40,6 +44,36 @@ export interface SessionRequest {
    * each question the oracle answers (the models eval: the model and effort question).
    */
   presetAnswers?: (questions: AskedQuestion[]) => (string | undefined)[];
+  /**
+   * Each role's current model and effort, for the question that offers to raise a role's choice (uroboros 1.5.0+), which
+   * the harness answers with the current pair, read when the question arrives (the models eval gives each role its pair
+   * when it answers the role's model question). Without it, the role flags of the prompt (`--reviewer=opus:medium`).
+   */
+  roleChoices?: () => Partial<Record<Role, ModelChoice>>;
+}
+
+/** The measured hook's rules, or none when the plugin has no question hook to read. */
+function hookRules(pluginDir: string): QuestionRules | undefined {
+  try {
+    return readQuestionHook(pluginDir);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The answers the harness gives itself, one per question, undefined for each the oracle answers: the request's own
+ * (`presetAnswers`), then the current pair for a question that offers to raise a role's choice — logged as one.
+ */
+function harnessAnswers(req: SessionRequest, rules: QuestionRules | undefined, choices: Partial<Record<Role, ModelChoice>>, questions: AskedQuestion[]): (string | undefined)[] {
+  const preset = req.presetAnswers?.(questions) ?? [];
+  const raised = rules ? raiseAnswers(questions, choices, rules) : [];
+  const raisedHere = questions.flatMap((q, i) => (preset[i] === undefined && raised[i] !== undefined ? [{ q, answer: raised[i]! }] : []));
+  if (raisedHere.length) {
+    req.oracle.logHarnessAnswers(req.mode, raisedHere.map((r) => r.q), Object.fromEntries(raisedHere.map((r) => [r.q.question, r.answer])), 'raise');
+    console.log(`[${req.mode}] a question offered to raise a role's choice: answered with the current pair`);
+  }
+  return questions.map((_, i) => preset[i] ?? raised[i]);
 }
 
 /**
@@ -68,6 +102,9 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
   const tmp = req.tmpDir ?? `${req.cwd}-tmp`;
   mkdirSync(tmp, { recursive: true });
   const fence: Fence = { allowed: [req.cwd, req.pluginDir, tmp, ...(req.extraAllowed ?? [])], sensitive: [ROOT, WORKSPACES_ROOT, homedir()], cwd: req.cwd };
+  const rules = hookRules(req.pluginDir);
+  const flagged = roleChoicesFromFlags(req.prompt);
+  const choices = (): Partial<Record<Role, ModelChoice>> => ({ ...flagged, ...req.roleChoices?.() });
 
   try {
     for await (const m of query({
@@ -98,7 +135,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
           }
           if (toolName !== 'AskUserQuestion') return { behavior: 'allow', updatedInput: toolInput };
           const questions = (toolInput as { questions: AskedQuestion[] }).questions;
-          const preset = req.presetAnswers?.(questions) ?? [];
+          const preset = harnessAnswers(req, rules, choices(), questions);
           const rest = questions.filter((_, i) => preset[i] === undefined);
           const answers = rest.length ? await req.oracle.answer(req.mode, rest) : {};
           questions.forEach((q, i) => {
