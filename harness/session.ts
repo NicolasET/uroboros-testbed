@@ -1,10 +1,11 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { query, type ModelUsage, type SDKUserMessage } from '@anthropic-ai/claude-agent-sdk';
+import { query, type ModelUsage, type SettingSource } from '@anthropic-ai/claude-agent-sdk';
 import { IDLE_CLOSE_MS, ROOT, SESSION_TIMEOUT_MS, WORKSPACES_ROOT, type Mode } from './config.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { AskedQuestion, Oracle } from './oracle.ts';
 import { killsHarness, outsidePath, type Fence } from './sandbox.ts';
+import { userTurns } from './user-turns.ts';
 
 export interface SessionOutcome {
   costUsd: number;
@@ -23,7 +24,8 @@ export interface SessionRequest {
   mode: Mode;
   cwd: string;
   prompt: string;
-  pluginDir: string;
+  /** The uroboros checkout the session loads as a plugin. Without it no plugin loads (the solo eval's session of Claude Code alone). */
+  pluginDir?: string;
   profile: RoleProfile;
   oracle: Oracle;
   transcriptPath: string;
@@ -40,6 +42,14 @@ export interface SessionRequest {
    * each question the oracle answers (the models eval: the model and effort question).
    */
   presetAnswers?: (questions: AskedQuestion[]) => (string | undefined)[];
+  /** The settings the session loads from disk. Without it, project settings only: the workspace's spec-kit skills. */
+  settingSources?: SettingSource[];
+  /**
+   * What the user says when a turn ends with no subagent left running: called with the turn's last text, it returns the
+   * user's next message, or undefined when the user has nothing to say and the session may end (the solo eval: a
+   * session with no plugin may end a turn on a question written in its text, which no tool call carries to the oracle).
+   */
+  followUp?: (finalText: string) => Promise<string | undefined>;
 }
 
 /**
@@ -56,30 +66,27 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
   const timer = setTimeout(() => abortController.abort(), timeoutMs);
   const outcome: SessionOutcome = { costUsd: 0, durationMs: 0, modelUsage: {}, finalText: '' };
 
-  let closeInput!: () => void;
-  const inputClosed = new Promise<void>((resolve) => (closeInput = resolve));
-  async function* input(): AsyncGenerator<SDKUserMessage> {
-    yield { type: 'user', message: { role: 'user', content: req.prompt }, parent_tool_use_id: null, session_id: '' };
-    await inputClosed;
-  }
+  const turns = userTurns(req.prompt);
+  const closeInput = (): void => turns.close();
   let liveTasks = 0;
   let idleTimer: NodeJS.Timeout | undefined;
   // The session's own temporary directory, so a command that needs one never reaches what other sessions left there.
   const tmp = req.tmpDir ?? `${req.cwd}-tmp`;
   mkdirSync(tmp, { recursive: true });
-  const fence: Fence = { allowed: [req.cwd, req.pluginDir, tmp, ...(req.extraAllowed ?? [])], sensitive: [ROOT, WORKSPACES_ROOT, homedir()], cwd: req.cwd };
+  const fence: Fence = { allowed: [req.cwd, ...(req.pluginDir ? [req.pluginDir] : []), tmp, ...(req.extraAllowed ?? [])], sensitive: [ROOT, WORKSPACES_ROOT, homedir()], cwd: req.cwd };
 
   try {
     for await (const m of query({
-      prompt: input(),
+      prompt: turns.input(),
       options: {
         cwd: req.cwd,
-        plugins: [{ type: 'local', path: req.pluginDir }],
+        ...(req.pluginDir ? { plugins: [{ type: 'local' as const, path: req.pluginDir }] } : {}),
         model: req.profile.alias,
         effort: req.profile.effort,
         // Project settings only: the workspace's spec-kit skills load; nothing from this machine's user
         // settings, hooks, CLAUDE.md or MCP servers does (the workspace root is checked by workspace.ts).
-        settingSources: ['project'],
+        // The solo eval's plugin-free session loads none, so those skills do not give it a process of its own.
+        settingSources: req.settingSources ?? ['project'],
         // Not bypassPermissions: that mode approves calls before canUseTool runs, and the oracle lives
         // in canUseTool. Every other tool is approved there instead.
         permissionMode: 'default',
@@ -134,7 +141,18 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
         } else {
           outcome.error = m.subtype;
         }
-        if (liveTasks === 0) idleTimer = setTimeout(closeInput, IDLE_CLOSE_MS);
+        if (liveTasks === 0) {
+          // The user answers a turn that ended on a question; with nothing to answer, the quiet period starts.
+          let next: string | undefined;
+          if (req.followUp && m.subtype === 'success') {
+            // No quiet period runs while the user reads the turn, nor once they answer it.
+            clearTimeout(idleTimer);
+            idleTimer = undefined;
+            next = await req.followUp(m.result);
+          }
+          if (next !== undefined) turns.send(next);
+          else idleTimer = setTimeout(closeInput, IDLE_CLOSE_MS);
+        }
       }
     }
   } catch (e) {

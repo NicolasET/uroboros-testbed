@@ -7,6 +7,7 @@ import { modelsSection } from './models-report.ts';
 import { thousands } from './orchestrator-tokens.ts';
 import { BOM_NOTE } from './run-marker.ts';
 import type { ModeResult, RunResult } from './results.ts';
+import { soloSection } from './solo-report.ts';
 import { compareVersions } from './versions.ts';
 
 type Row = [string, (r: ModeResult) => string];
@@ -87,6 +88,7 @@ const EVAL_VERSIONS: Partial<Record<Mode, { result: (m: ModeResult) => number | 
   medium: { result: (m) => m.mediumEvalVersion, run: (r) => r.mediumEvalVersion },
   resume: { result: (m) => m.resumeEval?.version, run: (r) => r.resumeEvalVersion },
   parts: { result: (m) => m.partsEval?.version, run: (r) => r.partsEvalVersion },
+  solo: { result: (m) => m.soloEval?.version, run: (r) => r.soloEvalVersion },
   models: { result: (m) => m.modelsEval?.version, run: (r) => r.modelsEvalVersion },
   'verify-hard': { result: (m) => m.verifierEval?.version, run: (r) => r.verifyHardEvalVersion },
   'review-hard': { result: (m) => m.reviewerEval?.version, run: (r) => r.reviewHardEvalVersion },
@@ -143,6 +145,7 @@ function modeTable(mode: Mode, current: ModeResult, previous?: ModeResult): stri
     return [`### ${mode}`, '', `ABORTED — not measured (${current.aborted.slice(0, 160)}). Re-run this mode with \`--modes ${mode}\`.`].join('\n');
   }
   if (current.implementEval) return [`### ${mode}`, '', ...implementSection(current, previous), ...(current.error ? ['', `Error: \`${current.error}\``] : []), ...replacedLines(current)].join('\n');
+  if (current.soloEval) return [`### ${mode}`, '', ...soloSection(current)].join('\n');
   if (current.modelsEval) return [`### ${mode}`, '', ...modelsSection(current, previous)].join('\n');
   const lines = [`### ${mode}`, '', `| | ${previous ? 'previous | ' : ''}this run |`, `|---|${previous ? '---|' : ''}---|`];
   for (const [name, show] of ROWS) lines.push(`| ${name} | ${previous ? `${show(previous)} | ` : ''}${show(current)} |`);
@@ -176,6 +179,7 @@ function notProven(run: RunResult): string[] {
     'Other projects: one fixture (a Node/TypeScript API on spec-kit 1.1.0) and one feature idea.',
   ];
   if (measured.has('review')) items.push("What the orchestrator does after the refuter: the reviewer eval scores the reviewer's report and, from uroboros 0.29.0, which of its items survive the refuter, but it asks no question and folds nothing.");
+  if (measured.has('solo')) items.push('What the loop buys on other work: the solo eval compares the loop with a session that has no plugin on two ideas, one small and one medium, on one fixture, a few runs per side. It shows a large difference in cost, time or outcome on work of that size, not a small one, and nothing about large work, where the session without the plugin was not run.');
   if (measured.has('models')) items.push("How a real user answers the model question: in the models eval the harness answers by a fixed rule (the role model's family, at an effort that is neither the mark nor the agent's frontmatter), and reads only whether the plugin asked, marked and followed it.");
   if (measured.has('verify-hard') || measured.has('review-hard') || measured.has('implement-hard')) items.push('Other kinds of hard work: the hard evals measure one migration of stored data; a performance target, concurrency, security or money, and a refactor across modules are not measured.');
   if (measured.has('implement')) items.push('Implement speed on other features: the implement eval resumes one fixed feature whose three user stories share no file, the case parallel implementers are built for; a `tasks.md` whose stories share a file runs one implementer, as the pipeline modes show.');
@@ -197,7 +201,7 @@ export function renderSummary(run: RunResult, previous: Map<Mode, PreviousMode>)
     `- uroboros: ${run.uroboros.requested} → ${run.uroboros.version} @ ${run.uroboros.commit.slice(0, 7)}${run.uroboros.dirty ? ' (uncommitted changes)' : ''}`,
     `- roles: ${run.profile.modelId} at \`${run.profile.effort}\` effort (the model's default) · Claude Code ${run.profile.claudeCodeVersion} · Agent SDK ${run.sdkVersion}`,
     ...(run.variant ? [`- variant: the ${run.variant.role} on ${run.variant.modelId} at \`${run.variant.effort}\` effort; every other role as above. "previous" is the role model's result.`] : []),
-    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''}${run.modelsEvalVersion ? ` · models eval: v${run.modelsEvalVersion}` : ''}${run.verifyHardEvalVersion ? ` · hard evals (verify/review/implement): v${run.verifyHardEvalVersion}/v${run.reviewHardEvalVersion}/v${run.implementHardEvalVersion}` : ''} · started: ${run.startedAt}`,
+    `- scenario: v${run.scenarioVersion}${run.verifyEvalVersion ? ` · verifier eval: v${run.verifyEvalVersion}` : ''}${run.reviewEvalVersion ? ` · reviewer eval: v${run.reviewEvalVersion}` : ''}${run.implementEvalVersion ? ` · implement eval: v${run.implementEvalVersion}` : ''}${run.smallEvalVersion ? ` · small eval: v${run.smallEvalVersion}` : ''}${run.mediumEvalVersion ? ` · medium eval: v${run.mediumEvalVersion}` : ''}${run.resumeEvalVersion ? ` · resume eval: v${run.resumeEvalVersion}` : ''}${run.partsEvalVersion ? ` · parts eval: v${run.partsEvalVersion}` : ''}${run.soloEvalVersion ? ` · solo eval: v${run.soloEvalVersion}` : ''}${run.modelsEvalVersion ? ` · models eval: v${run.modelsEvalVersion}` : ''}${run.verifyHardEvalVersion ? ` · hard evals (verify/review/implement): v${run.verifyHardEvalVersion}/v${run.reviewHardEvalVersion}/v${run.implementHardEvalVersion}` : ''} · started: ${run.startedAt}`,
     `- compared with: ${[...byLabel].map(([label, modes]) => `${modes.join(', ')} → ${label}`).join('; ') || 'nothing yet — this is the first result'}`,
   ];
   for (const model of new Set([...previous.values()].map((p) => p.profile.modelId))) {

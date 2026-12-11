@@ -11,6 +11,7 @@ import type { EarlierScore } from './earlier.ts';
 import type { FlowShape } from './flow.ts';
 import type { PartsEval } from './parts-eval.ts';
 import type { ResumeEval } from './resume-eval.ts';
+import type { SoloEval } from './solo-eval.ts';
 import type { RoleVariant } from './role-variant.ts';
 import type { UroborosSource } from './uroboros-source.ts';
 import type { GateResult, HiddenTestsResult } from './verify.ts';
@@ -51,6 +52,8 @@ export interface ModeResult {
   resumeEval?: ResumeEval;
   /** `parts` mode only: the split, each part's run and the joint report. */
   partsEval?: PartsEval;
+  /** `solo` mode only: each sized idea run by the loop and by a session with no plugin, measured alike. */
+  soloEval?: SoloEval;
   /** `models` mode only: how each role's model and effort question was asked, marked and followed. */
   modelsEval?: ModelsEval;
   /** The orchestrator's own requests and tokens, from Claude Code's record of the main session (modes with one session). */
@@ -98,6 +101,8 @@ export interface RunResult {
   resumeEvalVersion?: number;
   /** The parts eval version (`parts` mode), compared apart from the scenario version. */
   partsEvalVersion?: number;
+  /** The solo eval version (`solo` mode), compared apart from the scenario version. */
+  soloEvalVersion?: number;
   /** The models eval version (`models` mode), compared apart from the scenario version. */
   modelsEvalVersion?: number;
   /** The hard evals' versions (`verify-hard`, `review-hard`, `implement-hard`), each compared apart. */
