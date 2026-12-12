@@ -48,6 +48,17 @@ export interface Loaded {
 }
 
 /** What the session had loaded when it started, from its first init message; undefined when the transcript holds none. */
+/**
+ * Plugins Claude Code brings itself: every session lists them, with no plugin passed and no settings loaded
+ * (seen with Claude Code 2.1.327, on both sides of the solo eval). They are not a process added to a side.
+ */
+const SHIPPED_WITH_CLAUDE_CODE = /^cc-plugin-/;
+
+/** What a session with no plugin should not have started with: a plugin Claude Code does not bring itself, or a skill of the loop or of spec-kit. */
+export function addedProcess(loaded: Loaded): string[] {
+  return [...loaded.plugins.filter((name) => !SHIPPED_WITH_CLAUDE_CODE.test(name)).map((name) => `plugin ${name}`), ...loaded.processSkills.map((name) => `skill ${name}`)];
+}
+
 export function loadedAtStart(transcriptPath: string): Loaded | undefined {
   const init = lines(transcriptPath).find((m) => m.type === 'system' && m.subtype === 'init');
   if (!init) return undefined;

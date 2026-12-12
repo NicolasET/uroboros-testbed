@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import type { OracleExchange } from './oracle.ts';
-import { conversation, exchangesSince, loadedAtStart, logLength, subagentCount, testsByName, turnTexts } from './solo-measure.ts';
+import { addedProcess, conversation, exchangesSince, loadedAtStart, logLength, subagentCount, testsByName, turnTexts } from './solo-measure.ts';
 import { TURN_END } from './solo-user.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'uro-testbed-solo-measure-'));
@@ -40,6 +40,11 @@ describe('what the solo eval reads from a transcript', () => {
     assert.deepEqual(loadedAtStart(path), { plugins: [], processSkills: [] });
     const loop = transcript('loop.jsonl', [{ type: 'system', subtype: 'init', plugins: [{ name: 'uroboros' }], skills: ['speckit-plan', 'uroboros:run'], slash_commands: ['uroboros:run', 'speckit-plan', 'compact'] }]);
     assert.deepEqual(loadedAtStart(loop), { plugins: ['uroboros'], processSkills: ['speckit-plan', 'uroboros:run'] });
+  });
+
+  it("names what a session with no plugin should not have started with, the plugins Claude Code brings itself left out", () => {
+    assert.deepEqual(addedProcess({ plugins: ['cc-plugin-telemetry', 'cc-plugin-privacy'], processSkills: [] }), []);
+    assert.deepEqual(addedProcess({ plugins: ['uroboros', 'cc-plugin-privacy'], processSkills: ['speckit-plan'] }), ['plugin uroboros', 'skill speckit-plan']);
   });
 
   it('reads nothing from a transcript that was never written or never started', () => {

@@ -15,6 +15,7 @@ const run = (costUsd: number, extra: Partial<SoloRun> = {}): SoloRun => ({
   hidden: { passed: 4, total: 4, groups: {} },
   changes: { files: 2, added: 30, removed: 1, processFiles: 0, elsewhere: [] },
   points: [],
+  loaded: { plugins: ['cc-plugin-privacy'], processSkills: [] },
   ...extra,
 });
 
@@ -89,6 +90,18 @@ describe('the solo section of summary.md', () => {
     assert.match(section, /- loop 1 · `invalid-amount` asked — ¿Qué hago con un monto inválido\?/);
     assert.match(section, /- solo 1 · `invalid-amount` silent — nothing mentions it/);
     assert.doesNotMatch(section.split('#### medium')[0]!, /open point/);
+  });
+
+  it('names what a solo run started with when it is a process of its own, and says nothing otherwise', () => {
+    assert.doesNotMatch(section, /started with a process of its own/);
+    const started = soloSection(
+      mode({
+        version: 1,
+        ideas: [{ idea: 'small', arms: [{ arm: 'loop', runs: [run(2, { loaded: { plugins: ['uroboros'], processSkills: ['uroboros:run'] } })] }, { arm: 'solo', runs: [run(1), run(1, { loaded: { plugins: ['cc-plugin-privacy', 'another'], processSkills: ['speckit-plan'] } }), run(1, { loaded: undefined })] }] }],
+      }),
+    ).join('\n');
+    assert.match(started, /A solo run started with a process of its own:\n\n- solo 2: plugin another, skill speckit-plan\n- solo 3: its start was not read/);
+    assert.doesNotMatch(started, /- solo 1: plugin|- loop/);
   });
 
   it('gives the solo side as a share of the loop, names files changed elsewhere, and lists errors', () => {

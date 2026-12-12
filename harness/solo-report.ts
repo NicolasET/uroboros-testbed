@@ -3,6 +3,7 @@
 import { median } from './implement-report.ts';
 import type { ModeResult } from './results.ts';
 import type { SoloEval, SoloRun } from './solo-eval.ts';
+import { addedProcess } from './solo-measure.ts';
 
 type Pick = (r: SoloRun) => number | undefined;
 type Measure = [name: string, pick: Pick, show: (n: number) => string];
@@ -76,6 +77,15 @@ function ideaSection(entry: SoloEval['ideas'][number]): string[] {
   if (evidence.length) {
     lines.push('', 'Open points, as the judge read them:', '');
     for (const [run, p] of evidence) lines.push(`- ${run} · \`${p.id}\` ${p.verdict} — ${p.evidence.replace(/\s+/g, ' ').slice(0, 400)}`);
+  }
+  // What fails the check on the solo side, named: the check alone does not say what a run started with.
+  const added = entry.arms
+    .filter((a) => a.arm === 'solo')
+    .flatMap((a) => a.runs.map((r, i) => [`solo ${i + 1}`, r.loaded ? addedProcess(r.loaded).join(', ') : 'its start was not read'] as const))
+    .filter(([, what]) => what);
+  if (added.length) {
+    lines.push('', 'A solo run started with a process of its own:', '');
+    for (const [run, what] of added) lines.push(`- ${run}: ${what}`);
   }
   const errors = entry.arms.flatMap((a) => a.runs.map((r, i) => [`${a.arm} ${i + 1}`, r.error] as const)).filter(([, error]) => error);
   if (errors.length) {

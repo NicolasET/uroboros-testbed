@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 import { DEFAULT_MODES, EVAL_MODES, FIXTURE_DIR, ON_REQUEST_MODES } from './config.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { SIZED, sizedPrompt } from './small-eval.ts';
-import { pointResults, readOpenPoints, soloChecks, soloPlan, SOLO_IDEAS, type SoloEval, type SoloRun } from './solo-eval.ts';
+import { fixtureGateError, NOTHING_ADDED_CHECK, pointResults, readOpenPoints, soloChecks, soloPlan, SOLO_IDEAS, type SoloEval, type SoloRun } from './solo-eval.ts';
 import { judgePrompt, type OpenPoint } from './solo-judge.ts';
 import { testsByName } from './solo-measure.ts';
 import { hiddenTestTap, parseTap } from './verify.ts';
@@ -133,9 +133,29 @@ describe('the solo eval end-to-end checks', () => {
   });
 
   it('fail when a solo session had the plugin or a spec-kit skill, or its start could not be read', () => {
-    const check = 'no plugin and no spec-kit skill loaded in any solo run';
+    const check = NOTHING_ADDED_CHECK;
     assert.equal(soloChecks(evaluation([loopRun()], [soloRun({ loaded: { plugins: ['uroboros'], processSkills: [] } })]), 2)[check], false);
     assert.equal(soloChecks(evaluation([loopRun()], [soloRun({ loaded: { plugins: [], processSkills: ['speckit-plan'] } })]), 2)[check], false);
     assert.equal(soloChecks(evaluation([loopRun()], [soloRun({ loaded: undefined })]), 2)[check], false);
+    assert.equal(soloChecks(evaluation([loopRun()], [soloRun({ loaded: { plugins: ['cc-plugin-privacy', 'another'], processSkills: [] } })]), 2)[check], false);
+  });
+
+  it("pass when a solo session listed only the plugins Claude Code brings itself, as the 1.7.0 runs did", () => {
+    const shipped = ['cc-plugin-agents-md', 'cc-plugin-telemetry', 'cc-plugin-privacy', 'cc-plugin-plugin-authoring'];
+    assert.equal(soloChecks(evaluation([loopRun()], [soloRun({ loaded: { plugins: shipped, processSkills: [] } })]), 2)[NOTHING_ADDED_CHECK], true);
+  });
+});
+
+describe("the fixture's gate before the solo eval starts", () => {
+  it('lets the eval start on a green gate', () => {
+    assert.equal(fixtureGateError({ test: true, typecheck: true, lint: true }), undefined);
+  });
+
+  it('stops it, naming what failed and the install step, when a fresh workspace does not pass', () => {
+    // What a workspace with no installed dependencies gave on the first 1.7.0 run: its tests pass, the rest cannot run.
+    const error = fixtureGateError({ test: true, typecheck: false, lint: false });
+    assert.match(error ?? '', /typecheck, lint failed/);
+    assert.match(error ?? '', /cd fixture && npm ci/);
+    assert.doesNotMatch(error ?? '', /test,/);
   });
 });

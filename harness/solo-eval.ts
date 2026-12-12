@@ -19,7 +19,7 @@ import { runSession, type SessionOutcome } from './session.ts';
 import { SIZED, sizedPrompt, type SizedMode } from './small-eval.ts';
 import { measureChanges, type ChangeSize } from './solo-changes.ts';
 import { judgeOpenPoints, type OpenPoint, type PointJudgement, type PointVerdict } from './solo-judge.ts';
-import { conversation, exchangesSince, loadedAtStart, logLength, subagentCount, testsByName, turnTexts, type Loaded } from './solo-measure.ts';
+import { addedProcess, conversation, exchangesSince, loadedAtStart, logLength, subagentCount, testsByName, turnTexts, type Loaded } from './solo-measure.ts';
 import { SoloUser } from './solo-user.ts';
 import { hiddenTestTap, parseTap, runGate, type GateResult, type HiddenTestsResult } from './verify.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
@@ -93,6 +93,20 @@ export function pointResults(points: OpenPoint[], judged: PointJudgement[], test
 }
 
 /** The solo eval's end-to-end checks: that every planned run was measured, and that each side ran as what it is. */
+/** The check that the solo side started with no process of its own: what `addedProcess` finds fails it, and so does a run whose start was not read. */
+export const NOTHING_ADDED_CHECK = "no plugin but Claude Code's own and no spec-kit skill loaded in any solo run";
+
+/**
+ * Why the eval must not start, read from the fixture's own gate on a fresh workspace: a workspace that does not pass
+ * it before any session (the fixture's dependencies not installed, mostly) may be repaired by a session of the loop on
+ * its way and is not by the session with no plugin, and the gate and the hidden tests then measure the workspace, not the change.
+ */
+export function fixtureGateError(gate: GateResult): string | undefined {
+  const failed = (['test', 'typecheck', 'lint'] as const).filter((script) => !gate[script]);
+  if (!failed.length) return undefined;
+  return `the fixture does not pass its own gate in a fresh workspace (${failed.join(', ')} failed) before any session ran. Install its dependencies with "cd fixture && npm ci" and check "npm run typecheck" and "npm run lint" there; the solo eval starts no session until that gate is green.`;
+}
+
 export function soloChecks(evaluation: SoloEval, expected: number): Record<string, boolean> {
   const of = (arm: SoloArm): SoloRun[] => evaluation.ideas.flatMap((i) => i.arms.filter((a) => a.arm === arm).flatMap((a) => a.runs));
   const all = [...of('loop'), ...of('solo')];
@@ -100,7 +114,7 @@ export function soloChecks(evaluation: SoloEval, expected: number): Record<strin
     'every run measured': all.length === expected,
     'no error in any run': all.every((r) => !r.error),
     'the loop recorded a size in every loop run': of('loop').every((r) => !!r.flow?.size),
-    'no plugin and no spec-kit skill loaded in any solo run': of('solo').every((r) => !!r.loaded && !r.loaded.plugins.length && !r.loaded.processSkills.length),
+    [NOTHING_ADDED_CHECK]: of('solo').every((r) => !!r.loaded && !addedProcess(r.loaded).length),
   };
 }
 
@@ -166,6 +180,9 @@ export async function runSoloMode(req: SoloRequest): Promise<ModeResult> {
   }
 
   const plan = soloPlan(SOLO_EVAL_RUNS, req.cases);
+  // Before any session, so a broken workspace costs nothing: both sides must start from a fixture that passes its gate.
+  const broken = fixtureGateError(await runGate(await createWorkspace(plan.ideas[0]!)));
+  if (broken) throw new Error(broken);
   const openPoints = readOpenPoints();
   // One user per idea, as in the sized modes: each knows its own idea, whichever side asks.
   const users = Object.fromEntries(
