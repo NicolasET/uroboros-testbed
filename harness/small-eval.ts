@@ -27,10 +27,14 @@ export const SMALL_HIDDEN_TESTS = join(SMALL_DIR, 'startup.test.ts');
 export const MEDIUM_DIR = join(SCENARIO_DIR, 'medium');
 export const MEDIUM_HIDDEN_TESTS = join(MEDIUM_DIR, 'max-price.test.ts');
 
-const SIZED: Record<SizedMode, { dir: string; hiddenTests: string }> = {
+/** Each sized idea's scenario: its idea and truth, and the hidden tests run after it. */
+export const SIZED: Record<SizedMode, { dir: string; hiddenTests: string }> = {
   small: { dir: SMALL_DIR, hiddenTests: SMALL_HIDDEN_TESTS },
   medium: { dir: MEDIUM_DIR, hiddenTests: MEDIUM_HIDDEN_TESTS },
 };
+
+/** The invocation of a sized run: default mode, the role model flags (so no model question), the idea as the user typed it. */
+export const sizedPrompt = (version: string, profile: RoleProfile, idea: string): string => `/uroboros:run ${modelFlags(version, profile)} ${idea}`;
 
 export interface SizedRequest {
   runDir: string;
@@ -58,7 +62,7 @@ export async function runSizedMode(mode: SizedMode, req: SizedRequest): Promise<
   const transcriptPath = join(req.runDir, mode, 'transcript.jsonl');
 
   console.log(`[${mode}] running in ${workspace}`);
-  const session = await runSession({ mode, cwd: workspace, prompt: `/uroboros:run ${modelFlags(req.version, req.profile)} ${idea}`, pluginDir: req.pluginDir, profile: req.orchestrator ?? req.profile, oracle, transcriptPath });
+  const session = await runSession({ mode, cwd: workspace, prompt: sizedPrompt(req.version, req.profile, idea), pluginDir: req.pluginDir, profile: req.orchestrator ?? req.profile, oracle, transcriptPath });
 
   const measured = { durationMs: session.durationMs, costUsd: session.costUsd, tokens: sumTokens(session.modelUsage), models: Object.keys(session.modelUsage), questionsAsked: oracle.asked };
   const limit = usageLimitError(session.error);

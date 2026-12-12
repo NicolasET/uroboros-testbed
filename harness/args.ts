@@ -5,14 +5,14 @@ export interface RunArgs {
   /** A local path to a uroboros checkout, or a git ref (tag or branch) of the published repo. */
   uroboros: string;
   modes: Mode[];
-  /** Pilot only: the eval cases to run (`--cases rule,rank`), or for an implement eval its variants, run once each (`--cases default`); the result then stays in the run directory, never in `results/`. */
+  /** Pilot only: the eval cases to run (`--cases rule,rank`), for an implement eval its variants, run once each (`--cases default`), or for the solo eval its ideas, run once per side (`--cases small`); the result then stays in the run directory, never in `results/`. */
   cases?: string[];
   /** One role on another model and effort (`--reviewer=sonnet:high`): the run measures that role's eval and is stored as a variant. */
   variant?: RoleVariant;
 }
 
 const USAGE =
-  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement,verify-hard,review-hard,implement-hard] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=|--refuter=|--orchestrator=<model>:<effort>]';
+  'usage: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,solo,goal,compat,verify,review,implement,verify-hard,review-hard,implement-hard] [--cases <eval case names>] [--reviewer=|--verifier=|--implementer=|--refuter=|--orchestrator=<model>:<effort>]';
 
 export function parseArgs(argv: string[]): RunArgs {
   let uroboros = '../uroboros';

@@ -52,6 +52,20 @@ export const MEDIUM_EVAL_VERSION = 1;
 export const RESUME_EVAL_VERSION = 1;
 /** The parts eval (`parts` mode, `scenario/parts/`): one idea holding the small and the medium features, split and run at the same time, the harness starting the part's session as the user would by hand. Runs only when asked for. Bump it whenever `scenario/parts/`, the two features' hidden tests, how a part is started, its measures or the fixture change. */
 export const PARTS_EVAL_VERSION = 1;
+/**
+ * The solo eval (`solo` mode, `scenario/solo/`): the small and the medium ideas, each run two ways on the same fixture, user and
+ * model — by the loop, exactly as the `small` and `medium` modes run it, and by one session of Claude Code with no plugin and no
+ * project settings, which gets the idea as its whole prompt. Both sides are measured alike: the gate, the hidden tests, cost,
+ * time, questions, subagents, the size of the change, and what each did with the points the idea leaves open
+ * (`scenario/solo/points.json`). It answers one question — what the loop buys on work of this size — so it runs only when asked
+ * for. Bump it whenever `scenario/solo/`, `scenario/small/`, `scenario/medium/`, the solo session's prompt or settings, the
+ * rules of the user who answers its turns (`harness/solo-user.ts`), its measures, its judge's prompt or the fixture change.
+ */
+export const SOLO_EVAL_VERSION = 1;
+/** Runs per idea and side: neither side is deterministic, so each reports every run and their median. */
+export const SOLO_EVAL_RUNS = 3;
+/** How many turns of one solo session the user answers: past it a session that keeps asking ends unanswered, never loops. */
+export const SOLO_USER_REPLIES = 3;
 /** The models eval (`models` mode, uroboros 1.2.0+): the medium idea interactive and the small idea under `--auto`, with no role flag, the harness answering each role's model and effort question with the role model's family at an effort that is neither a marked cell of the role nor its agent's frontmatter (harness/model-answer.ts). Bump it whenever its runs, that rule, its rows or the fixture change; the marks, the frontmatter and the hook's word list are read from the measured version, so a change there needs no bump. 2: from uroboros 1.4.0 the mark is read from the column of the type of work the run recorded, Haiku is a family option, and --auto asks right after intake's step 2. 3: a model question the hook would not know is told by its options, not its text, in the measured hook's words. */
 export const MODELS_EVAL_VERSION = 3;
 /**
@@ -87,12 +101,12 @@ export const ROLE_MODEL_ALIAS = 'opus';
 export const ORACLE_MODEL = 'claude-haiku-4-5-20251001';
 export const JUDGE_MODEL = 'claude-sonnet-5';
 
-export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'goal', 'compat', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'] as const;
+export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'solo', 'goal', 'compat', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'] as const;
 export type Mode = (typeof MODES)[number];
 /** The modes versioned by their own eval version instead of the scenario's. */
-export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'];
-/** The modes that run only when `--modes` names them: the implement eval (~1.5 h per version), the parts eval (two full runs) and the hard evals (~4 h together), which measure models more than versions. */
-export const ON_REQUEST_MODES: readonly Mode[] = ['implement', 'parts', 'verify-hard', 'review-hard', 'implement-hard'];
+export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'solo', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'];
+/** The modes that run only when `--modes` names them: the implement eval (~1.5 h per version), the parts eval (two full runs), the solo eval (twelve runs, half of them with no plugin) and the hard evals (~4 h together), which measure models more than versions. */
+export const ON_REQUEST_MODES: readonly Mode[] = ['implement', 'parts', 'solo', 'verify-hard', 'review-hard', 'implement-hard'];
 /** The modes a run without `--modes` measures. */
 export const DEFAULT_MODES: readonly Mode[] = MODES.filter((m) => !ON_REQUEST_MODES.includes(m));
 

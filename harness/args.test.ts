@@ -3,12 +3,18 @@ import { describe, it } from 'node:test';
 import { parseArgs } from './args.ts';
 
 describe('run arguments', () => {
-  it('measures every mode but the implement and parts evals when no mode is named', () => {
+  it('measures every mode but the implement, parts and solo evals when no mode is named', () => {
     assert.deepEqual(parseArgs(['--uroboros', 'v0.24.0']).modes, ['default', 'auto', 'small', 'medium', 'resume', 'models', 'goal', 'compat', 'verify', 'review']);
   });
 
   it('runs the hard evals only when they are named', () => {
     assert.deepEqual(parseArgs(['--modes', 'review-hard,verify-hard,implement-hard']).modes, ['review-hard', 'verify-hard', 'implement-hard']);
+  });
+
+  it('runs the solo eval only when it is named, a pilot naming its ideas', () => {
+    assert.deepEqual(parseArgs(['--modes', 'solo']).modes, ['solo']);
+    assert.deepEqual(parseArgs(['--modes', 'solo', '--cases', 'small']).cases, ['small']);
+    assert.throws(() => parseArgs(['--orchestrator=sonnet:high', '--modes', 'solo']), /measures only/);
   });
 
   it('runs the implement eval when it is named, and refuses an unknown mode', () => {

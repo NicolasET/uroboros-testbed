@@ -1,9 +1,9 @@
-// Entry point: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,goal,compat,verify,review,implement]
+// Entry point: npm run testbed -- --uroboros <path|tag|branch> [--modes default,auto,small,medium,resume,models,parts,solo,goal,compat,verify,review,implement]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from './args.ts';
 import { checkEndToEnd } from './checks.ts';
-import { EVAL_MODES, IMPLEMENT_EVAL_VERSION, IMPLEMENT_HARD_EVAL_VERSION, REVIEW_HARD_EVAL_VERSION, VERIFY_HARD_EVAL_VERSION, MODES, RESULTS_DIR, REVIEW_EVAL_VERSION, PLUGINS_DIR, ROOT, RUNS_DIR, SCENARIO_DIR, SCENARIO_VERSION, SMALL_EVAL_VERSION, MEDIUM_EVAL_VERSION, RESUME_EVAL_VERSION, PARTS_EVAL_VERSION, MODELS_EVAL_VERSION, EARLIER_FEATURE, EARLIER_FEATURE_MODES, EARLIER_FEATURE_SEED, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
+import { EVAL_MODES, IMPLEMENT_EVAL_VERSION, IMPLEMENT_HARD_EVAL_VERSION, REVIEW_HARD_EVAL_VERSION, VERIFY_HARD_EVAL_VERSION, MODES, RESULTS_DIR, REVIEW_EVAL_VERSION, PLUGINS_DIR, ROOT, RUNS_DIR, SCENARIO_DIR, SCENARIO_VERSION, SMALL_EVAL_VERSION, MEDIUM_EVAL_VERSION, RESUME_EVAL_VERSION, PARTS_EVAL_VERSION, SOLO_EVAL_VERSION, MODELS_EVAL_VERSION, EARLIER_FEATURE, EARLIER_FEATURE_MODES, EARLIER_FEATURE_SEED, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
 import { readFlow } from './flow.ts';
 import { runImplementMode } from './implement-eval.ts';
 import { runImplementHardMode } from './implement-hard-eval.ts';
@@ -23,6 +23,7 @@ import { runSession } from './session.ts';
 import { runPartsMode } from './parts-eval.ts';
 import { runResumeMode } from './resume-eval.ts';
 import { runSizedMode } from './small-eval.ts';
+import { runSoloMode } from './solo-eval.ts';
 import { atLeast, SINGLE_FLOW_FROM } from './versions.ts';
 import { countKeptOnIdk, type EarlierScore } from './earlier.ts';
 import { resolveUroboros } from './uroboros-source.ts';
@@ -49,6 +50,8 @@ function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: stri
       throw new Error('the resume mode builds its own prompts (resume-eval.ts)');
     case 'parts':
       throw new Error('the parts mode builds its own prompts (parts-eval.ts)');
+    case 'solo':
+      throw new Error('the solo mode builds its own prompts (solo-eval.ts)');
     case 'models':
       throw new Error('the models mode builds its own prompts (models-eval.ts)');
     case 'verify':
@@ -182,7 +185,7 @@ async function main(): Promise<void> {
   const sdkManifest = join(ROOT, 'node_modules', '@anthropic-ai', 'claude-agent-sdk', 'package.json');
   const sdkVersion = (JSON.parse(readFileSync(sdkManifest, 'utf8')) as { version: string }).version;
   const { dir: _dir, ...source } = uroboros;
-  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, modelsEvalVersion: MODELS_EVAL_VERSION, verifyHardEvalVersion: VERIFY_HARD_EVAL_VERSION, reviewHardEvalVersion: REVIEW_HARD_EVAL_VERSION, implementHardEvalVersion: IMPLEMENT_HARD_EVAL_VERSION, uroboros: source, profile, ...(args.variant && variantProfile ? { variant: { ...args.variant, modelId: variantProfile.modelId } } : {}), sdkVersion, startedAt: new Date().toISOString(), modes: [] };
+  const run: RunResult = { label: uroboros.label, scenarioVersion: SCENARIO_VERSION, verifyEvalVersion: VERIFY_EVAL_VERSION, reviewEvalVersion: REVIEW_EVAL_VERSION, implementEvalVersion: IMPLEMENT_EVAL_VERSION, smallEvalVersion: SMALL_EVAL_VERSION, mediumEvalVersion: MEDIUM_EVAL_VERSION, resumeEvalVersion: RESUME_EVAL_VERSION, partsEvalVersion: PARTS_EVAL_VERSION, soloEvalVersion: SOLO_EVAL_VERSION, modelsEvalVersion: MODELS_EVAL_VERSION, verifyHardEvalVersion: VERIFY_HARD_EVAL_VERSION, reviewHardEvalVersion: REVIEW_HARD_EVAL_VERSION, implementHardEvalVersion: IMPLEMENT_HARD_EVAL_VERSION, uroboros: source, profile, ...(args.variant && variantProfile ? { variant: { ...args.variant, modelId: variantProfile.modelId } } : {}), sdkVersion, startedAt: new Date().toISOString(), modes: [] };
 
   const resultDir = resultDirFor(RESULTS_DIR, runDir, uroboros.label, args);
   mkdirSync(resultDir, { recursive: true });
@@ -223,6 +226,8 @@ async function main(): Promise<void> {
             ? await runImplementMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, implementer: roleOf('implementer'), oracleLog, cases: args.cases })
             : mode === 'parts'
               ? await runPartsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
+            : mode === 'solo'
+              ? await runSoloMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog, cases: args.cases })
             : mode === 'models'
               ? await runModelsMode({ runDir, pluginDir: uroboros.dir, version: uroboros.version, profile, oracleLog })
             : mode === 'resume'

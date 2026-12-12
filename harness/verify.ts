@@ -39,10 +39,15 @@ export function runRuntimeTests(workspace: string): Promise<HiddenTestsResult> {
 
 /** Copies a hidden test file into the workspace's `test/` after the run, runs it and scores it per group. */
 export async function runHiddenTestFile(workspace: string, source: string): Promise<HiddenTestsResult> {
+  return parseTap(await hiddenTestTap(workspace, source));
+}
+
+/** The same run as its TAP output, for a measure that reads each test by name (the solo eval's open points). */
+export async function hiddenTestTap(workspace: string, source: string): Promise<string> {
   const copy = `zz-hidden-${basename(source)}`;
   copyFileSync(source, join(workspace, 'test', copy));
   const { output } = await exec('npx', ['tsx', '--test', '--test-reporter=tap', `test/${copy}`], workspace);
-  return parseTap(output);
+  return output;
 }
 
 /** Node's TAP: `# Subtest: <describe>` at column 0 opens a group; its tests are `    ok`/`    not ok` lines. */
