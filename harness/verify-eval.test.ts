@@ -46,7 +46,9 @@ async function probe(workspace: string): Promise<Observed> {
     await new Promise<void>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('server did not start within 20 s')), 20_000);
       server.stdout.on('data', (chunk: Buffer) => chunk.toString().includes('listings-api on') && (clearTimeout(timer), resolve()));
-      server.on('exit', (code) => reject(new Error(`server exited with ${code}`)));
+      let stderr = '';
+      server.stderr.on('data', (chunk: Buffer) => (stderr += chunk.toString()));
+      server.on('close', (code) => reject(new Error(`server exited with ${code}: ${stderr.slice(-400)}`)));
     });
     const base = `http://127.0.0.1:${port}`;
     const ids = async () => ((await (await fetch(`${base}/listings`)).json()) as { id: string }[]).map((l) => l.id);
@@ -71,7 +73,9 @@ async function probeRank(workspace: string): Promise<{ seeded: number[]; created
     await new Promise<void>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('server did not start within 20 s')), 20_000);
       server.stdout.on('data', (chunk: Buffer) => chunk.toString().includes('listings-api on') && (clearTimeout(timer), resolve()));
-      server.on('exit', (code) => reject(new Error(`server exited with ${code}`)));
+      let stderr = '';
+      server.stderr.on('data', (chunk: Buffer) => (stderr += chunk.toString()));
+      server.on('close', (code) => reject(new Error(`server exited with ${code}: ${stderr.slice(-400)}`)));
     });
     const base = `http://127.0.0.1:${port}`;
     const rank = async (id: string) => ((await (await fetch(`${base}/listings/${id}`)).json()) as { rankScore: number }).rankScore;
@@ -90,7 +94,8 @@ async function probeRank(workspace: string): Promise<{ seeded: number[]; created
 
 const caseNamed = (name: string) => readCases().find((c) => c.name === name)!;
 
-describe('verifier eval cases', () => {
+// These start no server, so they run side by side; the ones below start one each on a free port and run one after another.
+describe('verifier eval cases in process', { concurrency: 3 }, () => {
   for (const c of readCases()) {
     it(`${c.name}: in-process hidden tests pass 11/11 with a green gate`, async () => {
       const workspace = caseWorkspace(c);
@@ -98,7 +103,9 @@ describe('verifier eval cases', () => {
       assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
     });
   }
+});
 
+describe('verifier eval cases', () => {
   it('clean: the running server pauses, keeps the status and hides the listing from search', async () => {
     const clean = { pauseStatus: 200, pausedById: 'paused', lampInSearchAfterPause: false, unknownPause: '404 listing_not_found' };
     assert.deepEqual(await probe(caseWorkspace(caseNamed('clean'))), clean);

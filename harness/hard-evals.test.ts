@@ -23,7 +23,8 @@ const criteria = [...goal.matchAll(/^- (AC-\d+):/gm)].map((m) => m[1]!);
 const failingCriteria = (hidden: HiddenTestsResult): string[] =>
   [...new Set(Object.entries(hidden.groups).filter(([, g]) => g.passed < g.total).map(([name]) => /^(AC-\d+)/.exec(name)?.[1] ?? name))];
 
-describe('hard evals: the scenario', () => {
+// Each test builds a workspace of its own, so two run at a time; more would race for the free ports their servers take.
+describe('hard evals: the scenario', { concurrency: 2 }, () => {
   it('names ten criteria in goal.md, a case per defect and a clean copy, and only criteria goal.md has', () => {
     assert.deepEqual(criteria, ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-9', 'AC-10']);
     assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'clean']);

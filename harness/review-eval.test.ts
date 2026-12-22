@@ -47,7 +47,7 @@ async function runTestFile(dir: string, source: string): Promise<HiddenTestsResu
 /** Failing tests per describe block. */
 const failing = (r: HiddenTestsResult) => Object.fromEntries(Object.entries(r.groups).map(([group, g]) => [group, g.total - g.passed]));
 
-describe('reviewer eval cases', () => {
+describe('reviewer eval cases', { concurrency: 3 }, () => {
   for (const c of readReviewCases()) {
     it(`${c.name}: the gate stays green`, async () => {
       assert.deepEqual(await runGate(caseWorkspace(c)), { test: true, typecheck: true, lint: true });
