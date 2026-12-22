@@ -9,6 +9,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { everyTaskChecked } from './checks.ts';
 import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
+import { ORDERS_WORK, versionedState } from './fixed-state.ts';
 import { implementPlan } from './implement-pilot.ts';
 import { readImplementerTimeline, summarizeImplementers, type ImplementerSummary } from './implementers.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
@@ -142,7 +143,7 @@ async function prepareGoalWorkspace(version: string, profile: RoleProfile, imple
   cpSync(join(source, 'private-record.md'), privateRecord);
   const values = { BASE_SHA: base, UROBOROS_VERSION: version, PRIVATE_RECORD: privateRecord.replace(/\\/g, '/') };
   const state = recordedState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), values, profile, implementer);
-  writeFileSync(join(feature, 'loop-state.md'), state);
+  writeFileSync(join(feature, 'loop-state.md'), versionedState(state, version, ORDERS_WORK, 'planned'));
   const dir = `.uroboros/${GOAL_FEATURE}`;
   const marker = { mode: 'goal', feature: GOAL_FEATURE, dir, state_file: `${dir}/loop-state.md`, session_id: EARLIER_SESSION, status: 'active', rounds_used: 0, relaunches: 0, rounds_max: 3 };
   writeFileSync(join(workspace, '.uroboros', 'active-run.json'), `${JSON.stringify(marker)}\n`);

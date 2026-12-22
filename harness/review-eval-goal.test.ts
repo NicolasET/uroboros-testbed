@@ -61,6 +61,14 @@ describe('reviewer eval on a goal.md feature (uroboros 1.0.0+)', () => {
     assert.doesNotMatch(prompt, /ROUND: 1|Read the state file first/);
   });
 
+  it('from 1.19.0 the gate result says what it left in the run’s temporary folder, for the refuter too', () => {
+    const temp = { dir: '/t', left: '1 entry, 2 KB — tsx-0 ×1', added: 'none' };
+    const input = inputFor('/w', '1.20.0', { privateRecord: '/p.md', temp });
+    for (const prompt of [stepBPrompt(input), refuterPrompt(input, [])]) assert.match(prompt, /GATE RESULT: pass.*\nTEMP LEFT: 1 entry, 2 KB — tsx-0 ×1\nTEMP NEW SINCE BASELINE: none/);
+    assert.throws(() => stepBPrompt(inputFor('/w', '1.20.0', { privateRecord: '/p.md' })), /temporary folder/);
+    assert.doesNotMatch(stepBPrompt(inputFor('/w', '1.18.1', { privateRecord: '/p.md' })), /TEMP/);
+  });
+
   it('is not built for a version whose step B nobody has read yet', () => {
     assert.throws(() => stepBPrompt(inputFor('/w', UNKNOWN_FROM, { privateRecord: '/p.md' })));
   });

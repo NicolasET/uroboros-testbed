@@ -99,7 +99,7 @@ describe('hard evals: the dispatches', () => {
 
 describe('hard evals: the workspaces', () => {
   it('verify-hard commits the change with the feature, and leaves the stored data out of git', async () => {
-    const workspace = await prepareVerifyHard(verifyCase(cases.find((c) => c.name === 'clean')!));
+    const workspace = await prepareVerifyHard(verifyCase(cases.find((c) => c.name === 'clean')!), V);
     assert.equal((await exec('git', ['status', '--porcelain'], workspace)).output.trim(), '');
     assert.ok(existsSync(join(workspace, 'data', 'listings.csv')));
     assert.ok(existsSync(join(workspace, HARD_FEATURE_PATH, 'plan.md')));

@@ -18,7 +18,7 @@ const RED_FIRST = `\n### Red first\n\n- round 1: not captured — the tests in $
  */
 export async function prepareReviewHard(c: ReviewCase, version: string): Promise<{ workspace: string; trees: RunTrees }> {
   const workspace = await createHardBase('review-hard');
-  const feature = copyHardFeature(workspace, 'review');
+  const feature = copyHardFeature(workspace, 'review', version);
   await execOrThrow('git', ['add', '-A'], workspace);
   await execOrThrow('git', ['commit', '--quiet', '-m', 'feature-artifacts'], workspace);
   const privateRecord = await writeHardPrivateRecord(workspace);

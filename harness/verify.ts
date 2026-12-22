@@ -21,9 +21,9 @@ export interface HiddenTestsResult {
 const ACCEPTANCE_FILE = 'pause.acceptance.test.ts';
 const RUNTIME_FILE = 'pause.runtime.test.ts';
 
-/** The fixture's own gate, exactly as uroboros is expected to run it. */
-export async function runGate(workspace: string): Promise<GateResult> {
-  const ok = async (script: string) => (await exec('npm', ['run', '-s', script], workspace)).code === 0;
+/** The fixture's own gate, exactly as uroboros is expected to run it; `env` adds to it the run's temporary folder (1.19.0+). */
+export async function runGate(workspace: string, env: Record<string, string> = {}): Promise<GateResult> {
+  const ok = async (script: string) => (await exec('npm', ['run', '-s', script], workspace, undefined, env)).code === 0;
   return { test: await ok('test'), typecheck: await ok('typecheck'), lint: await ok('lint') };
 }
 

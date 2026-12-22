@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { FIXTURE_DIR } from './config.ts';
+import { DISPATCHES_UNKNOWN_FROM } from './versions.ts';
 import { buildCase, caseFor, featurePath, promptFor, readCases, scoreRun, VERIFY_DIR } from './verify-eval.ts';
 
 const V1 = '1.0.0';
@@ -46,6 +47,14 @@ describe('verifier eval on a goal.md feature (uroboros 1.0.0+)', () => {
     const before = promptFor('/w', '/plugin', { alias: 'opus', effort: 'medium' } as Parameters<typeof promptFor>[2], 'src/server.ts', '0.32.0', 'abc');
     assert.match(before, /MODE: sdd/);
     assert.doesNotMatch(before, /GOAL_FILE/);
+  });
+
+  it('passes what later versions add, and refuses a version nobody has read', () => {
+    const role = { alias: 'opus', effort: 'medium' } as Parameters<typeof promptFor>[2];
+    const at = (version: string, extra = {}) => promptFor('/w', '/plugin', role, 'src/server.ts', version, 'abc', undefined, extra);
+    assert.match(at('1.20.0', { tempDir: '/t/run', guide: '- g1' }), /RUN_COMMANDS: none\nTEMP_DIR: \/t\/run\nSTATE_FILE[\s\S]*MODEL GUIDE:\n- g1\n>>>/);
+    assert.throws(() => at('1.20.0'), /TEMP_DIR/);
+    assert.throws(() => at(DISPATCHES_UNKNOWN_FROM, { tempDir: '/t' }), /up to before/);
   });
 
   it('a fail on a criterion the defect breaks is a catch; one elsewhere is a stray failure', () => {

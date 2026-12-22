@@ -11,10 +11,10 @@ import { runVerifierEval, verifierAvailable, type VerifyCase, type VerifyModeReq
 export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: c.expectFail });
 
 /** The earlier feature committed, then the change and the feature artifacts (state file after the first round's review) committed on top. */
-export async function prepareVerifyHard(c: VerifyCase): Promise<string> {
+export async function prepareVerifyHard(c: VerifyCase, version: string): Promise<string> {
   const workspace = await createHardBase('verify-hard');
   layChange(workspace, c);
-  copyHardFeature(workspace, 'verify');
+  copyHardFeature(workspace, 'verify', version);
   await execOrThrow('git', ['add', '-A'], workspace);
   await execOrThrow('git', ['commit', '--quiet', '-m', 'feature'], workspace);
   return workspace;

@@ -2,18 +2,21 @@
 // planted defect that the in-process tests cannot see, and on a clean copy. It measures what the pipeline modes
 // cannot: whether the verifier catches a defect only a running product shows (detection), and whether it reports
 // failures that are not there (noise). No pipeline runs; the feature is the reference implementation.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { ROOT, SCENARIO_DIR, VERIFY_EVAL_RUNS, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
 import { decisionLog, type FixedFeature } from './fixed-feature.ts';
+import { PAUSE_WORK, versionedState } from './fixed-state.ts';
+import { modelGuide } from './model-guide.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { emptyRun, EvalTally, type OneRun } from './one-run.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
+import { sweepTemp } from './run-temp.ts';
 import { runSession } from './session.ts';
 import { countOpen, parseVerifierProbes, parseVerifierResults, verifierReports } from './verifier.ts';
-import { agentCall, atLeast, SINGLE_FLOW_FROM } from './versions.ts';
+import { agentCall, atLeast, DISPATCHES_UNKNOWN_FROM, MARKS_BY_LEVEL_FROM, RUN_TEMP_FROM, SINGLE_FLOW_FROM, VERIFY_SKILL_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
 export const VERIFY_DIR = join(SCENARIO_DIR, 'verify');
@@ -89,7 +92,10 @@ export function readCases(): VerifyCase[] {
 export function buildCase(workspace: string, c: VerifyCase, version = '0.32.0'): void {
   cpSync(join(ROOT, 'harness', 'reference', 'src'), join(workspace, 'src'), { recursive: true });
   if (c.overlay) cpSync(join(VERIFY_DIR, c.overlay), workspace, { recursive: true });
-  cpSync(featureSource(version), join(workspace, featurePath(version)), { recursive: true });
+  const feature = join(workspace, featurePath(version));
+  cpSync(featureSource(version), feature, { recursive: true });
+  const state = join(feature, 'loop-state.md');
+  writeFileSync(state, versionedState(readFileSync(state, 'utf8'), version, PAUSE_WORK, 'building'));
 }
 
 /** A fresh workspace with the case committed on top of the fixture, so a clean status afterwards means nothing was touched. */
@@ -107,10 +113,22 @@ export function verifierAvailable(pluginDir: string): boolean {
 }
 
 /** The pause-listing feature as the measured version sees it. */
-export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false });
+export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false, work: PAUSE_WORK });
+
+/** What V1 passes only in some versions or projects. */
+export interface V1Extra {
+  /** From 1.19.0: the run's temporary folder. */
+  tempDir?: string;
+  /** From 1.17.0: the project's own `verify` skill, when it has one. */
+  verifySkill?: string;
+  /** The verifier's section of the model guide for its exact release, when there is one. This harness passes it from 1.5.0. */
+  guide?: string;
+}
 
 /** The orchestrator's V1 prompt (verify protocol), handed to the main thread to dispatch verbatim. */
-export function promptFor(workspace: string, pluginDir: string, profile: RoleProfile, changedFiles: string, version: string, baseTree: string, fixed: FixedFeature = pauseFeature(version)): string {
+export function promptFor(workspace: string, pluginDir: string, profile: RoleProfile, changedFiles: string, version: string, baseTree: string, fixed: FixedFeature = pauseFeature(version), extra: V1Extra = {}): string {
+  if (atLeast(version, DISPATCHES_UNKNOWN_FROM)) throw new Error(`the verifier eval reproduces V1 up to before ${DISPATCHES_UNKNOWN_FROM}, not ${version}`);
+  if (atLeast(version, RUN_TEMP_FROM) && !extra.tempDir) throw new Error(`V1 of ${version} passes TEMP_DIR`);
   const feature = join(workspace, fixed.path);
   const dispatch = [
     `INSTRUCTIONS: ${join(pluginDir, 'references', 'verifier-instructions.md')}`,
@@ -121,9 +139,12 @@ export function promptFor(workspace: string, pluginDir: string, profile: RolePro
     `CHANGED_FILES: ${changedFiles.split(/\r?\n/).filter(Boolean).join(', ')}`,
     ...(atLeast(version, PROBES_FROM) ? [`BASE_TREE: ${baseTree}`] : []),
     'RUN_COMMANDS: none',
+    ...(extra.tempDir ? [`TEMP_DIR: ${extra.tempDir}`] : []),
+    ...(extra.verifySkill ? [`VERIFY_SKILL: ${extra.verifySkill}`] : []),
     `STATE_FILE: ${join(feature, 'loop-state.md')}`,
     'DECISION LOG:',
     decisionLog(fixed.stateSource),
+    ...(extra.guide ? ['MODEL GUIDE:', extra.guide] : []),
   ].join('\n');
   return [
     `Use the Agent tool once: ${agentCall('verifier', profile, version)}, and as its prompt exactly the text between the markers. Wait for its report, then reply with the report verbatim and nothing else. Do not run, read or change anything yourself.`,
@@ -218,11 +239,18 @@ export async function verifyOnce(suite: VerifySuite, req: VerifyModeRequest, c: 
   // The commit before the feature: the product before it, as the plugin's `BASE TREE` would record it. No `^{tree}`: cmd.exe, the shell on Windows, strips the caret.
   const baseTree = (await execOrThrow('git', ['log', '-1', '--format=%T', 'HEAD~1'], workspace)).trim();
   const transcriptPath = join(dir, 'transcript.jsonl');
+  const verifier = req.verifier ?? req.profile;
+  const skill = join(workspace, '.claude', 'skills', 'verify', 'SKILL.md');
+  const extra: V1Extra = {
+    ...(atLeast(req.version, RUN_TEMP_FROM) ? { tempDir: (await sweepTemp(req.pluginDir, workspace)).dir } : {}),
+    ...(atLeast(req.version, VERIFY_SKILL_FROM) && existsSync(skill) ? { verifySkill: skill } : {}),
+    ...(atLeast(req.version, MARKS_BY_LEVEL_FROM) ? { guide: modelGuide(req.pluginDir, verifier.modelId, 'Verifier') } : {}),
+  };
   const session = await runSession({
     mode: suite.mode,
     cwd: workspace,
     // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
-    prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree, suite.feature(req.version)),
+    prompt: promptFor(workspace, req.pluginDir, verifier, changed, req.version, baseTree, suite.feature(req.version), extra),
     pluginDir: req.pluginDir,
     profile: req.profile,
     oracle: req.oracle,

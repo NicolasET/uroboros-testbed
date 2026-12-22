@@ -52,13 +52,14 @@ function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: stri
   }
 }
 
+/** What the oracle was asked in a mode; a question the harness answered itself tells nothing about the user's points. */
 function readExchanges(logPath: string, mode: Mode): OracleExchange[] {
   if (!existsSync(logPath)) return [];
   return readFileSync(logPath, 'utf8')
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line) as OracleExchange)
-    .filter((x) => x.mode === mode);
+    .filter((x) => x.mode === mode && x.answeredBy !== 'harness');
 }
 
 /** Runs a pipeline mode once. `sessionProfile` is the orchestrator variant's: the session runs on it while the roles stay on `profile` by flag. */

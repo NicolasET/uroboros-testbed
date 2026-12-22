@@ -2,11 +2,12 @@
 // feature migrates them to JSON Lines (v2) without losing a record. The three hard evals share how a workspace is laid
 // out: the fixture, then the earlier feature committed on top (`data/` holds the stored listings and is ignored by git,
 // as a real project's data is), then — for the reviewer and the verifier — the reference migration with a planted defect.
-import { cpSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import type { FixedFeature } from './fixed-feature.ts';
+import { MIGRATION_WORK, versionedState } from './fixed-state.ts';
 import { atLeast } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
@@ -41,7 +42,7 @@ export function readHardCases(): HardCase[] {
 export type HardStage = 'implement' | 'review' | 'verify';
 
 /** The fixed feature as a dispatch names it: goal.md and plan.md under `.uroboros/listings-v2/`, with the stage's state file. */
-export const hardFeature = (stage: HardStage): FixedFeature => ({ path: HARD_FEATURE_PATH, stateSource: join(HARD_DIR, 'feature-goal', 'state', `${stage}.md`), plan: true });
+export const hardFeature = (stage: HardStage): FixedFeature => ({ path: HARD_FEATURE_PATH, stateSource: join(HARD_DIR, 'feature-goal', 'state', `${stage}.md`), plan: true, work: MIGRATION_WORK });
 
 /** A fresh workspace: the fixture committed, then the earlier feature committed on top, its stored data left in place and ignored. */
 export async function createHardBase(mode: Mode): Promise<string> {
@@ -58,12 +59,13 @@ export function layChange(workspace: string, c: Pick<HardCase, 'overlay'>): void
   if (c.overlay) cpSync(join(HARD_DIR, c.overlay), workspace, { recursive: true });
 }
 
-/** goal.md, plan.md and the stage's state file, under the feature's directory. */
-export function copyHardFeature(workspace: string, stage: HardStage): string {
+/** goal.md, plan.md and the stage's state file as the measured version leaves it, under the feature's directory. */
+export function copyHardFeature(workspace: string, stage: HardStage, version: string): string {
   const feature = join(workspace, HARD_FEATURE_PATH);
   mkdirSync(feature, { recursive: true });
   for (const file of ['goal.md', 'plan.md']) cpSync(join(HARD_DIR, 'feature-goal', file), join(feature, file));
-  cpSync(hardFeature(stage).stateSource, join(feature, 'loop-state.md'));
+  const state = readFileSync(hardFeature(stage).stateSource, 'utf8');
+  writeFileSync(join(feature, 'loop-state.md'), versionedState(state, version, MIGRATION_WORK, stage === 'implement' ? 'planned' : 'building'));
   return feature;
 }
 

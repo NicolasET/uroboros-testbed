@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import type { FixedWork } from './fixed-state.ts';
 
 /** Where an eval's fixed feature sits in its workspace and what a dispatch says of it: the pause-listing feature, or the hard evals' own. */
 export interface FixedFeature {
@@ -8,6 +9,8 @@ export interface FixedFeature {
   stateSource: string;
   /** A large run's feature has a `plan.md`, which a dispatch passes as `PLAN_FILE` after `GOAL_FILE`. */
   plan: boolean;
+  /** Its type of work, recorded from uroboros 1.5.0. */
+  work: FixedWork;
 }
 
 /** The DECISION LOG lines of a fixed state file, so the prompt and the file say the same. */

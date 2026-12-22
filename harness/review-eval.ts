@@ -10,18 +10,21 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { decisionLog, type FixedFeature } from './fixed-feature.ts';
+import { PAUSE_WORK, versionedState, type FixedWork } from './fixed-state.ts';
+import { modelGuide } from './model-guide.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { emptyRun, EvalTally, type OneRun } from './one-run.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { judgeCatch } from './review-judge.ts';
 import { reviewChecks, reviewRun, scoreReviewReport, type ReviewItem, type ReviewRun, type ReviewScorer } from './review-scoring.ts';
+import { sweepTemp, tempEnv, type TempSweep } from './run-temp.ts';
 import { runSession } from './session.ts';
 import { snapshot, writeRunDiff } from './snapshot.ts';
 import { subagentReports } from './transcript.ts';
 import { treeState } from './tree-state.ts';
 import { runGate, type GateResult } from './verify.ts';
-import { agentCall, atLeast, SINGLE_FLOW_FROM } from './versions.ts';
+import { agentCall, atLeast, DISPATCHES_UNKNOWN_FROM, RUN_TEMP_FROM, SINGLE_FLOW_FROM } from './versions.ts';
 import { createWorkspace } from './workspace.ts';
 
 export const REVIEW_DIR = join(SCENARIO_DIR, 'review');
@@ -32,8 +35,8 @@ export const featurePath = (version: string): string => (goalForm(version) ? joi
 const featureSource = (version: string): string => join(REVIEW_DIR, goalForm(version) ? 'feature-goal' : 'feature');
 /** The first uroboros version whose step-B prompt this eval reproduces (ROUND, FOLDS, STANDING_DECISIONS, model guides). */
 export const FIRST_VERSION = '0.16.0';
-/** The first version whose step-B protocol this eval does not reproduce yet: extend `stepBPrompt` before measuring it. 0.29.0 passes `EARLIER_FEATURES` in place of `STANDING_DECISIONS`, only when the project has earlier features, and this eval's workspace has none, so its prompt is unchanged. 0.30.0 leaves step B as it was: its parts protocol starts other sessions and does not touch a review. 0.31.0 adds `REVIEW_RULES` and the state file's `JUDGING SOURCES` and `REVIEW RULES` (`JUDGING_FROM`). 1.2.0 changes when the reviewer's model is asked, not what step B passes. 1.4.0 adds a `WORK` line to the state file beside `SIZE`, which no review reads (its intake protocol, step 2), and changes which model each role is offered, not what step B passes; this eval's state file keeps no `WORK` line. */
-export const UNKNOWN_FROM = '1.5.0';
+/** The first version whose step-B protocol this eval does not reproduce yet: extend `stepBPrompt` before measuring it. 0.29.0 passes `EARLIER_FEATURES` in place of `STANDING_DECISIONS`, only when the project has earlier features, and this eval's workspace has none, so its prompt is unchanged. 0.30.0 leaves step B as it was: its parts protocol starts other sessions and does not touch a review. 0.31.0 adds `REVIEW_RULES` and the state file's `JUDGING SOURCES` and `REVIEW RULES` (`JUDGING_FROM`). 1.2.0 changes when the reviewer's model is asked, not what step B passes. 1.4.0 adds a `WORK` line to the state file beside `SIZE`, which no review reads (its intake protocol, step 2), and changes which model each role is offered, not what step B passes; this eval's state file keeps no `WORK` line. From 1.5.0 the state file is completed as a resume on the measured version would (`versionedState`). 1.19.0 adds what the gate left in the run's temporary folder to `GATE RESULT` (`RUN_TEMP_FROM`). 1.5.0 to 1.20.0 were read against their loop protocol's steps B and C (2026-12-21): nothing else step B passes changes. */
+export const UNKNOWN_FROM = DISPATCHES_UNKNOWN_FROM;
 /** From this version the state file carries what the implementer declared as not asked for (`### Unrequested (declared)`), and a dispatch names one agent per role with the effort on the call (`agentCall`); step B's inputs are unchanged. */
 export const UNREQUESTED_FROM = '0.32.0';
 const UNREQUESTED = '\n### Unrequested (declared)\n\n- round 1: none\n';
@@ -70,7 +73,7 @@ export interface RunTrees {
 }
 
 /** The pause-listing feature as the measured version sees it. */
-export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false });
+export const pauseFeature = (version: string): FixedFeature => ({ path: featurePath(version), stateSource: join(featureSource(version), 'loop-state.md'), plan: false, work: PAUSE_WORK });
 
 export interface ReviewCase {
   name: string;
@@ -93,7 +96,14 @@ export function readReviewCases(): ReviewCase[] {
 
 /** The fixed feature artifacts: spec, plan, tasks and the state file after implement's first round. */
 export function copyFeature(workspace: string, version = '0.32.0'): void {
-  cpSync(featureSource(version), join(workspace, featurePath(version)), { recursive: true, filter: (source) => !source.endsWith('private-record.md') });
+  const feature = join(workspace, featurePath(version));
+  cpSync(featureSource(version), feature, { recursive: true, filter: (source) => !source.endsWith('private-record.md') });
+  completeState(join(feature, 'loop-state.md'), version, PAUSE_WORK);
+}
+
+/** Rewrites a copied state file of a run whose build had started as the measured version leaves it (`versionedState`). */
+export function completeState(statePath: string, version: string, work: FixedWork): void {
+  writeFileSync(statePath, versionedState(readFileSync(statePath, 'utf8'), version, work, 'building'));
 }
 
 /** From 1.0.0: what the user typed, written where the plugin keeps it — inside .git, never in the working tree. */
@@ -187,24 +197,6 @@ export async function changedFiles(workspace: string, version: string, trees?: R
   return [...tracked, ...lines(await execOrThrow('git', ['ls-files', '--others', '--exclude-standard'], workspace))];
 }
 
-/** A role's section (`## Reviewer`, `## Refuter`) of the plugin's model guide for this exact model, which a dispatch pastes verbatim. */
-export function reviewerGuide(pluginDir: string, modelId: string, role = 'Reviewer'): string | undefined {
-  const dir = join(pluginDir, 'references', 'model-guides');
-  if (!existsSync(dir)) return undefined;
-  const id = modelId.replace(/\[.*\]$/, '');
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
-    const text = readFileSync(join(dir, file), 'utf8').replace(/\r\n/g, '\n');
-    if (/^model_id:\s*(.+)$/m.exec(text)?.[1]?.trim() !== id) continue;
-    const heading = `\n## ${role}\n`;
-    const start = text.indexOf(heading);
-    if (start < 0) return undefined;
-    const body = text.slice(start + heading.length);
-    const end = body.indexOf('\n## ');
-    return (end < 0 ? body : body.slice(0, end)).trim();
-  }
-  return undefined;
-}
-
 function gateLine(gate: GateResult): string {
   const failing = (['test', 'typecheck', 'lint'] as const).filter((k) => !gate[k]);
   return failing.length ? `FAIL — ${failing.map((k) => `npm run ${k}`).join(', ')}` : 'pass — `npm test`, `npm run typecheck`, `npm run lint`';
@@ -219,6 +211,8 @@ export interface StepBInput {
   changed: string[];
   diffStat: string;
   gate: GateResult;
+  /** From 1.19.0: what the gate left in the run's temporary folder. */
+  temp?: TempSweep;
   guide?: string;
   /** From 0.17.0: the path of the run's unified diff. */
   runDiff?: string;
@@ -250,6 +244,7 @@ function sharedInputs(input: StepBInput): string[] {
       input.diffStat,
       `CHANGED FILES: ${input.changed.join(', ')}`,
       `GATE RESULT: ${gateLine(input.gate)}`,
+      ...(input.temp ? [`TEMP LEFT: ${input.temp.left}`, `TEMP NEW SINCE BASELINE: ${input.temp.added}`] : []),
       ...(input.reviewRules ? [`REVIEW_RULES: ${input.reviewRules}`] : []),
     ];
   }
@@ -284,6 +279,7 @@ function checkVersion(input: StepBInput): void {
     throw new Error(`the reviewer eval reproduces step B for ${FIRST_VERSION} up to before ${UNKNOWN_FROM}, not ${input.version}`);
   }
   if (atLeast(input.version, SNAPSHOTS_FROM) && !input.runDiff) throw new Error(`step B of ${input.version} passes RUN_DIFF`);
+  if (atLeast(input.version, RUN_TEMP_FROM) && !input.temp) throw new Error(`step B of ${input.version} passes what the gate left in the run's temporary folder`);
 }
 
 /** The orchestrator's implement step-B prompt for the measured version, handed to the main thread to dispatch verbatim. */
@@ -356,6 +352,20 @@ export const PAUSE_REVIEW: ReviewSuite = {
 /** Runs the `review` mode. */
 export const runReviewMode = (req: ReviewModeRequest): Promise<ModeResult> => runReviewerEval(PAUSE_REVIEW, req);
 
+/** The gate as the measured version's orchestrator runs it: from 1.19.0 in the run's temporary folder, swept before and after. */
+async function gateInRunTemp(pluginDir: string, version: string, workspace: string): Promise<{ gate: GateResult; temp?: TempSweep }> {
+  if (!atLeast(version, RUN_TEMP_FROM)) return { gate: await runGate(workspace) };
+  const { dir } = await sweepTemp(pluginDir, workspace);
+  const gate = await runGate(workspace, tempEnv(dir));
+  return { gate, temp: await sweepTemp(pluginDir, workspace) };
+}
+
+/** What the orchestrator records of it (1.19.0+): the fixed projects' checks leave the same before the change, bar what is new. */
+function recordTemp(statePath: string, temp: TempSweep): void {
+  const baseline = temp.added === 'none' ? temp.left : 'the caches of Node and tsx';
+  appendFileSync(statePath, `\n- TEMP BASELINE: ${baseline}\n- Round 1 gate: TEMP LEFT: ${temp.left} · TEMP NEW SINCE BASELINE: ${temp.added}\n`);
+}
+
 /** Runs one case of a reviewer eval once and scores it, its transcripts under `dir`. */
 export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: ReviewCase, dir: string): Promise<OneRun<ReviewRun>> {
   const one = emptyRun<ReviewRun>();
@@ -366,7 +376,8 @@ export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: 
   const { workspace, trees } = await suite.prepare(c, req.version);
   mkdirSync(dir, { recursive: true });
   console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
-  const gate = await runGate(workspace);
+  const { gate, temp } = await gateInRunTemp(req.pluginDir, req.version, workspace);
+  if (temp) recordTemp(join(workspace, suite.feature(req.version).path, 'loop-state.md'), temp);
   const input: StepBInput = {
     workspace,
     pluginDir: req.pluginDir,
@@ -375,7 +386,8 @@ export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: 
     changed: await changedFiles(workspace, req.version, trees),
     diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
     gate,
-    guide: reviewerGuide(req.pluginDir, reviewer.modelId),
+    temp,
+    guide: modelGuide(req.pluginDir, reviewer.modelId, 'Reviewer'),
     runDiff: trees?.runDiff,
     reviewRules: trees?.reviewRules,
     privateRecord: trees?.privateRecord,
@@ -393,7 +405,7 @@ export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: 
   if (one.aborted) return one;
 
   const reports = subagentReports(join(dir, 'transcript.jsonl'), 'LOOP-REVIEW-FINDINGS');
-  const refuterGuide = reviewerGuide(req.pluginDir, refuterProfile.modelId, 'Refuter');
+  const refuterGuide = modelGuide(req.pluginDir, refuterProfile.modelId, 'Refuter');
   const scorer: ReviewScorer = {
     judge: judgeCatch,
     refute: async (sent) => ({

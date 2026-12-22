@@ -10,7 +10,8 @@ import type { RoleProfile } from './model-profile.ts';
 import type { Oracle } from './oracle.ts';
 import type { Mode } from './config.ts';
 import type { ReplayOutcome } from './rescore-review.ts';
-import { changedFiles, refuterPrompt, reviewerGuide, stepBPrompt, type StepBInput } from './review-eval.ts';
+import { modelGuide } from './model-guide.ts';
+import { changedFiles, refuterPrompt, stepBPrompt, type StepBInput } from './review-eval.ts';
 import type { ReviewItem } from './review-scoring.ts';
 import { runSession } from './session.ts';
 import { snapshot } from './snapshot.ts';
@@ -100,7 +101,7 @@ export async function rebuiltInput(transcriptPath: string, ctx: ReplayContext, s
     changed: await changedFiles(workspace, ctx.version, trees),
     diffStat: await execOrThrow('git', ['diff', '--stat', base, round], workspace),
     gate: { test: true, typecheck: true, lint: true },
-    guide: reviewerGuide(ctx.pluginDir, ctx.reviewer.modelId),
+    guide: modelGuide(ctx.pluginDir, ctx.reviewer.modelId, 'Reviewer'),
     runDiff: trees.runDiff,
     reviewRules: reviewRules && reviewRules !== 'none' ? join(workspace, '.git', 'uroboros', 'review-rules.md') : undefined,
     privateRecord: trees.privateRecord,
@@ -119,7 +120,7 @@ export async function replayRefuter(runPath: string, items: ReviewItem[], ctx: R
   if (existsSync(transcriptPath)) throw new Error(`${transcriptPath} already exists`);
   const input = await rebuiltInput(join(runPath, 'transcript.jsonl'), ctx, stored);
   const before = await treeState(input.workspace);
-  const guide = reviewerGuide(ctx.pluginDir, ctx.refuter.modelId, 'Refuter');
+  const guide = modelGuide(ctx.pluginDir, ctx.refuter.modelId, 'Refuter');
   const session = await runSession({ mode: ctx.mode, cwd: input.workspace, prompt: refuterPrompt({ ...input, profile: ctx.refuter }, items, guide), pluginDir: ctx.pluginDir, profile: ctx.session, oracle: ctx.oracle, transcriptPath });
   return {
     result: subagentReports(transcriptPath, 'LOOP-REFUTER-RESULTS').at(-1),

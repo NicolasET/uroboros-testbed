@@ -1,9 +1,13 @@
-import { appendFileSync, mkdirSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { query, type ModelUsage, type SettingSource } from '@anthropic-ai/claude-agent-sdk';
 import { IDLE_CLOSE_MS, ROOT, SESSION_TIMEOUT_MS, WORKSPACES_ROOT, type Mode } from './config.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { AskedQuestion, Oracle } from './oracle.ts';
+import { readQuestionHook, type QuestionRules } from './question-hook.ts';
+import { raiseAnswers, roleChoicesFromFlags } from './raise-question.ts';
+import { sessionTmp, tempEnv } from './run-temp.ts';
 import { killsHarness, outsidePath, type Fence } from './sandbox.ts';
 import { userTurns } from './user-turns.ts';
 
@@ -52,6 +56,28 @@ export interface SessionRequest {
   followUp?: (finalText: string) => Promise<string | undefined>;
 }
 
+/** The measured hook's rules, or none when no plugin loads or it has no question hook to read. */
+function hookRules(pluginDir: string | undefined): QuestionRules | undefined {
+  if (!pluginDir || !existsSync(join(pluginDir, 'hooks', 'no-recommended.js'))) return undefined;
+  return readQuestionHook(pluginDir);
+}
+
+/**
+ * The answers the harness gives itself, one per question, undefined for each the oracle answers: the request's own
+ * (`presetAnswers`), then, for a question that offers to raise a role's choice, the pair the prompt's flags gave it — so a
+ * run keeps the models it is measured on.
+ */
+function harnessAnswers(req: SessionRequest, rules: QuestionRules | undefined, questions: AskedQuestion[]): (string | undefined)[] {
+  const preset = req.presetAnswers?.(questions) ?? [];
+  const raised = rules ? raiseAnswers(questions, roleChoicesFromFlags(req.prompt), rules) : [];
+  const logged = questions.filter((_, i) => preset[i] === undefined && raised[i] !== undefined);
+  if (logged.length) {
+    req.oracle.logHarnessAnswers(req.mode, logged, Object.fromEntries(logged.map((q) => [q.question, raised[questions.indexOf(q)]!])));
+    console.log(`[${req.mode}] a question offered to raise a role's choice: answered with the current pair`);
+  }
+  return questions.map((_, i) => preset[i] ?? raised[i]);
+}
+
 /**
  * Runs one uroboros invocation to its real end. Subagents run in the background, so a session yields a
  * result each time a turn ends and starts a new turn when a subagent reports. The input stays open until a
@@ -71,9 +97,10 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
   let liveTasks = 0;
   let idleTimer: NodeJS.Timeout | undefined;
   // The session's own temporary directory, so a command that needs one never reaches what other sessions left there.
-  const tmp = req.tmpDir ?? `${req.cwd}-tmp`;
+  const tmp = req.tmpDir ?? sessionTmp(req.cwd);
   mkdirSync(tmp, { recursive: true });
   const fence: Fence = { allowed: [req.cwd, ...(req.pluginDir ? [req.pluginDir] : []), tmp, ...(req.extraAllowed ?? [])], sensitive: [ROOT, WORKSPACES_ROOT, homedir()], cwd: req.cwd };
+  const rules = hookRules(req.pluginDir);
 
   try {
     for await (const m of query({
@@ -91,7 +118,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
         // in canUseTool. Every other tool is approved there instead.
         permissionMode: 'default',
         abortController,
-        env: { ...process.env, TMP: tmp, TEMP: tmp, TMPDIR: tmp },
+        env: { ...process.env, ...tempEnv(tmp) },
         // Reads inside the workspace need no permission; everything else comes here, subagents' calls included.
         canUseTool: async (toolName, toolInput, { blockedPath }) => {
           const outside = outsidePath(toolName, toolInput, fence, blockedPath);
@@ -105,7 +132,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
           }
           if (toolName !== 'AskUserQuestion') return { behavior: 'allow', updatedInput: toolInput };
           const questions = (toolInput as { questions: AskedQuestion[] }).questions;
-          const preset = req.presetAnswers?.(questions) ?? [];
+          const preset = harnessAnswers(req, rules, questions);
           const rest = questions.filter((_, i) => preset[i] === undefined);
           const answers = rest.length ? await req.oracle.answer(req.mode, rest) : {};
           questions.forEach((q, i) => {

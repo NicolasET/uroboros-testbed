@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 import { FIXTURE_DIR } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
 import type { RoleProfile } from './model-profile.ts';
-import { buildReviewCase, changedFiles, copyFeature, copyRules, prepareWorkspace, readReviewCases, refuterPrompt, reviewerGuide, stepBPrompt, type ReviewCase } from './review-eval.ts';
+import { modelGuide } from './model-guide.ts';
+import { buildReviewCase, changedFiles, copyFeature, copyRules, prepareWorkspace, readReviewCases, refuterPrompt, stepBPrompt, type ReviewCase } from './review-eval.ts';
 import { isCatch, parseItems, parseRefuter, parseReview, survives, toRefute } from './review-scoring.ts';
 import { parseTap, runGate, runHiddenTests, type HiddenTestsResult } from './verify.ts';
 
@@ -187,10 +188,10 @@ describe('reviewer eval step-B prompt', () => {
     const guides = join(plugin, 'references', 'model-guides');
     mkdirSync(guides, { recursive: true });
     writeFileSync(join(guides, 'opus-5.5.md'), '---\nmodel_id: claude-opus-5-5\n---\n\n## Orchestrator\n\n- o\n\n## Reviewer\n\n- r1\n- r2\n\n## Implementer\n\n- i\n');
-    assert.equal(reviewerGuide(plugin, 'claude-opus-5-5[1m]'), '- r1\n- r2');
-    assert.equal(reviewerGuide(plugin, 'claude-opus-5'), undefined);
+    assert.equal(modelGuide(plugin, 'claude-opus-5-5[1m]', 'Reviewer'), '- r1\n- r2');
+    assert.equal(modelGuide(plugin, 'claude-opus-5', 'Reviewer'), undefined);
     assert.equal(existsSync(join(plugin, 'none')), false);
-    assert.equal(reviewerGuide(join(plugin, 'none'), 'claude-opus-5-5'), undefined);
+    assert.equal(modelGuide(join(plugin, 'none'), 'claude-opus-5-5', 'Reviewer'), undefined);
   });
 });
 

@@ -9,7 +9,8 @@ import type { RoleProfile } from './model-profile.ts';
 import { Oracle } from './oracle.ts';
 import { dispatchOf, rebuiltInput, receivedDispatch, storedWorkspace, type ReplayContext } from './refuter-replay.ts';
 import { prepareReviewHard } from './review-hard-eval.ts';
-import { changedFiles, reviewerGuide, stepBPrompt, type StepBInput } from './review-eval.ts';
+import { modelGuide } from './model-guide.ts';
+import { changedFiles, stepBPrompt, type StepBInput } from './review-eval.ts';
 
 const V = '1.3.0';
 const profile = { alias: 'opus', effort: 'medium', modelId: 'claude-opus-5-5', claudeCodeVersion: '0' } as RoleProfile;
@@ -47,7 +48,7 @@ before(async () => {
     changed: await changedFiles(workspace, V, trees),
     diffStat: await execOrThrow('git', ['diff', '--stat', trees.base, trees.round], workspace),
     gate: { test: true, typecheck: true, lint: true },
-    guide: reviewerGuide(pluginDir, profile.modelId),
+    guide: modelGuide(pluginDir, profile.modelId, 'Reviewer'),
     runDiff: trees.runDiff,
     reviewRules: trees.reviewRules,
     privateRecord: trees.privateRecord,

@@ -20,7 +20,7 @@ export async function prepareImplementHard(version: string, profile: RoleProfile
   const workspace = await createHardBase('implement-hard');
   const base = await execOrThrow('git', ['rev-parse', 'HEAD'], workspace);
   await execOrThrow('git', ['checkout', '--quiet', '-b', `goal/${HARD_FEATURE}`], workspace);
-  const feature = copyHardFeature(workspace, 'implement');
+  const feature = copyHardFeature(workspace, 'implement', version);
   const privateRecord = await writeHardPrivateRecord(workspace);
   const values = { BASE_SHA: base, UROBOROS_VERSION: version, PRIVATE_RECORD: privateRecord.replace(/\\/g, '/') };
   writeFileSync(join(feature, 'loop-state.md'), recordedState(readFileSync(join(feature, 'loop-state.md'), 'utf8'), values, profile, implementer));
