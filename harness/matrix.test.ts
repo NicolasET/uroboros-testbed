@@ -21,7 +21,7 @@ import { VARIANT_ROLES, type VariantRole } from './role-variant.ts';
 import { sessionUser } from './session-user.ts';
 import { distinct, wilson } from './statistics.ts';
 import { dockerArgs, pinsFor, readAttempt, wrongModel } from './unit-container.ts';
-import { sessionErrors, troubleIn } from './unit-trouble.ts';
+import { refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
 
 const CASES: Array<MatrixCase & { planted: boolean }> = [
   { mode: 'verify', case: 'easy', planted: true },
@@ -223,6 +223,11 @@ describe('a unit’s container', () => {
     assert.equal(troubleIn('timeout after 14400000 ms'), undefined);
     assert.equal(troubleIn('error_max_turns'), undefined);
     assert.deepEqual(sessionErrors('{"type":"result","is_error":false}\n'), []);
+  });
+
+  it('says what the fence refused a session, once each', () => {
+    const refusal = (path: string) => `{"type":"user","message":{"content":[{"type":"tool_result","content":"${path} is outside this project. Work only inside /work/a.","is_error":true}]}}`;
+    assert.deepEqual(refusedPaths([refusal('/work'), refusal('/work'), refusal('p://127.0.0.1:3411'), '{"type":"user"}'].join('\n')), ['/work', 'p://127.0.0.1:3411']);
   });
 
   it('an orchestrator is checked by the models its session used', () => {

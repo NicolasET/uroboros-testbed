@@ -28,7 +28,8 @@ export function assertIsolatedRoot(root = resolve(WORKSPACES_ROOT)): void {
 export async function createWorkspace(mode: Mode, seed: Record<string, string> = {}): Promise<string> {
   mkdirSync(WORKSPACES_ROOT, { recursive: true });
   const dir = mkdtempSync(join(WORKSPACES_ROOT, `${mode}-`));
-  cpSync(FIXTURE_DIR, dir, { recursive: true });
+  // Links as they are: rewritten to absolute ones, `node_modules/.bin` would point into the testbed, which a session cannot open.
+  cpSync(FIXTURE_DIR, dir, { recursive: true, verbatimSymlinks: true });
   for (const [target, source] of Object.entries(seed)) {
     mkdirSync(dirname(join(dir, target)), { recursive: true });
     copyFileSync(source, join(dir, target));

@@ -21,3 +21,8 @@ export function sessionErrors(transcript: string): string[] {
     return m.type === 'result' && m.is_error ? [[m.subtype, m.result, ...(m.errors ?? [])].filter(Boolean).join(': ')] : [];
   });
 }
+
+/** The paths the fence refused a session (session.ts), once each. */
+export function refusedPaths(transcript: string): string[] {
+  return [...new Set([...transcript.matchAll(/"content":"([^"\n]*?) is outside this project\. Work only inside /g)].map((m) => m[1]!))];
+}

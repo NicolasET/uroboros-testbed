@@ -7,7 +7,7 @@ import type { Attempt } from './matrix-pool.ts';
 import { unitId, type MatrixUnit, type UnitRequest, type UnitResult } from './matrix-unit.ts';
 import type { ModelsFile } from './models-file.ts';
 import { redact } from './redact.ts';
-import { sessionErrors, troubleIn } from './unit-trouble.ts';
+import { refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
 
 export const IMAGE = 'uroboros-testbed:matrix';
 export const LABEL = 'uroboros-testbed.matrix';
@@ -54,7 +54,8 @@ const transcripts = (outDir: string): string[] => readdirSync(outDir, { recursiv
 /** What a finished container amounts to. */
 export function readAttempt(unit: MatrixUnit, outDir: string, code: number, log: string): Attempt {
   const file = join(outDir, 'result.json');
-  const said = existsSync(outDir) ? transcripts(outDir).flatMap((f) => sessionErrors(readFileSync(join(outDir, f), 'utf8'))) : [];
+  const texts = existsSync(outDir) ? transcripts(outDir).map((f) => readFileSync(join(outDir, f), 'utf8')) : [];
+  const said = texts.flatMap(sessionErrors);
   const result = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as UnitResult) : undefined;
   const wrong = [result?.aborted, ...said, ...(result?.failures ?? []), ...(result ? [] : [log.slice(-1500)])];
   for (const text of wrong) {
@@ -67,7 +68,13 @@ export function readAttempt(unit: MatrixUnit, outDir: string, code: number, log:
   if (!result) return { kind: 'infra', note: `the container ended with ${code} and no result: ${log.trim().slice(-300)}` };
   if (!result.score) return { kind: 'infra', note: `not scored: ${result.failures.join(' | ') || 'no reason given'}` };
   const other = wrongModel(unit, result);
-  return other ? { kind: 'fatal', note: other } : { kind: 'done', result };
+  return other ? { kind: 'fatal', note: other } : { kind: 'done', result: { ...result, refused: [...new Set(texts.flatMap(refusedPaths))] } };
+}
+
+/** Proves the image can measure at all, before any session is paid for (container-check.ts). */
+export async function checkImage(): Promise<void> {
+  const { code, log } = await docker(['run', '--rm', '--init', '--network', 'none', '--label', LABEL, ...LIMITS, '--entrypoint', 'node', IMAGE, '--import', 'tsx', 'harness/container-check.ts']);
+  if (code !== 0) throw new Error(`the image cannot measure anything:\n${log.slice(-3000)}`);
 }
 
 /** Runs one unit in a fresh container and reads what it left. */

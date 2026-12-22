@@ -2,7 +2,7 @@
 // `npm run matrix -- --uroboros ../uroboros --tag v1.20.0 --dry-run` says what is missing and why; without `--dry-run`
 // it runs that and nothing else, one container per session, and stores each run as it ends (`results/matrix/`).
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { ROOT, RUNS_DIR } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { parseMatrixArgs, type MatrixArgs } from './matrix-args.ts';
@@ -16,7 +16,7 @@ import { caseKey, configKey, MATRIX_MODES, unitId, type MatrixConfig } from './m
 import { resolveModelId } from './model-profile.ts';
 import { readModels, type ModelsFile } from './models-file.ts';
 import { VARIANT_ROLES } from './role-variant.ts';
-import { containerName, docker, IMAGE, LABEL, pinsFor, runInContainer, TOKEN } from './unit-container.ts';
+import { checkImage, containerName, docker, IMAGE, LABEL, pinsFor, runInContainer, TOKEN } from './unit-container.ts';
 
 const MATRIX_RUNS = join(RUNS_DIR, 'matrix');
 const CORE_FILE = join(ROOT, 'grid', 'core.json');
@@ -109,6 +109,7 @@ async function main(): Promise<void> {
   console.log('building the image…');
   const build = await docker(['build', '-q', '-t', IMAGE, '-f', 'docker/Dockerfile', '.'], undefined, ROOT);
   if (build.code !== 0) throw new Error(`docker build failed:\n${build.log.slice(-3000)}`);
+  await checkImage();
 
   let stopping = false;
   const running = new Set<string>();
@@ -125,7 +126,7 @@ async function main(): Promise<void> {
       const name = containerName(unit);
       running.add(name);
       try {
-        const outDir = join(MATRIX_RUNS, args.store ? 'trial' : plugin.version, unitId(unit));
+        const outDir = join(MATRIX_RUNS, args.store ? `trial-${basename(args.store)}` : plugin.version, unitId(unit));
         return await runInContainer({ unit, version: plugin.version, support: models.support }, { pluginDir: plugin.dir, outDir, pins: pinsFor(unit, models, today) });
       } finally {
         running.delete(name);

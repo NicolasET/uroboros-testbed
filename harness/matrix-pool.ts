@@ -53,8 +53,8 @@ export async function runPool(deps: PoolDeps): Promise<PoolReport> {
       limited = false;
       deps.store(unit, attempt.result);
       report.done += 1;
-      const { score, costUsd, durationMs } = attempt.result;
-      deps.log(`${report.done}/${total} ${unitId(unit)} ${score ? `${score.hits}/${score.total}` : ''} ${score?.falsePositives ? 'false positive ' : ''}$${costUsd.toFixed(2)} ${Math.round(durationMs / 60_000)} min`);
+      const { score, costUsd, durationMs, refused } = attempt.result;
+      deps.log(`${report.done}/${total} ${unitId(unit)} ${score ? `${score.hits}/${score.total}` : ''} ${score?.falsePositives ? 'false positive ' : ''}$${costUsd.toFixed(2)} ${Math.round(durationMs / 60_000)} min${refused?.length ? ` · the fence refused ${refused.join(', ').slice(0, 200)}` : ''}`);
       return;
     }
     if (attempt.kind === 'limit') {

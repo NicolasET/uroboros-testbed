@@ -85,6 +85,8 @@ export interface UnitResult {
   models: string[];
   ranOn: RanOn[];
   failures: string[];
+  /** Paths the fence refused the unit's sessions, once each: a fence that refuses the product's own address measures nothing. */
+  refused?: string[];
   /** The account's limit cut it: it measures nothing. */
   aborted?: string;
 }

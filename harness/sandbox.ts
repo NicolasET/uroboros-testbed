@@ -17,11 +17,11 @@ const inside = (path: string, root: string): boolean => {
   return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
 };
 
-/** Absolute paths a shell command names: drive paths (`C:\…`, `C:/…`), Git Bash drive paths (`/c/…`) and POSIX paths. */
-export function shellPaths(command: string): string[] {
+/** Absolute paths a shell command names: POSIX paths and, on Windows alone, drive paths (`C:\…`, `C:/…`) and Git Bash's (`/c/…`). Elsewhere the `p:/` of `http://` is no drive. */
+export function shellPaths(command: string, windows = process.platform === 'win32'): string[] {
   const stop = `[^\\s'"\`;|&<>()]*`;
-  const drive = command.match(new RegExp(`[A-Za-z]:[\\\\/]${stop}`, 'g')) ?? [];
-  const posix = (command.match(new RegExp(`(?<![\\w.:~-])/${stop}`, 'g')) ?? []).map((p) => (/^\/[a-z]\//i.test(p) ? `${p[1]}:${p.slice(2)}` : p));
+  const drive = (windows && command.match(new RegExp(`[A-Za-z]:[\\\\/]${stop}`, 'g'))) || [];
+  const posix = (command.match(new RegExp(`(?<![\\w.:~-])/${stop}`, 'g')) ?? []).map((p) => (windows && /^\/[a-z]\//i.test(p) ? `${p[1]}:${p.slice(2)}` : p));
   return [...drive, ...posix];
 }
 
@@ -32,6 +32,8 @@ export interface Fence {
   sensitive: string[];
   /** Relative paths of file tools resolve against it. */
   cwd: string;
+  /** Whether commands name paths as Windows does; the machine's own by default. */
+  windows?: boolean;
 }
 
 /**
@@ -41,7 +43,7 @@ export interface Fence {
 export function outsidePath(toolName: string, input: Record<string, unknown>, fence: Fence, blockedPath?: string): string | undefined {
   const permitted = (p: string) => fence.allowed.some((root) => inside(p, root));
   if (SHELLS.has(toolName)) {
-    const named = [...shellPaths(String(input.command ?? '')), ...(blockedPath ? [blockedPath] : [])];
+    const named = [...shellPaths(String(input.command ?? ''), fence.windows), ...(blockedPath ? [blockedPath] : [])];
     return named.find((p) => !permitted(p) && fence.sensitive.some((root) => inside(p, root)));
   }
   const paths = (PATH_ARGS[toolName] ?? []).map((key) => input[key]).filter((v): v is string => typeof v === 'string' && v.length > 0);

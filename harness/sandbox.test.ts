@@ -42,6 +42,17 @@ describe('sandbox fence', () => {
   it('reads Windows, Git Bash and POSIX paths out of a command', () => {
     assert.deepEqual(shellPaths('cat C:\\a\\b.txt /c/d/e.txt /tmp/f "x"'), ['C:\\a\\b.txt', 'c:/d/e.txt', '/tmp/f']);
   });
+
+  it('in a container takes no URL or list of paths for a drive, and still sees the testbed and another workspace', () => {
+    const linux: Fence = { allowed: ['/work/verify-a', '/plugin'], sensitive: ['/testbed', '/work', '/home/node'], cwd: '/work/verify-a', windows: false };
+    const bash = (command: string) => outsidePath('Bash', { command }, linux);
+    // The model matrix's pilot (2026-12-21): the fence refused these, and the verifier could not call the product.
+    assert.equal(bash("curl -s -X POST -H 'x-user-id: u_seller_ana' http://127.0.0.1:3411/listings/l_lamp/pause"), undefined);
+    assert.equal(bash('await fetch(`http://127.0.0.1:${p}/listings`)'), undefined);
+    assert.equal(bash('PATH=$PATH:/work/verify-a/node_modules/.bin npm test'), undefined);
+    assert.equal(bash('cat /testbed/scenario/truth.md'), '/testbed/scenario/truth.md');
+    assert.equal(bash('ls /work/review-xyz'), '/work/review-xyz');
+  });
 });
 
 describe('killing the harness by process name', () => {
