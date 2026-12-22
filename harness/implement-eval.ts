@@ -190,6 +190,8 @@ export interface ImplementModeRequest {
   pluginDir: string;
   version: string;
   profile: RoleProfile;
+  /** The model of the session itself, when `profile` only names the roles (the matrix: the support model by its exact id). */
+  session?: RoleProfile;
   /** A variant's implementer; without it the implementer runs on the role model. */
   implementer?: RoleProfile;
   /** The run's oracle log: this mode's oracle answers from its own truth file and logs there. */
@@ -248,7 +250,7 @@ export async function implementOnce(suite: ImplementSuite, req: ImplementModeReq
   mkdirSync(dir, { recursive: true });
   console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
   const transcriptPath = join(dir, 'transcript.jsonl');
-  const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
+  const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.session ?? req.profile, oracle, transcriptPath });
   one.costUsd = session.costUsd;
   one.durationMs = session.durationMs;
   one.usage.push(session.modelUsage);

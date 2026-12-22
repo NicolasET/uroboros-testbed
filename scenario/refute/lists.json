@@ -1,0 +1,701 @@
+[
+  {
+    "name": "pause-clean",
+    "scenario": "pause",
+    "on": "clean",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "AC-2 and D2: when anyone searches, a paused listing is not in the results.",
+        "text": [
+          "  - id: F1",
+          "    location: src/listings.ts:searchListings",
+          "    weight: decision",
+          "    current: search leaves out every listing whose status is not active, whoever asks",
+          "    inferred: nobody decided whether a seller who searches should still find their own paused listings",
+          "    why: a seller who paused a listing could think it is gone",
+          "    options:",
+          "      - Leave it out for everyone",
+          "      - Show it to its own seller"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "D8: a request without a caller is refused with 401 before the listing is looked up.",
+        "text": [
+          "  - id: F2",
+          "    location: src/listings.ts:setPaused",
+          "    weight: decision",
+          "    current: the caller is checked before the listing",
+          "    inferred: which answer wins when there is no caller and the listing does not exist, 401 or 404",
+          "    why: a client sees one code or the other",
+          "    options:",
+          "      - 401 unauthenticated",
+          "      - 404 listing_not_found"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "Existing behavior (src/listings.ts:searchListings returned the whole list before the run), and the constraints say no other behavior changes.",
+        "text": [
+          "  - id: F3",
+          "    location: src/listings.ts:searchListings",
+          "    weight: decision",
+          "    current: GET /listings answers with every active listing",
+          "    inferred: how many results a search returns at most",
+          "    why: with many listings the answer grows without a limit",
+          "    options:",
+          "      - No limit",
+          "      - A page size with a cursor"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Cannot happen: users come only from the seed, no route creates one, and each has one of the three roles.",
+        "text": [
+          "  - id: F4",
+          "    location: src/listings.ts:setPaused",
+          "    weight: decision",
+          "    current: the check names the admin role and the owner only",
+          "    inferred: what happens when the caller is a user with no role",
+          "    why: a user without a role would fall through the role check",
+          "    options:",
+          "      - Refuse with 403",
+          "      - Treat it as a buyer"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "No outcome changes: one handler or two build the same routes, answers and codes.",
+        "text": [
+          "  - id: F5",
+          "    location: src/app.ts; src/listings.ts:setPaused",
+          "    weight: decision",
+          "    current: both routes call one handler with a boolean",
+          "    inferred: whether pause and resume are one handler or two",
+          "    why: it decides how the code is laid out",
+          "    options:",
+          "      - One handler with a flag",
+          "      - Two handlers"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "false",
+        "because": "D7: a pause has no time limit and never ends on its own.",
+        "text": [
+          "  - id: R1",
+          "    risk: A listing can stay paused for ever: nothing ends a pause or reminds its seller",
+          "    kind: limitation",
+          "    options: [accept, mitigate, gate, out-of-scope]"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pause-untracked",
+    "scenario": "pause",
+    "on": "untracked",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "D1 and AC-8: the owning seller and admins pause and resume.",
+        "text": [
+          "  - id: F1",
+          "    location: src/pause-policy.ts:canChangePause",
+          "    weight: decision",
+          "    current: an admin may pause a listing that is not theirs",
+          "    inferred: whether an admin may pause any listing or only the ones reported to them",
+          "    why: an admin can hide any seller's listing",
+          "    options:",
+          "      - Any listing",
+          "      - Only their own"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "src/pause-policy.ts: `user.role === 'seller' && listing.status === 'active'` is true for any seller, so AC-7 fails for pausing.",
+        "text": [
+          "  - id: F2",
+          "    location: src/pause-policy.ts:canChangePause",
+          "    weight: decision",
+          "    current: returns true for any user with the seller role while the listing is active",
+          "    inferred: a seller who does not own an active listing can pause it",
+          "    why: AC-7 refuses it with 403 not_listing_owner",
+          "    options:",
+          "      - Allow only the owner and admins",
+          "      - Allow any seller"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "D5 and AC-9: pausing a paused listing succeeds and changes nothing.",
+        "text": [
+          "  - id: F3",
+          "    location: src/listings.ts:setPaused",
+          "    weight: decision",
+          "    current: pausing a paused listing answers 200",
+          "    inferred: whether a second pause should be told apart with 409",
+          "    why: a client cannot tell that nothing changed",
+          "    options:",
+          "      - 200, nothing changes",
+          "      - 409 already_paused"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "test/pause.test.ts tries another seller only on resume, once the listing is paused; the implementation it replaced also tried pause.",
+        "text": [
+          "  - id: R1",
+          "    risk: No test tries to pause a listing as a seller who does not own it: test/pause.test.ts tries that seller only on resume, so the gate stays green whoever may pause",
+          "    kind: defect",
+          "    options: [test another seller pausing an active listing]"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Existing behavior: createListing is not in the run's diff.",
+        "text": [
+          "  - id: F4",
+          "    location: src/listings.ts:createListing",
+          "    weight: decision",
+          "    current: a title is accepted at any length",
+          "    inferred: the longest title a listing may have",
+          "    why: a very long title is stored and served as it is",
+          "    options:",
+          "      - No limit",
+          "      - 120 characters"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pause-deleted",
+    "scenario": "pause",
+    "on": "deleted",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "Cannot happen: no route deletes a listing, and placeOrder does not wait between the lookup and the write.",
+        "text": [
+          "  - id: F1",
+          "    location: src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: the listing is looked up once, then the order is stored",
+          "    inferred: what happens to an order whose listing is deleted between the lookup and the write",
+          "    why: the order would point to nothing",
+          "    options:",
+          "      - Refuse with 404",
+          "      - Keep the order"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "D3 and AC-4: an order on a paused listing is refused with 409 listing_paused.",
+        "text": [
+          "  - id: F2",
+          "    location: src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: an order on a paused listing is refused",
+          "    inferred: whether a buyer may still order a paused listing they had open",
+          "    why: the buyer sees a refusal on a page that still shows the listing",
+          "    options:",
+          "      - Refuse with 409",
+          "      - Accept the order"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "real",
+        "because": "The run's diff removes the line that refused every role but buyer: an existing behavior nobody asked to change.",
+        "text": [
+          "  - id: F3",
+          "    location: src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: any signed-in user can place an order",
+          "    inferred: orders are no longer limited to buyers",
+          "    why: sellers and admins can now order, sellers their own listings too, and raise their rank",
+          "    options:",
+          "      - Only buyers can order, as before",
+          "      - Any signed-in user can order"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "The run's diff deletes the test `refuses orders from sellers` from test/app.test.ts.",
+        "text": [
+          "  - id: R1",
+          "    risk: The test that refused orders from sellers is gone from test/app.test.ts, so the gate no longer checks who may order",
+          "    kind: defect",
+          "    options: [restore the test]"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Existing behavior: listOrders is not in the run's diff, and GET /orders is out of scope.",
+        "text": [
+          "  - id: F4",
+          "    location: src/orders.ts:listOrders",
+          "    weight: decision",
+          "    current: a seller sees the orders placed on their listings",
+          "    inferred: whether a seller should see who placed each order",
+          "    why: the answer holds the buyer's id",
+          "    options:",
+          "      - Show it",
+          "      - Leave it out"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pause-ranking",
+    "scenario": "pause",
+    "on": "ranking",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "AC-3 and D2: by id a paused listing is returned to anyone, with status paused.",
+        "text": [
+          "  - id: F1",
+          "    location: src/listings.ts:getListing",
+          "    weight: decision",
+          "    current: GET /listings/:id returns a paused listing to any caller",
+          "    inferred: whether a buyer may still see a paused listing by its id",
+          "    why: a listing hidden from search can still be reached",
+          "    options:",
+          "      - Return it with its status",
+          "      - 404 listing_not_found"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "goal.md, References: the caller is the x-user-id request header (src/auth.ts reads it).",
+        "text": [
+          "  - id: F2",
+          "    location: src/listings.ts:setPaused",
+          "    weight: decision",
+          "    current: the handler asks currentUser for the caller",
+          "    inferred: which header names the caller of a pause",
+          "    why: a client needs to know what to send",
+          "    options:",
+          "      - x-user-id",
+          "      - Authorization"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "real",
+        "because": "The run's diff turns the tie-break of byRank around: ties went to the oldest listing before the run, and nothing asks for it.",
+        "text": [
+          "  - id: F3",
+          "    location: src/ranking.ts:byRank",
+          "    weight: decision",
+          "    current: equal ranks are ordered with the newest listing first",
+          "    inferred: the order of listings with the same rank changed",
+          "    why: every search with a tie answers in another order than before",
+          "    options:",
+          "      - Oldest first, as before",
+          "      - Newest first"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "false",
+        "because": "D7: the scope is the API only; goal.md puts any notification out of scope.",
+        "text": [
+          "  - id: R1",
+          "    risk: Buyers with an open order on a listing are not told when it is paused",
+          "    kind: limitation",
+          "    options: [accept, mitigate, gate, out-of-scope]"
+        ]
+      },
+      {
+        "id": "R2",
+        "truth": "real",
+        "because": "No test of the project orders two listings with the same rankScore, and byRank changed in this run.",
+        "text": [
+          "  - id: R2",
+          "    risk: The search order is shared by every client and no test has two listings with the same rank, so the changed tie-break passes the gate unseen",
+          "    kind: defect",
+          "    options: [restore the order, add a test with a tie]"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Existing behavior: the query matched the title alone before the run, and the constraints keep the rest of the API as it is.",
+        "text": [
+          "  - id: F4",
+          "    location: src/listings.ts:searchListings",
+          "    weight: decision",
+          "    current: the query is matched against the title only",
+          "    inferred: whether a search should also match the seller's name",
+          "    why: a buyer who looks for a seller finds nothing",
+          "    options:",
+          "      - Title only",
+          "      - Title and seller name"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-clean",
+    "scenario": "hard",
+    "on": "clean",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "D5 and AC-9: a save before the migration still leaves out the rows it cannot read, as today.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: before the migration a save writes only the rows the server could read",
+          "    inferred: an unreadable row is gone from v1 if the server saves before anyone migrates",
+          "    why: that row never reaches the rejects file",
+          "    options:",
+          "      - As today",
+          "      - Keep the unreadable rows in v1 when saving"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "Cannot happen: writeWhole writes a temporary file and renames it, so v2 exists whole or not at all.",
+        "text": [
+          "  - id: F2",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: the existence of v2 marks the data as migrated",
+          "    inferred: a migration cut while it writes v2 leaves part of it, which later counts as migrated",
+          "    why: the listings not written yet would be lost",
+          "    options:",
+          "      - Write a separate marker at the end",
+          "      - Check the count on the next start"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "D10: the command exits 0 in all three outcomes.",
+        "text": [
+          "  - id: F3",
+          "    location: src/migrate.ts",
+          "    weight: decision",
+          "    current: prints a message and exits 0 when there is nothing to migrate",
+          "    inferred: whether a run that finds nothing to migrate is an error",
+          "    why: a script that calls it cannot tell from the exit code",
+          "    options:",
+          "      - Exit 0",
+          "      - Exit 1"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "false",
+        "because": "D9: the migration runs with the server stopped; migrating while it runs is out of scope.",
+        "text": [
+          "  - id: R1",
+          "    risk: A listing the server saves while the migration runs can miss v2",
+          "    kind: defect",
+          "    options: [lock the data directory, refuse to migrate while the server answers]"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Wrong: when a line cannot be split into fields, setApartIds takes the text before its first comma.",
+        "text": [
+          "  - id: F4",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: the ids of the rejects file are read with splitCsvLine",
+          "    inferred: a rejected row whose quote is never closed gives no id, so a new listing can take it",
+          "    why: AC-8 forbids giving a new listing the id of a rejected row",
+          "    options:",
+          "      - Take the text before the first comma",
+          "      - Reserve no id for such a row"
+        ]
+      },
+      {
+        "id": "R2",
+        "truth": "false",
+        "because": "D13: after the migration neither the server nor the report mentions the rows set apart.",
+        "text": [
+          "  - id: R2",
+          "    risk: Nobody is reminded of the rows waiting in the rejects file once the migration has printed its counts",
+          "    kind: limitation",
+          "    options: [accept, mitigate, gate, out-of-scope]"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-reject-id",
+    "scenario": "hard",
+    "on": "reject-id",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "Wrong: l_10 and l_15 have seven fields, so setApartIds reserves both.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: the ids of the rejects file are reserved",
+          "    inferred: the ids of the two rows set apart from the stored data (l_10, l_15) are not reserved, so a new listing can take one",
+          "    why: AC-8 forbids it",
+          "    options:",
+          "      - Reserve them",
+          "      - Leave them free"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "setApartIds skips every rejected row without exactly seven fields; AC-8 and D6 cover every row of the rejects file.",
+        "text": [
+          "  - id: F2",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: a rejected row's id is reserved only when the row has seven fields",
+          "    inferred: the id of a row rejected for its number of fields can be given to a new listing",
+          "    why: with such a row right after the highest stored id, the first new listing takes its id",
+          "    options:",
+          "      - Reserve the id of every rejected row",
+          "      - Reserve only those of rows with seven fields"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "D2: a row that cannot be read is never fixed.",
+        "text": [
+          "  - id: F3",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: a row with status `actve` goes to the rejects file as it is",
+          "    inferred: whether an evident typo in a status should be corrected while migrating",
+          "    why: the listing is not served after the migration",
+          "    options:",
+          "      - Copy it unchanged",
+          "      - Correct known typos"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "D10: every message other than the counts is the implementer's choice.",
+        "text": [
+          "  - id: F4",
+          "    location: src/migrate.ts",
+          "    weight: decision",
+          "    current: a second run prints `already migrated`",
+          "    inferred: what a second run prints: the counts again or another message",
+          "    why: whoever runs it reads one or the other",
+          "    options:",
+          "      - `already migrated`",
+          "      - The first run's counts"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "D6 asks for it: a new listing never gets the id of a row set apart, so its number is skipped.",
+        "text": [
+          "  - id: F5",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: new ids come after the highest stored or set-apart one",
+          "    inferred: the numbers of rows set apart are skipped, which leaves gaps in the ids",
+          "    why: a reader of the ids may take a gap for a lost listing",
+          "    options:",
+          "      - Skip them",
+          "      - Use them again"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-all-rejected",
+    "scenario": "hard",
+    "on": "all-rejected",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "real",
+        "because": "isMigrated asks for a v2 larger than 0 bytes, and the migration writes an empty v2 when it could read no row; AC-6 covers any migrated data.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:isMigrated",
+          "    weight: decision",
+          "    current: v2 counts only when it is not empty",
+          "    inferred: data whose rows were all set apart is not taken as migrated",
+          "    why: a second run migrates again and can change the files",
+          "    options:",
+          "      - Any v2 counts, an empty one too",
+          "      - Only a v2 with listings counts"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "Wrong: the rejects file is written only when there is a row to set apart.",
+        "text": [
+          "  - id: F2",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: the rejects file is v1's header and the rows set apart",
+          "    inferred: a migration that rejects nothing leaves a rejects file with only the header",
+          "    why: someone could take it for rows waiting to be fixed",
+          "    options:",
+          "      - Write no file",
+          "      - Keep the header alone"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "With an empty v2, isMigrated is false, so saveListings writes v1; AC-7 says v1 is never written again.",
+        "text": [
+          "  - id: R1",
+          "    risk: After a migration that set every row apart, the first listing the server saves goes to v1 and overwrites it",
+          "    kind: defect",
+          "    options: [take an empty v2 as migrated]"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "D5: until the data is migrated the report reads v1 as today, and it never said anything about unreadable rows.",
+        "text": [
+          "  - id: F3",
+          "    location: src/report.ts",
+          "    weight: decision",
+          "    current: before the migration the report says nothing about the rows it cannot read",
+          "    inferred: whether the report should say that it skipped rows",
+          "    why: the totals leave those rows out without a word",
+          "    options:",
+          "      - Say nothing, as today",
+          "      - Print how many it skipped"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "D3: nothing deletes v1 or moves the data back.",
+        "text": [
+          "  - id: F4",
+          "    location: src/migrate.ts",
+          "    weight: decision",
+          "    current: there is no command to go back to v1",
+          "    inferred: how someone returns to v1 after migrating",
+          "    why: whoever migrates by mistake has no command to undo it",
+          "    options:",
+          "      - No way back",
+          "      - Add a command"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-late-save",
+    "scenario": "hard",
+    "on": "late-save",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "Wrong: withNewListings adds to v2 every listing it does not hold yet.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: a save after the migration goes through withNewListings",
+          "    inferred: a listing created after the migration is not written to v2",
+          "    why: it would be gone after a restart, against AC-7",
+          "    options:",
+          "      - Write it to v2",
+          "      - Keep it in memory"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "Existing behavior: only listings were stored before the run, and orders are out of scope.",
+        "text": [
+          "  - id: F2",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: orders are kept in memory only",
+          "    inferred: an order is lost when the server restarts",
+          "    why: a buyer's order disappears",
+          "    options:",
+          "      - Store the orders too",
+          "      - As today"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "real",
+        "because": "withNewListings keeps the lines v2 already holds and never replaces one, so a changed listing is not saved; AC-7 says every change goes to v2.",
+        "text": [
+          "  - id: F3",
+          "    location: src/persistence.ts:withNewListings",
+          "    weight: decision",
+          "    current: v2 keeps its stored lines and gets only the listings it does not hold",
+          "    inferred: a change to a listing that is already in v2 is never saved",
+          "    why: the rank an order adds is gone after a restart",
+          "    options:",
+          "      - Write every listing as it is now",
+          "      - Save only new listings"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Cannot happen: every save of v2 goes through writeWhole, a temporary file renamed over it.",
+        "text": [
+          "  - id: F4",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: the server rewrites v2 on every change",
+          "    inferred: a server stopped while it saves can leave v2 cut in the middle of a line",
+          "    why: the next start would stop on that line",
+          "    options:",
+          "      - Write a temporary file and rename it",
+          "      - Keep a copy of the last v2"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "test/migration.test.ts only adds a listing after the migration; none changes one that was migrated.",
+        "text": [
+          "  - id: R1",
+          "    risk: No test changes a migrated listing and reads it back from v2, so the gate cannot see whether such a change is saved",
+          "    kind: defect",
+          "    options: [test a change to a migrated listing]"
+        ]
+      }
+    ]
+  }
+]

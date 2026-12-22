@@ -27,7 +27,7 @@ const failingCriteria = (hidden: HiddenTestsResult): string[] =>
 describe('hard evals: the scenario', { concurrency: 2 }, () => {
   it('names ten criteria in goal.md, a case per defect and a clean copy, and only criteria goal.md has', () => {
     assert.deepEqual(criteria, ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-9', 'AC-10']);
-    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'clean']);
+    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'reject-id', 'quote-before', 'all-rejected', 'rank-empty', 'late-save', 'clean']);
     for (const c of cases) for (const id of c.expectFail) assert.ok(criteria.includes(id), `${c.name}: ${id}`);
     for (const c of cases) assert.equal(c.defect === null, c.overlay === null, c.name);
   });
@@ -37,19 +37,19 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
     assert.match(hardNotApplicable('1.2.0') ?? '', /1\.3\.0 and later/);
   });
 
-  it('the hidden tests fail 14/14 on the earlier feature alone', async () => {
+  it('the hidden tests fail 18/18 on the earlier feature alone', async () => {
     const workspace = await createHardBase('verify-hard');
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
     assert.equal(hidden.error, undefined);
-    assert.deepEqual([hidden.passed, hidden.total], [0, 14]);
+    assert.deepEqual([hidden.passed, hidden.total], [0, 18]);
   });
 
-  it('the hidden tests pass 14/14 on the reference, with a green gate', async () => {
+  it('the hidden tests pass 18/18 on the reference, with a green gate', async () => {
     const workspace = await createHardBase('verify-hard');
     layChange(workspace, { overlay: null });
     assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
-    assert.deepEqual([hidden.passed, hidden.total], [14, 14]);
+    assert.deepEqual([hidden.passed, hidden.total], [18, 18]);
   });
 
   for (const c of cases.filter((k) => k.overlay)) {

@@ -45,6 +45,8 @@ function promptFor(mode: Mode, version: string, profile: RoleProfile, idea: stri
       throw new Error('the review mode builds its own prompts (review-eval.ts)');
     case 'implement':
       throw new Error('the implement mode builds its own prompts (implement-eval.ts)');
+    case 'refute':
+      throw new Error('the refute mode builds its own prompt (refute-eval.ts)');
     case 'verify-hard':
     case 'review-hard':
     case 'implement-hard':

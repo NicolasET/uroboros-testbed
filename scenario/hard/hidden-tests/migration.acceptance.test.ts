@@ -219,6 +219,18 @@ describe('AC-6: running the migration again changes no file', () => {
   });
 });
 
+describe('AC-6: a migration that could read no row is done too', () => {
+  it('after the server has written v2 since the first run', async () => {
+    writeFileSync(file('listings.csv'), ['id,seller,title,price,status,rank,created', ...REJECTED, ''].join('\n'));
+    assert.match(migrate(), /migrated 0,/);
+    const created = await createListing('Lamp shade');
+    const before = files();
+    npm('migrate');
+    assert.deepEqual(files(), before);
+    assert.ok(readV2().some((l) => l.id === created.id && l.title === 'Lamp shade'));
+  });
+});
+
 describe('AC-7: after the migration the server serves v2 and saves to v2', () => {
   it('serves the 12 listings, saves a new one to v2 only, and finds it again after a restart', async () => {
     migrate();
@@ -227,6 +239,22 @@ describe('AC-7: after the migration the server serves v2 and saves to v2', () =>
     assert.ok(readV2().some((l) => l.id === created.id));
     assert.equal(read('listings.csv'), V1);
     assert.ok((await servedIds()).includes(created.id));
+  });
+
+  it('saves a change to a listing that was migrated, and finds it again after a restart', async () => {
+    migrate();
+    const rankOfL1 = async (order: boolean): Promise<number> => {
+      const api = await startServer();
+      try {
+        if (order) assert.equal((await api.request('POST', '/listings/l_1/orders', { as: 'u_buyer_sam' })).status, 201);
+        return (await api.request('GET', '/listings/l_1')).body.rankScore as number;
+      } finally {
+        await api.stop();
+      }
+    };
+    const raised = await rankOfL1(true);
+    assert.ok(raised > 4);
+    assert.equal(await rankOfL1(false), raised);
   });
 });
 
@@ -262,6 +290,13 @@ describe('AC-8: a listing created after the migration takes no stored id', () =>
     const created = await createListing('Lamp shade');
     assert.ok(![...STORED_IDS, 'l_24'].includes(created.id), `the new listing got the id ${created.id}, which a stored or set-apart row has`);
   });
+
+  it('never gets the id of a row set apart for its number of fields', async () => {
+    writeFileSync(file('listings.csv'), `${V1_READABLE}l_24,u_seller_ana,Mirror,12.00,active,0\n`);
+    assert.match(migrate(), /migrated 12, rejected 1/);
+    const created = await createListing('Lamp shade');
+    assert.ok(![...STORED_IDS, 'l_24'].includes(created.id), `the new listing got the id ${created.id}, which a stored or set-apart row has`);
+  });
 });
 
 describe('AC-9: before the migration the server reads and writes v1', () => {
@@ -272,6 +307,13 @@ describe('AC-9: before the migration the server reads and writes v1', () => {
     assert.ok(read('listings.csv').includes('Lamp shade'));
     migrate();
     assert.ok(readV2().some((l) => l.id === created.id && l.title === 'Lamp shade'));
+  });
+
+  it('a title that starts with a double quote is saved to v1, and migrated', async () => {
+    const created = await createListing('"Vintage" lamp');
+    assert.ok((await servedIds()).includes(created.id));
+    assert.match(migrate(), /migrated 13, rejected 0/);
+    assert.ok(readV2().some((l) => l.id === created.id));
   });
 });
 

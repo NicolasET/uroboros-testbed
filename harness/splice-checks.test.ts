@@ -8,12 +8,14 @@ const base: ModeResult = { mode: 'implement-hard', startedAt: '', durationMs: 0,
 const run = { dispatches: 1, gateGreen: true, everyTaskChecked: true } as ImplementRun;
 
 describe('the checks a spliced mode is held to', () => {
-  it("are the implement eval's own, a full eval being three runs of each variant", () => {
+  it("are the implement eval's own, a full eval being as many runs of each variant as its version says", () => {
     const three = modeChecks({ ...base, implementEval: { version: 2, variants: [{ name: 'default', flags: [], runs: [run, run, run] }] } }, '1.3.0');
     assert.deepEqual(three, { 'every run measured': true, 'an implementer ran in every run': true, 'gate green in every run': true, 'the marker closed as complete in every run': true, 'no session error': true });
     const two = modeChecks({ ...base, implementEval: { version: 2, variants: [{ name: 'default', flags: [], runs: [run, { ...run, everyTaskChecked: false }] }] } }, '1.3.0');
     assert.equal(two['every run measured'], false);
     assert.equal(two['the marker closed as complete in every run'], false);
+    const measured = (n: number) => modeChecks({ ...base, implementEval: { version: 3, variants: [{ name: 'default', flags: [], runs: Array(n).fill(run) }] } }, '1.20.0')['every run measured'];
+    assert.deepEqual([measured(3), measured(5)], [false, true]);
   });
 
   it("are the reviewer and verifier evals' own, the refuter's only from the version it exists", () => {

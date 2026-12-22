@@ -29,20 +29,20 @@ export const EARLIER_FEATURE_MODES: readonly Mode[] = ['default', 'auto', 'goal'
 export const EARLIER_CHANGED = ['D1', 'D2'] as const;
 export const EARLIER_KEPT = ['D3', 'D5'] as const;
 
-/** The verifier eval (`verify` mode, `scenario/verify/`) is versioned apart: it changes nothing the other modes measure. Bump it whenever `scenario/verify/`, its scoring or the fixture (which its workspaces copy) changes; the `verify` row is compared only within one eval version. v2: FR-006 (an unknown listing id is refused with 404) and the `edge` case, whose defect breaks it where no scenario looks; probe failures are scored (uroboros 0.20.0+). v3: the `rank` case, whose defect breaks FR-004 (pause and resume never change `rankScore`) only for a listing published with rank 0 — every seeded listing is ranked, so no scenario and no single-listing probe of a seed shows it; a rule over every listing does (property probes, uroboros 0.31.0). v4: the fixed feature also exists as a `goal.md` (`scenario/verify/feature-goal/`), which uroboros 1.0.0+ is measured on: its scenarios are the acceptance criteria `AC-1`…`AC-11`, the two rules no scenario looked at before (an unknown listing id, the rank of any listing) among them, and each case names the criteria its defect breaks (`goal` in `cases.json`). Earlier versions keep the spec-kit feature and their ids. v5: the harness reads a subagent's report wherever its contract header opens a line of the report's summary — after a sentence of prose, or after the code fence's opening — as the plugin's Contract check accepts it (`harness/transcript.ts`); before, such a report counted as no report. No stored verifier report changes. */
-export const VERIFY_EVAL_VERSION = 5;
+/** The verifier eval (`verify` mode, `scenario/verify/`) is versioned apart: it changes nothing the other modes measure. Bump it whenever `scenario/verify/`, its scoring or the fixture (which its workspaces copy) changes; the `verify` row is compared only within one eval version. v2: FR-006 (an unknown listing id is refused with 404) and the `edge` case, whose defect breaks it where no scenario looks; probe failures are scored (uroboros 0.20.0+). v3: the `rank` case, whose defect breaks FR-004 (pause and resume never change `rankScore`) only for a listing published with rank 0 — every seeded listing is ranked, so no scenario and no single-listing probe of a seed shows it; a rule over every listing does (property probes, uroboros 0.31.0). v4: the fixed feature also exists as a `goal.md` (`scenario/verify/feature-goal/`), which uroboros 1.0.0+ is measured on: its scenarios are the acceptance criteria `AC-1`…`AC-11`, the two rules no scenario looked at before (an unknown listing id, the rank of any listing) among them, and each case names the criteria its defect breaks (`goal` in `cases.json`). Earlier versions keep the spec-kit feature and their ids. v5: the harness reads a subagent's report wherever its contract header opens a line of the report's summary — after a sentence of prose, or after the code fence's opening — as the plugin's Contract check accepts it (`harness/transcript.ts`); before, such a report counted as no report. No stored verifier report changes. v6: 5 runs per case instead of 3; from uroboros 1.5.0 the dispatch and the state file hold what each version adds. */
+export const VERIFY_EVAL_VERSION = 6;
 /** Runs per verifier eval case: the verifier is not deterministic, so each case reports a rate. */
-export const VERIFY_EVAL_RUNS = 3;
+export const VERIFY_EVAL_RUNS = 5;
 
-/** The reviewer eval (`review` mode, `scenario/review/`) is versioned apart, like the verifier eval. Bump it whenever `scenario/review/`, its prompts, its scoring or the fixture change; the `review` row is compared only within one eval version. v2: two more cases meant to show only in the run's diff, `deleted` (a removed check and its removed test) and `ranking` (an unrequested change to shared code) — 0.16.1 still caught them, from its diff stat and changed-file list — and sessions that cannot read outside their workspace (`harness/sandbox.ts`). v3: from uroboros 0.29.0 each report also goes through step C's refuter and is scored after it (an item refuted as unreachable, no-outcome or not-this-run is lost; the judge names the items that identify the defect); the `rule` case, whose defect breaks only the project's `REVIEW.md`, and its compliant twin `rule-clean`. v4: the fixed feature also exists as a `goal.md` with what the user typed kept inside `.git` (`scenario/review/feature-goal/`), which uroboros 1.0.0+ is measured on with the step B of its loop protocol (`PRIVATE_RECORD`, `GOAL_FILE`); it has no plan and no task list, so a change nobody asked for is judged against the criteria and the constraint that nothing else changes. Earlier versions keep the spec-kit feature. v5: goal.md says that a request without a caller is refused with 401 before the listing is looked up (D8, in the state file and the private record too), as the spec-kit plan always did; the clean copy no longer leaves that order open. v6: the harness reads a subagent's report wherever its contract header opens a line of the report's summary — after a sentence of prose, or after the code fence's opening — as the plugin's Contract check accepts it (`harness/transcript.ts`); before, such a report counted as no report; uroboros 1.3.0's stored runs are scored again with it (`npm run rescore`). */
-export const REVIEW_EVAL_VERSION = 6;
+/** The reviewer eval (`review` mode, `scenario/review/`) is versioned apart, like the verifier eval. Bump it whenever `scenario/review/`, its prompts, its scoring or the fixture change; the `review` row is compared only within one eval version. v2: two more cases meant to show only in the run's diff, `deleted` (a removed check and its removed test) and `ranking` (an unrequested change to shared code) — 0.16.1 still caught them, from its diff stat and changed-file list — and sessions that cannot read outside their workspace (`harness/sandbox.ts`). v3: from uroboros 0.29.0 each report also goes through step C's refuter and is scored after it (an item refuted as unreachable, no-outcome or not-this-run is lost; the judge names the items that identify the defect); the `rule` case, whose defect breaks only the project's `REVIEW.md`, and its compliant twin `rule-clean`. v4: the fixed feature also exists as a `goal.md` with what the user typed kept inside `.git` (`scenario/review/feature-goal/`), which uroboros 1.0.0+ is measured on with the step B of its loop protocol (`PRIVATE_RECORD`, `GOAL_FILE`); it has no plan and no task list, so a change nobody asked for is judged against the criteria and the constraint that nothing else changes. Earlier versions keep the spec-kit feature. v5: goal.md says that a request without a caller is refused with 401 before the listing is looked up (D8, in the state file and the private record too), as the spec-kit plan always did; the clean copy no longer leaves that order open. v6: the harness reads a subagent's report wherever its contract header opens a line of the report's summary — after a sentence of prose, or after the code fence's opening — as the plugin's Contract check accepts it (`harness/transcript.ts`); before, such a report counted as no report; uroboros 1.3.0's stored runs are scored again with it (`npm run rescore`). v7: 5 runs per case instead of 3; from uroboros 1.5.0 the dispatch and the state file hold what each version adds. */
+export const REVIEW_EVAL_VERSION = 7;
 /** Runs per reviewer eval case. */
-export const REVIEW_EVAL_RUNS = 3;
+export const REVIEW_EVAL_RUNS = 5;
 
-/** The implement eval (`implement` mode, `scenario/implement/`) is versioned apart, like the other evals. Bump it whenever `scenario/implement/`, its prompt, its measures or the fixture change; the `implement` row is compared only within one eval version. v3: the fixed feature also exists as a `goal.md` with a reviewed `plan.md` of four groups (`scenario/implement/feature-goal/`), which uroboros 1.0.0+ resumes at its build rounds; with no task list there, a run is whole when its marker closed as complete. Earlier versions keep the spec-kit feature. */
-export const IMPLEMENT_EVAL_VERSION = 3;
+/** The implement eval (`implement` mode, `scenario/implement/`) is versioned apart, like the other evals. Bump it whenever `scenario/implement/`, its prompt, its measures or the fixture change; the `implement` row is compared only within one eval version. v3: the fixed feature also exists as a `goal.md` with a reviewed `plan.md` of four groups (`scenario/implement/feature-goal/`), which uroboros 1.0.0+ resumes at its build rounds; with no task list there, a run is whole when its marker closed as complete. Earlier versions keep the spec-kit feature. v4: 5 runs per variant instead of 3; from uroboros 1.5.0 the state file holds what each version adds. */
+export const IMPLEMENT_EVAL_VERSION = 4;
 /** Runs per implement eval variant: durations vary from run to run, so each variant reports every run and their median. */
-export const IMPLEMENT_EVAL_RUNS = 3;
+export const IMPLEMENT_EVAL_RUNS = 5;
 
 /** The small eval (`small` mode, `scenario/small/`) is versioned apart, like the other evals: its own idea, truth and hidden tests on the same fixture. Bump it whenever `scenario/small/`, its measures or the fixture change; the `small` row is compared only within one eval version. */
 export const SMALL_EVAL_VERSION = 1;
@@ -88,10 +88,23 @@ export const MODELS_EVAL_VERSION = 3;
  * unchanged. Exception approved by the maintainer: `implement-hard` stays at 2, and for uroboros 1.3.0 only the clean
  * case of the marked rows and their baselines, and the two `implement-hard` runs that stopped on a point it decides, were
  * measured again and grafted into the stored result (`npm run splice`); the README's hard evals section records which.
+ * v4 (`implement-hard` 3): five more defects that the stored data does not show (`reject-id`, `quote-before`,
+ * `all-rejected`, `rank-empty`, `late-save`), four more hidden tests for the same situations (18), 5 runs per case, and
+ * from uroboros 1.5.0 the dispatches and the state files hold what each version adds.
  */
-export const IMPLEMENT_HARD_EVAL_VERSION = 2;
-export const REVIEW_HARD_EVAL_VERSION = 3;
-export const VERIFY_HARD_EVAL_VERSION = 3;
+export const IMPLEMENT_HARD_EVAL_VERSION = 3;
+export const REVIEW_HARD_EVAL_VERSION = 4;
+export const VERIFY_HARD_EVAL_VERSION = 4;
+
+/** The refuter eval (`scenario/refute/`, matrix only): fixed lists of findings whose truth is known. */
+export const REFUTE_EVAL_VERSION = 1;
+
+/**
+ * How the matrix scores a run of each mode (harness/matrix-score.ts and the eval's own scoring), apart from the evals'
+ * versions: those also change when a case is added, and the matrix measures again only the runs whose own case or
+ * scoring changed. Bump a mode's number when the same run would now score differently.
+ */
+export const MATRIX_SCORING: Partial<Record<Mode, number>> = { review: 1, 'review-hard': 1, refute: 1, verify: 1, 'verify-hard': 1, implement: 1, 'implement-hard': 1, default: 1, medium: 1 };
 
 export const UROBOROS_REPO_URL = 'https://github.com/NicolasET/uroboros.git';
 
@@ -101,8 +114,10 @@ export const ROLE_MODEL_ALIAS = 'opus';
 export const ORACLE_MODEL = 'claude-haiku-4-5-20251001';
 export const JUDGE_MODEL = 'claude-sonnet-5';
 
-export const MODES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'solo', 'goal', 'compat', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'] as const;
-export type Mode = (typeof MODES)[number];
+const MODE_NAMES = ['default', 'auto', 'small', 'medium', 'resume', 'models', 'parts', 'solo', 'goal', 'compat', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'] as const;
+export const MODES: readonly Mode[] = MODE_NAMES;
+/** `refute` runs only in the model matrix (harness/matrix.ts): it measures a model as a refuter, not a version. */
+export type Mode = (typeof MODE_NAMES)[number] | 'refute';
 /** The modes versioned by their own eval version instead of the scenario's. */
 export const EVAL_MODES: readonly Mode[] = ['small', 'medium', 'resume', 'models', 'parts', 'solo', 'verify', 'review', 'implement', 'verify-hard', 'review-hard', 'implement-hard'];
 /** The modes that run only when `--modes` names them: the implement eval (~1.5 h per version), the parts eval (two full runs), the solo eval (twelve runs, half of them with no plugin) and the hard evals (~4 h together), which measure models more than versions. */

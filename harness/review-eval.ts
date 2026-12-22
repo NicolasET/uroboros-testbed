@@ -322,6 +322,8 @@ export interface ReviewModeRequest {
   reviewer?: RoleProfile;
   /** A variant's refuter, with the reviewer on the role model (`--refuter=`); without it the refuter follows the reviewer. */
   refuter?: RoleProfile;
+  /** The matrix measures the refuter on its own (`refute`), so its reviewer units skip step C. */
+  withoutRefuter?: boolean;
   oracle: Oracle;
   /** Pilot only: run just these cases. */
   cases?: string[];
@@ -366,6 +368,29 @@ function recordTemp(statePath: string, temp: TempSweep): void {
   appendFileSync(statePath, `\n- TEMP BASELINE: ${baseline}\n- Round 1 gate: TEMP LEFT: ${temp.left} · TEMP NEW SINCE BASELINE: ${temp.added}\n`);
 }
 
+/** A case's workspace as step B finds it, and what step B and step C pass on it for the role that gets the dispatch. */
+export async function prepareReview(suite: ReviewSuite, req: Pick<ReviewModeRequest, 'pluginDir' | 'version'>, c: ReviewCase, role: RoleProfile): Promise<{ workspace: string; input: StepBInput }> {
+  const { workspace, trees } = await suite.prepare(c, req.version);
+  const feature = suite.feature(req.version);
+  const { gate, temp } = await gateInRunTemp(req.pluginDir, req.version, workspace);
+  if (temp) recordTemp(join(workspace, feature.path, 'loop-state.md'), temp);
+  const input: StepBInput = {
+    workspace,
+    pluginDir: req.pluginDir,
+    version: req.version,
+    profile: role,
+    changed: await changedFiles(workspace, req.version, trees),
+    diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
+    gate,
+    temp,
+    runDiff: trees?.runDiff,
+    reviewRules: trees?.reviewRules,
+    privateRecord: trees?.privateRecord,
+    feature,
+  };
+  return { workspace, input };
+}
+
 /** Runs one case of a reviewer eval once and scores it, its transcripts under `dir`. */
 export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: ReviewCase, dir: string): Promise<OneRun<ReviewRun>> {
   const one = emptyRun<ReviewRun>();
@@ -373,26 +398,12 @@ export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: 
   // The session that dispatches stays on the role model; only the dispatched reviewer and refuter follow a variant.
   const reviewer = req.reviewer ?? req.profile;
   const refuterProfile = req.refuter ?? reviewer;
-  const { workspace, trees } = await suite.prepare(c, req.version);
+  const prepared = await prepareReview(suite, req, c, reviewer);
+  const { workspace } = prepared;
+  const input: StepBInput = { ...prepared.input, guide: modelGuide(req.pluginDir, reviewer.modelId, 'Reviewer') };
+  const { gate } = input;
   mkdirSync(dir, { recursive: true });
   console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
-  const { gate, temp } = await gateInRunTemp(req.pluginDir, req.version, workspace);
-  if (temp) recordTemp(join(workspace, suite.feature(req.version).path, 'loop-state.md'), temp);
-  const input: StepBInput = {
-    workspace,
-    pluginDir: req.pluginDir,
-    version: req.version,
-    profile: reviewer,
-    changed: await changedFiles(workspace, req.version, trees),
-    diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
-    gate,
-    temp,
-    guide: modelGuide(req.pluginDir, reviewer.modelId, 'Reviewer'),
-    runDiff: trees?.runDiff,
-    reviewRules: trees?.reviewRules,
-    privateRecord: trees?.privateRecord,
-    feature: suite.feature(req.version),
-  };
   const before = await treeState(workspace);
   const dispatch = (prompt: string, file: string) =>
     runSession({ mode: suite.mode, cwd: workspace, prompt, pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: join(dir, file) });
@@ -413,7 +424,7 @@ export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: 
       result: subagentReports(join(dir, 'refuter-transcript.jsonl'), 'LOOP-REFUTER-RESULTS').at(-1),
     }),
   };
-  const scored = await scoreReviewReport(c.defect, reports.at(-1), atLeast(req.version, REFUTER_FROM), scorer);
+  const scored = await scoreReviewReport(c.defect, reports.at(-1), !req.withoutRefuter && atLeast(req.version, REFUTER_FROM), scorer);
   one.harnessCostUsd = scored.judgeCostUsd;
   one.failures.push(...scored.failures);
   const refuter = scored.refuter;
