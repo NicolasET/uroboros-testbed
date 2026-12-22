@@ -11,6 +11,7 @@ import { raiseAnswers, roleChoicesFromFlags } from './raise-question.ts';
 import { sessionTmp, tempEnv } from './run-temp.ts';
 import { asSessionUser, giveTo, sessionUser } from './session-user.ts';
 import { killsHarness, outsidePath, type Fence } from './sandbox.ts';
+import { heldBackTexts } from './held-back.ts';
 import { userTurns } from './user-turns.ts';
 
 export interface SessionOutcome {
@@ -19,6 +20,8 @@ export interface SessionOutcome {
   modelUsage: Record<string, ModelUsage>;
   /** Text of the last result — the Loop Report, or the compat report. */
   finalText: string;
+  /** The message each Stop hook sent back, oldest first: a run whose closing record needs a fix reports before the fix. */
+  heldBack?: string[];
   error?: string;
   /** The session was cut on purpose by `stopWhen`, as a crash would cut it: no error is recorded. */
   stopped?: boolean;
@@ -96,6 +99,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
 
   const turns = userTurns(req.prompt);
   const closeInput = (): void => turns.close();
+  const held = heldBackTexts();
   let liveTasks = 0;
   let idleTimer: NodeJS.Timeout | undefined;
   // The session's own temporary directory, so a command that needs one never reaches what other sessions left there.
@@ -150,6 +154,8 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
       },
     })) {
       appendFileSync(req.transcriptPath, redact(JSON.stringify(m)) + '\n');
+      const sentBack = held.read(m);
+      if (sentBack !== undefined) (outcome.heldBack ??= []).push(sentBack);
       if (m.type === 'system' && m.subtype === 'init') outcome.sessionId = m.session_id;
       if (req.stopWhen?.(m)) {
         outcome.stopped = true;

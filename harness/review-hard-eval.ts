@@ -4,7 +4,7 @@
 import { join } from 'node:path';
 import { REVIEW_HARD_EVAL_VERSION } from './config.ts';
 import { execOrThrow } from './exec.ts';
-import { copyHardFeature, createHardBase, hardFeature, hardNotApplicable, HARD_TEST_FILE, layChange, readHardCases, writeHardPrivateRecord } from './hard-scenario.ts';
+import { copyHardFeature, createHardBase, hardFeature, hardNotApplicable, HARD_TEST_FILE, layChange, readHardCases, writeHardPrivateRecord, type HardCase } from './hard-scenario.ts';
 import type { ModeResult } from './results.ts';
 import { recordJudging, recordRound, runReviewerEval, type ReviewCase, type ReviewModeRequest, type ReviewSuite, type RunTrees } from './review-eval.ts';
 import { snapshot, writeRunDiff } from './snapshot.ts';
@@ -32,11 +32,13 @@ export async function prepareReviewHard(c: ReviewCase, version: string): Promise
   return { workspace, trees: { base, round, runDiff, privateRecord } };
 }
 
+export const asReviewCase = ({ name, overlay, defect }: HardCase): ReviewCase => ({ name, overlay, defect });
+
 export const HARD_REVIEW: ReviewSuite = {
   mode: 'review-hard',
   evalVersion: REVIEW_HARD_EVAL_VERSION,
   notApplicable: hardNotApplicable,
-  cases: () => readHardCases().map(({ name, overlay, defect }) => ({ name, overlay, defect })),
+  cases: () => readHardCases('review').map(asReviewCase),
   prepare: prepareReviewHard,
   feature: () => hardFeature('review'),
 };

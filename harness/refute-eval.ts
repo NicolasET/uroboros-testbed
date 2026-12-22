@@ -3,14 +3,15 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { SCENARIO_DIR } from './config.ts';
+import { readHardCases } from './hard-scenario.ts';
 import { modelGuide } from './model-guide.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { emptyRun, type OneRun } from './one-run.ts';
 import type { Oracle } from './oracle.ts';
 import { asReviewItem, scoreRefuter, type RefuteItem, type RefuteRun } from './refute-scoring.ts';
 import { usageLimitError } from './results.ts';
-import { PAUSE_REVIEW, prepareReview, refuterPrompt, type ReviewSuite } from './review-eval.ts';
-import { HARD_REVIEW } from './review-hard-eval.ts';
+import { PAUSE_REVIEW, prepareReview, refuterPrompt, type ReviewCase, type ReviewSuite } from './review-eval.ts';
+import { asReviewCase, HARD_REVIEW } from './review-hard-eval.ts';
 import { runSession } from './session.ts';
 import { subagentReports } from './transcript.ts';
 import { treeState } from './tree-state.ts';
@@ -27,6 +28,9 @@ export const readRefuteLists = (): RefuteList[] => JSON.parse(readFileSync(join(
 
 export const suiteOf = (list: RefuteList): ReviewSuite => (list.scenario === 'hard' ? HARD_REVIEW : PAUSE_REVIEW);
 
+/** The products a list can be about: every hard case, also one only the verifier eval measures. */
+export const casesOf = (list: RefuteList): ReviewCase[] => (list.scenario === 'hard' ? readHardCases().map(asReviewCase) : PAUSE_REVIEW.cases());
+
 export interface RefuteRequest {
   pluginDir: string;
   version: string;
@@ -40,7 +44,7 @@ export interface RefuteRequest {
 export async function refuteOnce(req: RefuteRequest, list: RefuteList, dir: string): Promise<OneRun<RefuteRun>> {
   const one = emptyRun<RefuteRun>();
   const suite = suiteOf(list);
-  const c = suite.cases().find((x) => x.name === list.on);
+  const c = casesOf(list).find((x) => x.name === list.on);
   if (!c) throw new Error(`the list ${list.name} is about "${list.on}", which is no case of ${suite.mode}`);
   const { workspace, input } = await prepareReview(suite, req, c, req.refuter);
   mkdirSync(dir, { recursive: true });

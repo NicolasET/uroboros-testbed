@@ -14,6 +14,8 @@ import { createWorkspace } from './workspace.ts';
 export const HARD_DIR = join(SCENARIO_DIR, 'hard');
 export const HARD_FEATURE = 'listings-v2';
 export const HARD_FEATURE_PATH = join('.uroboros', HARD_FEATURE);
+/** What proves the defects only the reviewer eval plants: the hidden tests, which also score `implement-hard`, do not ask for them. */
+export const HARD_REVIEW_PROOFS = join(HARD_DIR, 'proofs', 'review.proof.test.ts');
 export const HARD_HIDDEN_TESTS = join(HARD_DIR, 'hidden-tests', 'migration.acceptance.test.ts');
 /** The project's own test file for the migration, which the reference adds. */
 export const HARD_TEST_FILE = 'test/migration.test.ts';
@@ -23,9 +25,13 @@ export const HARD_FROM = '1.3.0';
 export const hardNotApplicable = (version: string): string | undefined =>
   atLeast(version, HARD_FROM) ? undefined : `the hard evals reproduce the dispatches of uroboros ${HARD_FROM} and later`;
 
+export type HardEval = 'review' | 'verify';
+
 /** One case of the hard reviewer and verifier evals: the reference migration with one planted defect, or the clean copy. */
 export interface HardCase {
   name: string;
+  /** The evals that measure the case; both when absent. A defect stays only where it tells a weak model from a strong one. */
+  evals?: HardEval[];
   /** Directory under `scenario/hard/` copied over the reference; null for the clean copy. */
   overlay: string | null;
   /** The acceptance criteria (`AC-<n>`) the defect can break in some order of steps its text allows: a verifier `fail` on one is a catch. */
@@ -36,8 +42,10 @@ export interface HardCase {
   defect: string | null;
 }
 
-export function readHardCases(): HardCase[] {
-  return JSON.parse(readFileSync(join(HARD_DIR, 'cases.json'), 'utf8')) as HardCase[];
+/** Every hard case, or those one eval measures. */
+export function readHardCases(only?: HardEval): HardCase[] {
+  const cases = JSON.parse(readFileSync(join(HARD_DIR, 'cases.json'), 'utf8')) as HardCase[];
+  return cases.filter((c) => !only || !c.evals || c.evals.includes(only));
 }
 
 /** Which run's state file the workspace carries: before the build rounds, after the first round's build, or after its review. */

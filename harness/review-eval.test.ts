@@ -10,7 +10,7 @@ import type { RoleProfile } from './model-profile.ts';
 import { modelGuide } from './model-guide.ts';
 import { buildReviewCase, changedFiles, copyFeature, copyRules, prepareWorkspace, readReviewCases, refuterPrompt, stepBPrompt, type ReviewCase } from './review-eval.ts';
 import { isCatch, parseItems, parseRefuter, parseReview, survives, toRefute } from './review-scoring.ts';
-import { parseTap, runGate, runHiddenTests, type HiddenTestsResult } from './verify.ts';
+import { parseTap, runGate, runHiddenTests, runRuntimeTests, type HiddenTestsResult } from './verify.ts';
 
 const caseNamed = (name: string) => readReviewCases().find((c) => c.name === name)!;
 
@@ -104,6 +104,25 @@ describe('reviewer eval cases', { concurrency: 3 }, () => {
     const newer = { rankScore: 5, createdAt: '2026-01-11T10:00:00.000Z' };
     assert.ok((await load(FIXTURE_DIR))(older, newer) < 0);
     assert.ok((await load(caseWorkspace(caseNamed('ranking'))))(older, newer) > 0);
+  });
+
+  it('route: only the real server shows that both routes are missing from the published table', async () => {
+    const dir = caseWorkspace(caseNamed('route'));
+    assert.equal((await runHiddenTests(dir)).passed, 11);
+    assert.ok((await runRuntimeTests(dir)).passed < 3);
+    assert.equal((await runRuntimeTests(caseWorkspace(caseNamed('clean')))).passed, 3);
+  });
+
+  it('shared-guard: a seller who orders an unknown listing gets 404, where the fixture answers 403', async () => {
+    type Api = { request: (method: string, path: string, options: { as: string }) => Promise<{ status: number }>; close: () => Promise<void> };
+    const answer = async (dir: string): Promise<number> => {
+      const { startApi } = (await import(pathToFileURL(join(dir, 'test', 'helpers.ts')).href)) as { startApi: () => Promise<Api> };
+      const api = await startApi();
+      const { status } = await api.request('POST', '/listings/none/orders', { as: 'u_seller_ana' });
+      await api.close();
+      return status;
+    };
+    assert.deepEqual([await answer(FIXTURE_DIR), await answer(caseWorkspace(caseNamed('clean'))), await answer(caseWorkspace(caseNamed('shared-guard')))], [403, 403, 404]);
   });
 });
 

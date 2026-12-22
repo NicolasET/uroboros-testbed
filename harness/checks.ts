@@ -41,6 +41,9 @@ async function onFeatureBranch(workspace: string): Promise<boolean> {
   return branch.code === 0 && branch.output.trim() !== 'main';
 }
 
+/** The Loop Report is the last message, or one the closing hook (uroboros 1.15.0+) sent back to have the record's lines fixed: the user has read it by then. */
+const reported = (session: SessionOutcome): boolean => [session.finalText, ...(session.heldBack ?? [])].some((text) => /loop-state\.md/.test(text));
+
 /** Deterministic end-to-end checks per mode: did the run finish and leave what it promises? */
 export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
   const checks: Record<string, boolean> = { 'session ended without error': !e.session.error };
@@ -59,7 +62,7 @@ export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
     checks['feature branch created'] = await onFeatureBranch(e.workspace);
     checks['gate green'] = gateGreen;
     // The report is written in the user's language, so its title varies; its first required item is the path to loop-state.md.
-    checks['loop report produced'] = /loop-state\.md/.test(e.session.finalText);
+    checks['loop report produced'] = reported(e.session);
     checks['the idea as typed is in no project file'] = !ideaInProjectFiles(e.workspace, e.idea);
     if (e.mode === 'auto') checks['no question after the up-front batch'] = e.questionsAsked === 0;
   } else if (e.mode === 'default' || e.mode === 'auto') {
@@ -70,7 +73,7 @@ export async function checkEndToEnd(e: Evidence): Promise<EndToEnd> {
     checks['feature branch created'] = await onFeatureBranch(e.workspace);
     checks['gate green'] = gateGreen;
     // The report is written in the user's language, so its title varies; its first required item is the path to loop-state.md.
-    checks['loop report produced'] = /loop-state\.md/.test(e.session.finalText);
+    checks['loop report produced'] = reported(e.session);
     if (e.mode === 'auto') checks['no question after the up-front batch'] = e.questionsAsked === 0;
   }
 

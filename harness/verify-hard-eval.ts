@@ -15,8 +15,8 @@ const lineOf = (criterion: string): string => `goal.md:${goalLines.findIndex((l)
 
 /**
  * A hard case as the verifier eval scores it. A scenario `fail` counts on a criterion the case names; a probe `fail` on
- * one too, by its id or its line, and on what else fixes the same rule: on 2026-12-22 Haiku named `rank-empty`'s missing
- * field as a breach of D1 and of the goal condition, which was a catch and scored as a miss.
+ * one too, by its id or its line, and on what else fixes the same rule: on 2026-12-22 Haiku named a missing field
+ * of v2 as a breach of D1 and of the goal condition, which was a catch and scored as a miss.
  */
 export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: [...c.expectFail, ...c.expectFail.map(lineOf), ...(c.alsoNamed ?? [])] });
 
@@ -34,7 +34,7 @@ export const HARD_VERIFY: VerifySuite = {
   mode: 'verify-hard',
   evalVersion: VERIFY_HARD_EVAL_VERSION,
   notApplicable: (version, pluginDir) => hardNotApplicable(version) ?? (verifierAvailable(pluginDir) ? undefined : 'this uroboros version ships no verifier agent'),
-  cases: () => readHardCases().map(verifyCase),
+  cases: () => readHardCases('verify').map(verifyCase),
   prepare: prepareVerifyHard,
   feature: () => hardFeature('verify'),
 };

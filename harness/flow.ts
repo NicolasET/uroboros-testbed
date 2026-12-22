@@ -61,8 +61,8 @@ export function dispatches(transcriptPath: string): Dispatch[] {
 
 /** The size loop-state.md records last: a run may raise it mid-way. */
 export function recordedSize(state: string): Size | undefined {
-  // Written as a `SIZE: <size>` line or, in some runs, as a `## SIZE` section whose first line opens with the size.
-  const all = [...state.matchAll(/^(?:SIZE:[ \t]*|#+[ \t]*SIZE[ \t]*\r?\n+)[`*]*[ \t]*(very[ \t]+large|small|medium|large)\b/gim)];
+  // Written as a `SIZE: <size>` line or, in some runs, as a `## SIZE: <size>` heading or a `## SIZE` section whose first line opens with the size.
+  const all = [...state.matchAll(/^(?:(?:#+[ \t]*)?SIZE:[ \t]*|#+[ \t]*SIZE[ \t]*\r?\n+)[`*]*[ \t]*(very[ \t]+large|small|medium|large)\b/gim)];
   return all.at(-1)?.[1]?.toLowerCase().replace(/[ \t]+/, ' ') as Size | undefined;
 }
 

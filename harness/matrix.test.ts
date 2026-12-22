@@ -14,7 +14,7 @@ import { MatrixStore } from './matrix-store.ts';
 import { caseKey, unitId, type Fingerprint, type MatrixCase, type MatrixConfig, type MatrixUnit, type UnitResult } from './matrix-unit.ts';
 import { readModels } from './models-file.ts';
 import { redact, withoutCredentials } from './redact.ts';
-import { readRefuteLists, suiteOf } from './refute-eval.ts';
+import { casesOf, readRefuteLists } from './refute-eval.ts';
 import { asReviewItem, scoreRefuter } from './refute-scoring.ts';
 import { parseItems, toRefute } from './review-scoring.ts';
 import { VARIANT_ROLES, type VariantRole } from './role-variant.ts';
@@ -260,7 +260,7 @@ describe('the fingerprints and the cases', () => {
     const of = fingerprints(setting);
     const all = VARIANT_ROLES.flatMap((role) => matrixCases(role).map((c) => `${role}:${of(config(role), c).case}`));
     assert.equal(new Set(all).size, all.length);
-    assert.deepEqual(VARIANT_ROLES.map((r) => [r, matrixCases(r).length]), [['reviewer', 21], ['verifier', 17], ['implementer', 2], ['refuter', 8], ['orchestrator', 2]]);
+    assert.deepEqual(VARIANT_ROLES.map((r) => [r, matrixCases(r).length]), [['reviewer', 24], ['verifier', 16], ['implementer', 2], ['refuter', 12], ['orchestrator', 2]]);
   });
 
   it('the support model or the SDK changes the setting and never the case', { skip: !sourceAt(plugin) }, () => {
@@ -284,10 +284,10 @@ function sourceAt(dir: string): boolean {
 describe('the refuter eval', () => {
   const lists = readRefuteLists();
 
-  it('has eight lists on cases that exist, each item written as a report writes it and sent to the refuter', () => {
-    assert.equal(lists.length, 8);
+  it('has twelve lists on cases that exist, each item written as a report writes it and sent to the refuter', () => {
+    assert.equal(lists.length, 12);
     for (const list of lists) {
-      assert.ok(suiteOf(list).cases().some((c) => c.name === list.on), list.name);
+      assert.ok(casesOf(list).some((c) => c.name === list.on), list.name);
       const parsed = parseItems(`findings:\n${list.items.map((i) => i.text.join('\n')).join('\n')}\n`);
       assert.deepEqual(parsed.map((i) => i.id), list.items.map((i) => i.id), list.name);
       assert.equal(toRefute(parsed).length, list.items.length, list.name);

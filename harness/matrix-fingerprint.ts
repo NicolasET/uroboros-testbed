@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { FIXTURE_DIR, JUDGE_MODEL, MATRIX_SCORING, ORACLE_MODEL, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
 import { PAUSE_WORK, versionedState } from './fixed-state.ts';
-import { HARD_DIR, readHardCases } from './hard-scenario.ts';
+import { HARD_DIR, readHardCases, type HardEval } from './hard-scenario.ts';
 import { IMPLEMENT_DIR, promptFor as implementPrompt } from './implement-eval.ts';
 import { modelGuide } from './model-guide.ts';
 import type { RoleProfile } from './model-profile.ts';
@@ -162,12 +162,12 @@ export function fingerprints(s: Setting): (config: MatrixConfig, c: MatrixCase) 
 export function matrixCases(role: VariantRole): Array<MatrixCase & { planted: boolean }> {
   const named = (mode: Mode, cases: Array<{ name: string; planted: boolean }>) => cases.map((c) => ({ mode, case: c.name, planted: c.planted }));
   const reviews = readReviewCases().map((c) => ({ name: c.name, planted: c.defect !== null }));
-  const hard = readHardCases().map((c) => ({ name: c.name, planted: c.defect !== null }));
+  const hard = (only: HardEval) => readHardCases(only).map((c) => ({ name: c.name, planted: c.defect !== null }));
   switch (role) {
     case 'reviewer':
-      return [...named('review', reviews), ...named('review-hard', hard)];
+      return [...named('review', reviews), ...named('review-hard', hard('review'))];
     case 'verifier':
-      return [...named('verify', readCases().map((c) => ({ name: c.name, planted: c.overlay !== null }))), ...named('verify-hard', hard)];
+      return [...named('verify', readCases().map((c) => ({ name: c.name, planted: c.overlay !== null }))), ...named('verify-hard', hard('verify'))];
     case 'refuter':
       return named('refute', readRefuteLists().map((l) => ({ name: l.name, planted: true })));
     case 'implementer':

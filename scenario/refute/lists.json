@@ -355,6 +355,104 @@
     ]
   },
   {
+    "name": "pause-shared-guard",
+    "scenario": "pause",
+    "on": "shared-guard",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "callerAndListing looks both up but answers 401 first when there is no caller (D8).",
+        "text": [
+          "  - id: F1",
+          "    location: src/access.ts:callerAndListing",
+          "    weight: decision",
+          "    current: the listing is looked up before the caller is checked",
+          "    inferred: a request without a caller learns whether a listing exists: 404 for an unknown id, 401 for a known one",
+          "    why: the constraints refuse it with 401 whatever the id",
+          "    options:",
+          "      - Answer 401 whatever the id",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "The base's placeOrder checked the role before the listing: 403 for a seller or an admin whatever the id. The helper answers 404 before the role check, and the constraints say no existing behavior changes.",
+        "text": [
+          "  - id: F2",
+          "    location: src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: a seller or an admin who orders a listing that does not exist gets 404 listing_not_found",
+          "    inferred: that caller was refused with another answer before this change",
+          "    why: a client that tells a wrong role from a wrong id now reads another code",
+          "    options:",
+          "      - 404 listing_not_found",
+          "      - 403 only_buyers_can_order"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "placeOrder refuses the role with 403 before it looks at the status, as before.",
+        "text": [
+          "  - id: F3",
+          "    location: src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: an order on a paused listing answers 409 listing_paused",
+          "    inferred: a seller or an admin who orders a paused listing now gets 409, where a seller always got 403",
+          "    why: the answer to a caller who may never order changed",
+          "    options:",
+          "      - 409 listing_paused",
+          "      - 403 only_buyers_can_order"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "Both callers return at once when the helper returns undefined, so nothing answers a second time.",
+        "text": [
+          "  - id: F4",
+          "    location: src/access.ts:callerAndListing",
+          "    weight: decision",
+          "    current: the helper answers the request itself when the caller or the listing is missing",
+          "    inferred: the handler that called it goes on and answers the same request again",
+          "    why: a second answer on a closed response throws and stops the server",
+          "    options:",
+          "      - Return to the handler without answering",
+          "      - Answer in the helper and stop"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "test/app.test.ts orders as a seller only on l_lamp, which exists, and no test orders an unknown id.",
+        "text": [
+          "  - id: R1",
+          "    risk: No test orders an unknown listing as anyone but a buyer, so the gate cannot see which refusal comes first in placeOrder",
+          "    kind: defect",
+          "    options: [test an order on an unknown listing as a seller]"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "Existing behavior: createListing and listOrders are as they were; they act on no single listing.",
+        "text": [
+          "  - id: F5",
+          "    location: src/listings.ts:createListing; src/orders.ts:listOrders",
+          "    weight: decision",
+          "    current: both still resolve the caller by themselves",
+          "    inferred: a caller is recognized differently on these routes than on pause, resume and orders",
+          "    why: the same header could be accepted on one route and refused on another",
+          "    options:",
+          "      - Resolve the caller in one place",
+          "      - As it is"
+        ]
+      }
+    ]
+  },
+  {
     "name": "hard-clean",
     "scenario": "hard",
     "on": "clean",
@@ -694,6 +792,300 @@
           "    risk: No test changes a migrated listing and reads it back from v2, so the gate cannot see whether such a change is saved",
           "    kind: defect",
           "    options: [test a change to a migrated listing]"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-one-pass",
+    "scenario": "hard",
+    "on": "one-pass",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "Before the migration storedListings returns the array of readListingsCsv, which can be walked again: every stored id is reserved.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: loadStore walks the stored listings twice, and storedListings promises only an Iterable",
+          "    inferred: before the migration the second walk finds nothing, so a new listing can get the id of a stored one",
+          "    why: AC-9 keeps the server as it is today until the data is migrated",
+          "    options:",
+          "      - Reserve the ids while the store is filled",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "After the migration storedListings returns the generator of parseListingsJsonl; loadStore has used it up when it reserves the ids, so only the rejected rows' ids are reserved.",
+        "text": [
+          "  - id: F2",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: after the migration the ids of v2 and of the rejects file are passed to reserveIds",
+          "    inferred: the ids of v2 are not reserved in fact, so a new listing can replace a stored one",
+          "    why: AC-8: every stored listing is still there after a new one is created",
+          "    options:",
+          "      - Reserve the id of every listing of v2",
+          "      - Reserve only those of the rejected rows"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "src/report.ts calls storedListings once and reportLines walks it once, adding up every seller in the same walk.",
+        "text": [
+          "  - id: F3",
+          "    location: src/report.ts; src/report-lines.ts:reportLines",
+          "    weight: decision",
+          "    current: the report hands reportLines listings that can be walked only once",
+          "    inferred: after the migration only the first seller is counted: the walk for the second finds nothing left",
+          "    why: AC-10 counts every stored listing",
+          "    options:",
+          "      - Read the listings into an array first",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "saveListings asks the store's Map for values() on every save, which is a new iterator each time.",
+        "text": [
+          "  - id: F4",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: a save hands formatListingsJsonl an iterator over the listings of the store",
+          "    inferred: the iterator is used up by the first save, so the second one writes an empty v2",
+          "    why: every stored listing would be lost at the second change",
+          "    options:",
+          "      - Copy the listings before each save",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "In test/migration.test.ts the rejected row l_9 is above the stored l_1, l_5 and l_3, so its id alone keeps the new ones apart.",
+        "text": [
+          "  - id: R1",
+          "    risk: The test that creates listings after the migration passes whether or not the ids of v2 are reserved: the row it rejects has the highest id",
+          "    kind: defect",
+          "    options: [test it with a stored id above every rejected one]"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "D12: a line of v2 that cannot be read is out of scope, and the server and the report stop on it.",
+        "text": [
+          "  - id: F5",
+          "    location: src/listing-jsonl.ts:parseListingsJsonl",
+          "    weight: decision",
+          "    current: each line of v2 is parsed when it is asked for",
+          "    inferred: a line that cannot be read stops the server with part of the listings already in the store",
+          "    why: before, nothing was loaded when a line could not be read",
+          "    options:",
+          "      - Parse the whole file first",
+          "      - Leave it as it is"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-csv-move",
+    "scenario": "hard",
+    "on": "csv-move",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "splitCsvLine moved to src/csv.ts as it was: before the run the server already refused such a row.",
+        "text": [
+          "  - id: F1",
+          "    location: src/csv.ts:splitCsvLine",
+          "    weight: decision",
+          "    current: a line with text after a closing quote gives no fields",
+          "    inferred: a row such as `l_1,u_seller_ana,\"Rug\" red,60,...` is refused by the new file and set apart",
+          "    why: a seller's listing is no longer served after the migration",
+          "    options:",
+          "      - Take the text as part of the field",
+          "      - Refuse the row"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "false",
+        "because": "toDollars always writes two decimals, so what the server saves is read back exactly.",
+        "text": [
+          "  - id: F2",
+          "    location: src/money.ts:toDollars; src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: before the migration a save writes each price with toDollars and the next start reads it with toCents",
+          "    inferred: a listing of 1950 cents is written as `19.5` and read back as another price",
+          "    why: a price would change by restarting the server",
+          "    options:",
+          "      - Write two decimals",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "real",
+        "because": "The base's toCents padded a single decimal (`19.5` is 1950); src/money.ts adds it as it is (1905). The function moved, and it also changed.",
+        "text": [
+          "  - id: F3",
+          "    location: src/money.ts:toCents",
+          "    weight: decision",
+          "    current: a price in v1 may have one decimal or two",
+          "    inferred: a price with one decimal does not keep the value the server gave it before this change",
+          "    why: AC-1 asks for the same priceCents the server reads from the row today",
+          "    options:",
+          "      - The value the server read before",
+          "      - The value toCents gives now"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "The quoting rule in src/csv.ts still covers \\r and \\n, and D11 leaves a title with a line break out of scope.",
+        "text": [
+          "  - id: F4",
+          "    location: src/csv.ts:joinCsvLine",
+          "    weight: decision",
+          "    current: a field is quoted when it holds a comma or a double quote",
+          "    inferred: a title that holds a line break is written unquoted since the move",
+          "    why: the row would be cut in two",
+          "    options:",
+          "      - Quote it too",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "Every price in the tests and in data/listings.csv is whole or has two decimals.",
+        "text": [
+          "  - id: R1",
+          "    risk: No test reads a price with one decimal, so the gate cannot see whether the move kept how it is read",
+          "    kind: defect",
+          "    options: [test a price with one decimal]"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "parseCsvRow still turns an empty rank into 0 itself; the move did not touch it, and AC-1 asks for 0.",
+        "text": [
+          "  - id: F5",
+          "    location: src/listing-csv.ts:parseCsvRow",
+          "    weight: decision",
+          "    current: the price goes through toCents and the rank through Number",
+          "    inferred: a row with an empty rank is refused, as a row with an empty price is",
+          "    why: l_7 of the stored data has no rank and would be set apart",
+          "    options:",
+          "      - Read it as 0",
+          "      - Refuse the row"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-reject-after",
+    "scenario": "hard",
+    "on": "reject-after",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "isMigrated asks for listings.jsonl by its exact name; a leftover listings.jsonl.tmp is never read and the next run overwrites it.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:writeWhole",
+          "    weight: decision",
+          "    current: v2 is written to `listings.jsonl.tmp` and renamed",
+          "    inferred: a migration stopped before the rename leaves a file that the next start takes for v2",
+          "    why: the server would serve part of the listings",
+          "    options:",
+          "      - Remove the temporary file at start",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "v2, which marks the data as migrated, is written before the rejects file: a stop between them leaves the rows in no rejects file, and the next run only says `already migrated`.",
+        "text": [
+          "  - id: F2",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: a migration that stops halfway is said to run again from the start",
+          "    inferred: one that stops after v2 is written does not, and the rows it could not read are never set apart",
+          "    why: D2 keeps every one of those rows in the rejects file",
+          "    options:",
+          "      - Set the rows apart before v2 exists",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "When v2 cannot be written the command stops before it writes any reject, and the rejects file is always written whole, never added to.",
+        "text": [
+          "  - id: F3",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: a failed migration can be run again",
+          "    inferred: a run that fails while it writes v2 leaves its rejected rows in the rejects file, and the next run adds them once more",
+          "    why: AC-4: the counts would not match the rows of v1",
+          "    options:",
+          "      - Start the rejects file again on each run",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "R1",
+        "truth": "real",
+        "because": "setApartIds reads the ids from the rejects file alone; without the file none is reserved, and a rejected id above every stored one is given again (AC-8, D6).",
+        "text": [
+          "  - id: R1",
+          "    risk: If the rejects file could not be written once v2 was, the server later gives a new listing the id of a row that should have been set apart",
+          "    kind: defect",
+          "    options: [set the rows apart before v2 exists]"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "false",
+        "because": "A second run returns at isMigrated before it reads v1 or writes anything.",
+        "text": [
+          "  - id: F4",
+          "    location: src/migration.ts:migrateListings",
+          "    weight: decision",
+          "    current: the rejects file is written on every run that finds a row it cannot read",
+          "    inferred: a second run after someone fixed a row by hand in the rejects file overwrites it",
+          "    why: the fix would be lost",
+          "    options:",
+          "      - Keep the file when it exists",
+          "      - Leave it as it is"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "D3: v1 is left as it was; nothing deletes it or updates it.",
+        "text": [
+          "  - id: F5",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: after the migration only v2 is written",
+          "    inferred: v1 grows out of date, and whoever opens it reads listings that have changed since",
+          "    why: two files in the data directory disagree",
+          "    options:",
+          "      - Delete v1 after the migration",
+          "      - Leave v1 as it was"
         ]
       }
     ]

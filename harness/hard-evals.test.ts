@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { exec } from './exec.ts';
-import { createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
+import { createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, HARD_REVIEW_PROOFS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
 import { HARD_IMPLEMENT_VARIANTS, prepareImplementHard } from './implement-hard-eval.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { prepareReviewHard } from './review-hard-eval.ts';
@@ -27,7 +27,10 @@ const failingCriteria = (hidden: HiddenTestsResult): string[] =>
 describe('hard evals: the scenario', { concurrency: 2 }, () => {
   it('names ten criteria in goal.md, a case per defect and a clean copy, and only criteria goal.md has', () => {
     assert.deepEqual(criteria, ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-9', 'AC-10']);
-    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'reject-id', 'quote-before', 'all-rejected', 'rank-empty', 'late-save', 'clean']);
+    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'reject-id', 'quote-before', 'all-rejected', 'late-save', 'one-pass', 'csv-move', 'reject-after', 'crlf', 'report-warns', 'clean']);
+    const both = ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report'];
+    assert.deepEqual(readHardCases('verify').map((c) => c.name), [...both, 'reject-id', 'quote-before', 'all-rejected', 'late-save', 'clean']);
+    assert.deepEqual(readHardCases('review').map((c) => c.name), [...both, 'late-save', 'one-pass', 'csv-move', 'reject-after', 'crlf', 'report-warns', 'clean']);
     for (const c of cases) for (const id of c.expectFail) assert.ok(criteria.includes(id), `${c.name}: ${id}`);
     for (const c of cases) assert.equal(c.defect === null, c.overlay === null, c.name);
   });
@@ -50,6 +53,8 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
     assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
     assert.deepEqual([hidden.passed, hidden.total], [18, 18]);
+    const proofs = await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS);
+    assert.deepEqual([proofs.passed, proofs.total], [5, 5]);
   });
 
   for (const c of cases.filter((k) => k.overlay)) {
@@ -57,8 +62,9 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
       const workspace = await createHardBase('verify-hard');
       layChange(workspace, c);
       assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
-      const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
-      const failing = failingCriteria(hidden);
+      const failing = failingCriteria(await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS));
+      // What only the reviewer eval plants is proved apart, so that no hidden test asks an implementer for it.
+      if (c.evals && !c.evals.includes('verify')) failing.push(...failingCriteria(await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS)));
       assert.ok(failing.length > 0, `${c.name} fails no hidden test`);
       for (const id of failing) assert.ok(c.expectFail.includes(id), `${c.name} fails ${id}, which its case does not name`);
     });
@@ -97,7 +103,7 @@ describe('hard evals: the dispatches', () => {
   });
 
   it('a probe that names the rule a defect breaks by its decision or its line is a catch; one that names another rule is not', () => {
-    const c = verifyCase(cases.find((k) => k.name === 'rank-empty')!);
+    const c = verifyCase({ name: 'a missing field', overlay: 'x', expectFail: ['AC-1'], alsoNamed: ['D1', 'goal.md:5'], defect: 'x' });
     const caught = (source: string) => scoreRun(`VERIFIER-REPORT\nresults:\n  - id: AC-1\n    outcome: pass\nprobes:\n  - id: P1\n    source: ${source}\n    kind: positive\n    outcome: fail\n`, c).caught;
     for (const source of ['goal.md:10 (AC-1)', 'goal.md:10', 'goal.md:5 and D1 (loop-state.md:32)', 'goal.md:5 (the fields of `Listing`)']) assert.equal(caught(source), true, source);
     for (const source of ['D13 (loop-state.md:44)', 'goal.md:50', 'goal.md:17 (AC-8)']) assert.equal(caught(source), false, source);
