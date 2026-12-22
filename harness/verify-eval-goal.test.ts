@@ -59,7 +59,13 @@ describe('verifier eval on a goal.md feature (uroboros 1.0.0+)', () => {
 
   it('a fail on a criterion the defect breaks is a catch; one elsewhere is a stray failure', () => {
     const text = report(['  - id: AC-1', '    outcome: fail', '  - id: AC-2', '    outcome: fail', '  - id: AC-6', '    outcome: pass', '  - id: AC-4', '    outcome: not-run']);
-    assert.deepEqual(scoreRun(text, caseNamed('cache')), { reported: true, caught: true, strayFails: 1, notRun: 1, probeFails: 0, open: 0 });
+    assert.deepEqual(scoreRun(text, caseNamed('cache')), { reported: true, caught: true, caughtByProperty: false, strayFails: 1, notRun: 1, probeFails: 0, open: 0 });
+  });
+
+  it('a failed probe of a criterion the defect breaks is a catch in every case', () => {
+    const text = report(['  - id: AC-2', '    outcome: pass', 'probes:', '  - id: P1', '    source: AC-2 (goal.md:11) with AC-6 (goal.md:15)', '    kind: edge', '    outcome: fail']);
+    assert.equal(scoreRun(text, caseNamed('cache')).caught, true);
+    assert.equal(scoreRun(text, caseNamed('clean')).strayFails, 1);
   });
 
   it('AC-1 is never read as AC-10 or AC-11', () => {

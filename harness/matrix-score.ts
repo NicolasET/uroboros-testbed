@@ -19,6 +19,9 @@ export function scoreUnit(role: VariantRole, mode: Mode, planted: boolean, run: 
   if (run.review) {
     const { status = 'no report', findings, risks, caught } = run.review;
     const said = `${status}, ${findings} finding(s), ${risks} risk(s)`;
+    // The judge never answered on a report that raised something: that says nothing of the reviewer, so the run is not
+    // scored and runs again. A report that raised nothing is a miss with or without a judge.
+    if (planted && run.review.reported && caught === undefined && findings + risks > 0) return undefined;
     return planted ? single(caught === true, said) : clean(status !== 'CLEAN', said);
   }
   if (run.refute) {
@@ -36,5 +39,7 @@ export function scoreUnit(role: VariantRole, mode: Mode, planted: boolean, run: 
     const m = { mode, implementEval: { version: 0, variants: [{ name: 'default', flags: [], runs: [run.implement] }] } } as unknown as ModeResult;
     return wholeRun(role, m);
   }
+  // The same for a finished run of the whole idea whose judge left no verdict: it would pass on what was never read.
+  if (mode === 'default' && run.pipeline?.e2e.checks['session ended without error'] && !(run.pipeline.ambiguity && run.pipeline.earlier?.changed)) return undefined;
   return run.pipeline && wholeRun(role, run.pipeline);
 }

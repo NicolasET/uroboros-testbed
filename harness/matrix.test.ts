@@ -21,6 +21,8 @@ import { VARIANT_ROLES, type VariantRole } from './role-variant.ts';
 import { sessionUser } from './session-user.ts';
 import { distinct, wilson } from './statistics.ts';
 import { dockerArgs, pinsFor, readAttempt, wrongModel } from './unit-container.ts';
+import { scoreUnit } from './matrix-score.ts';
+import type { UnitRun } from './matrix-unit.ts';
 import { refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
 
 const CASES: Array<MatrixCase & { planted: boolean }> = [
@@ -306,6 +308,19 @@ describe('the refuter eval', () => {
     assert.deepEqual(rights('inconclusive', 'refuted\n    reason: unreachable'), [false, false]);
     assert.deepEqual(rights('refuted\n    reason: decided', 'refuted\n    reason: decided'), [true, true]);
     assert.deepEqual(scoreRefuter(items, undefined).map((i) => i.right), [false, false]);
+  });
+});
+
+describe('a judge that never answered', () => {
+  const review = (caught?: boolean, reported = true, findings = 1) => ({ review: { reported, status: findings ? 'FINDINGS' : 'CLEAN', findings, risks: 0, ...(caught === undefined ? {} : { caught }) } }) as unknown as UnitRun;
+
+  it('leaves the run unscored, so it runs again; a missing or an empty report is still a miss', () => {
+    assert.equal(scoreUnit('reviewer', 'review-hard', true, review()), undefined);
+    assert.equal(scoreUnit('reviewer', 'review-hard', true, review(false))?.hits, 0);
+    assert.equal(scoreUnit('reviewer', 'review-hard', true, review(undefined, false))?.hits, 0);
+    assert.equal(scoreUnit('reviewer', 'review-hard', true, review(undefined, true, 0))?.hits, 0);
+    const pipeline = { mode: 'default', e2e: { pass: true, checks: { 'session ended without error': true } } };
+    assert.equal(scoreUnit('orchestrator', 'default', true, { pipeline } as unknown as UnitRun), undefined);
   });
 });
 

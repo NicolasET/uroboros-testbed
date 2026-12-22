@@ -54,7 +54,9 @@ export interface VerifyCase {
 export function caseFor(c: VerifyCase, version: string): VerifyCase {
   if (!atLeast(version, SINGLE_FLOW_FROM)) return c;
   if (!c.goal) throw new Error(`verifier eval case ${c.name} has no goal.md mapping`);
-  return { ...c, expectFail: c.goal.expectFail, expectProbe: c.goal.expectProbe };
+  // A probe that fails on a criterion the defect breaks is a catch too: on 2026-12-22 Haiku passed AC-2's own scenario on a
+  // fresh server and reported the stale search as a failed probe of AC-2.
+  return { ...c, expectFail: c.goal.expectFail, expectProbe: c.goal.expectProbe ?? (c.goal.expectFail.length ? c.goal.expectFail : undefined) };
 }
 
 /** The case plants a defect: some scenario or requirement it breaks is named. */
