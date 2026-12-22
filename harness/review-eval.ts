@@ -6,12 +6,12 @@
 // scored as it arrives (raw), and from 0.29.0 again after step C's refuter (`refuterPrompt`): an item the refuter drops
 // never reaches the user or a fix, so a defect named only by dropped items is lost there.
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
+import { basename, dirname, join, resolve } from 'node:path';
 import { REVIEW_EVAL_RUNS, REVIEW_EVAL_VERSION, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { decisionLog, type FixedFeature } from './fixed-feature.ts';
 import type { RoleProfile } from './model-profile.ts';
+import { emptyRun, EvalTally, type OneRun } from './one-run.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { judgeCatch } from './review-judge.ts';
@@ -356,6 +356,73 @@ export const PAUSE_REVIEW: ReviewSuite = {
 /** Runs the `review` mode. */
 export const runReviewMode = (req: ReviewModeRequest): Promise<ModeResult> => runReviewerEval(PAUSE_REVIEW, req);
 
+/** Runs one case of a reviewer eval once and scores it, its transcripts under `dir`. */
+export async function reviewOnce(suite: ReviewSuite, req: ReviewModeRequest, c: ReviewCase, dir: string): Promise<OneRun<ReviewRun>> {
+  const one = emptyRun<ReviewRun>();
+  const askedBefore = req.oracle.asked;
+  // The session that dispatches stays on the role model; only the dispatched reviewer and refuter follow a variant.
+  const reviewer = req.reviewer ?? req.profile;
+  const refuterProfile = req.refuter ?? reviewer;
+  const { workspace, trees } = await suite.prepare(c, req.version);
+  mkdirSync(dir, { recursive: true });
+  console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
+  const gate = await runGate(workspace);
+  const input: StepBInput = {
+    workspace,
+    pluginDir: req.pluginDir,
+    version: req.version,
+    profile: reviewer,
+    changed: await changedFiles(workspace, req.version, trees),
+    diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
+    gate,
+    guide: reviewerGuide(req.pluginDir, reviewer.modelId),
+    runDiff: trees?.runDiff,
+    reviewRules: trees?.reviewRules,
+    privateRecord: trees?.privateRecord,
+    feature: suite.feature(req.version),
+  };
+  const before = await treeState(workspace);
+  const dispatch = (prompt: string, file: string) =>
+    runSession({ mode: suite.mode, cwd: workspace, prompt, pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: join(dir, file) });
+  const session = await dispatch(stepBPrompt(input), 'transcript.jsonl');
+  one.costUsd = session.costUsd;
+  one.durationMs = session.durationMs;
+  one.usage.push(session.modelUsage);
+  one.questionsAsked = req.oracle.asked - askedBefore;
+  one.aborted = usageLimitError(session.error);
+  if (one.aborted) return one;
+
+  const reports = subagentReports(join(dir, 'transcript.jsonl'), 'LOOP-REVIEW-FINDINGS');
+  const refuterGuide = reviewerGuide(req.pluginDir, refuterProfile.modelId, 'Refuter');
+  const scorer: ReviewScorer = {
+    judge: judgeCatch,
+    refute: async (sent) => ({
+      ...(await dispatch(refuterPrompt({ ...input, profile: refuterProfile }, sent, refuterGuide), 'refuter-transcript.jsonl')),
+      result: subagentReports(join(dir, 'refuter-transcript.jsonl'), 'LOOP-REFUTER-RESULTS').at(-1),
+    }),
+  };
+  const scored = await scoreReviewReport(c.defect, reports.at(-1), atLeast(req.version, REFUTER_FROM), scorer);
+  one.harnessCostUsd = scored.judgeCostUsd;
+  one.failures.push(...scored.failures);
+  const refuter = scored.refuter;
+  if (refuter) {
+    one.costUsd += refuter.costUsd;
+    one.durationMs += refuter.durationMs;
+    one.usage.push(refuter.modelUsage);
+    one.aborted = usageLimitError(refuter.error);
+  }
+  one.run = reviewRun(scored.score, {
+    gateGreen: gate.test && gate.typecheck && gate.lint,
+    touched: (await treeState(workspace)) !== before,
+    costUsd: one.costUsd,
+    durationMs: one.durationMs,
+    error: session.error,
+  });
+  one.questionsAsked = req.oracle.asked - askedBefore;
+  if (session.error) one.failures.push(session.error);
+  return one;
+}
+
 /** Runs every case of a reviewer eval `REVIEW_EVAL_RUNS` times, sequentially, and scores the mode. */
 export async function runReviewerEval(suite: ReviewSuite, req: ReviewModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
@@ -363,99 +430,19 @@ export async function runReviewerEval(suite: ReviewSuite, req: ReviewModeRequest
   const notApplicable = suite.notApplicable(req.version);
   if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
-  const askedBefore = req.oracle.asked;
-  const usage: Record<string, ModelUsage>[] = [];
-  const failures: string[] = [];
+  const tally = new EvalTally();
   const evaluation: ReviewerEval = { version: suite.evalVersion, cases: [] };
-  // The session that dispatches stays on the role model; only the dispatched reviewer and refuter follow a variant.
-  const reviewer = req.reviewer ?? req.profile;
-  const refuterProfile = req.refuter ?? reviewer;
-  const guide = reviewerGuide(req.pluginDir, reviewer.modelId);
-  const refuterGuide = reviewerGuide(req.pluginDir, refuterProfile.modelId, 'Refuter');
-  let costUsd = 0;
-  let judgeCostUsd = 0;
-  let durationMs = 0;
-  let aborted: string | undefined;
-
   for (const c of suite.cases().filter((x) => !req.cases || req.cases.includes(x.name))) {
+    if (tally.aborted) break;
     const entry = { name: c.name, planted: c.defect !== null, runs: [] as ReviewRun[] };
     evaluation.cases.push(entry);
-    for (let i = 1; i <= REVIEW_EVAL_RUNS && !aborted; i++) {
-      const { workspace, trees } = await suite.prepare(c, req.version);
-      const dir = join(req.runDir, suite.mode, `${c.name}-${i}`);
-      mkdirSync(dir, { recursive: true });
-      console.log(`[${suite.mode}] ${c.name} ${i}/${REVIEW_EVAL_RUNS} in ${workspace}`);
-      const gate = await runGate(workspace);
-      const input: StepBInput = {
-        workspace,
-        pluginDir: req.pluginDir,
-        version: req.version,
-        profile: reviewer,
-        changed: await changedFiles(workspace, req.version, trees),
-        diffStat: await execOrThrow('git', trees ? ['diff', '--stat', trees.base, trees.round] : ['diff', '--stat'], workspace),
-        gate,
-        guide,
-        runDiff: trees?.runDiff,
-        reviewRules: trees?.reviewRules,
-        privateRecord: trees?.privateRecord,
-        feature: suite.feature(req.version),
-      };
-      const before = await treeState(workspace);
-      const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: stepBPrompt(input), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath });
-      costUsd += session.costUsd;
-      durationMs += session.durationMs;
-      usage.push(session.modelUsage);
-      aborted = usageLimitError(session.error);
-      if (aborted) break;
-      const reports = subagentReports(transcriptPath, 'LOOP-REVIEW-FINDINGS');
-      const scorer: ReviewScorer = {
-        judge: judgeCatch,
-        refute: (sent) =>
-          runSession({ mode: suite.mode, cwd: workspace, prompt: refuterPrompt({ ...input, profile: refuterProfile }, sent, refuterGuide), pluginDir: req.pluginDir, profile: req.profile, oracle: req.oracle, transcriptPath: join(dir, 'refuter-transcript.jsonl') }).then((r) => ({
-            ...r,
-            result: subagentReports(join(dir, 'refuter-transcript.jsonl'), 'LOOP-REFUTER-RESULTS').at(-1),
-          })),
-      };
-      const scored = await scoreReviewReport(c.defect, reports[reports.length - 1], atLeast(req.version, REFUTER_FROM), scorer);
-      judgeCostUsd += scored.judgeCostUsd;
-      failures.push(...scored.failures.map((f) => `${c.name}-${i}: ${f}`));
-      const refuter = scored.refuter;
-      if (refuter) {
-        costUsd += refuter.costUsd;
-        durationMs += refuter.durationMs;
-        usage.push(refuter.modelUsage);
-        aborted = usageLimitError(refuter.error);
-      }
-      const run = reviewRun(scored.score, {
-        gateGreen: gate.test && gate.typecheck && gate.lint,
-        touched: (await treeState(workspace)) !== before,
-        costUsd: session.costUsd + (refuter?.costUsd ?? 0),
-        durationMs: session.durationMs + (refuter?.durationMs ?? 0),
-        error: session.error,
-      });
-      entry.runs.push(run);
-      if (aborted) break;
-      if (session.error) failures.push(`${c.name}-${i}: ${session.error}`);
+    for (let i = 1; i <= REVIEW_EVAL_RUNS && !tally.aborted; i++) {
+      const name = `${c.name}-${i}`;
+      const run = tally.add(name, await reviewOnce(suite, req, c, join(req.runDir, suite.mode, name)));
+      if (run) entry.runs.push(run);
     }
-    if (aborted) break;
   }
 
-  const runs = evaluation.cases.flatMap((c) => c.runs);
-  const merged: Record<string, ModelUsage> = {};
-  usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = reviewChecks(runs, atLeast(req.version, REFUTER_FROM));
-  return {
-    ...base,
-    durationMs,
-    costUsd,
-    harnessCostUsd: judgeCostUsd,
-    questionsAsked: req.oracle.asked - askedBefore,
-    tokens: sumTokens(merged),
-    models: [...new Set(usage.flatMap((u) => Object.keys(u)))],
-    e2e: { pass: Object.values(checks).every(Boolean), checks },
-    reviewerEval: evaluation,
-    error: failures.length ? failures.join(' | ') : undefined,
-    aborted,
-  };
+  const checks = reviewChecks(evaluation.cases.flatMap((c) => c.runs), atLeast(req.version, REFUTER_FROM));
+  return { ...base, ...tally.result(checks), reviewerEval: evaluation };
 }

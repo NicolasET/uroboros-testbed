@@ -3,12 +3,12 @@
 // cannot: whether the verifier catches a defect only a running product shows (detection), and whether it reports
 // failures that are not there (noise). No pipeline runs; the feature is the reference implementation.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
+import { basename, join } from 'node:path';
 import { ROOT, SCENARIO_DIR, VERIFY_EVAL_RUNS, VERIFY_EVAL_VERSION, type Mode } from './config.ts';
 import { exec, execOrThrow } from './exec.ts';
 import { decisionLog, type FixedFeature } from './fixed-feature.ts';
 import type { RoleProfile } from './model-profile.ts';
+import { emptyRun, EvalTally, type OneRun } from './one-run.ts';
 import type { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { runSession } from './session.ts';
@@ -207,6 +207,46 @@ export const PAUSE_VERIFY: VerifySuite = {
 /** Runs the `verify` mode. */
 export const runVerifyMode = (req: VerifyModeRequest): Promise<ModeResult> => runVerifierEval(PAUSE_VERIFY, req);
 
+/** Runs one case of a verifier eval once and scores it, its transcript under `dir`. */
+export async function verifyOnce(suite: VerifySuite, req: VerifyModeRequest, c: VerifyCase, dir: string): Promise<OneRun<VerifyRun>> {
+  const one = emptyRun<VerifyRun>();
+  const { asked, costUsd: oracleCost } = req.oracle;
+  const workspace = await suite.prepare(c, req.version);
+  mkdirSync(dir, { recursive: true });
+  console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
+  const changed = (await execOrThrow('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], workspace)).trim();
+  // The commit before the feature: the product before it, as the plugin's `BASE TREE` would record it. No `^{tree}`: cmd.exe, the shell on Windows, strips the caret.
+  const baseTree = (await execOrThrow('git', ['log', '-1', '--format=%T', 'HEAD~1'], workspace)).trim();
+  const transcriptPath = join(dir, 'transcript.jsonl');
+  const session = await runSession({
+    mode: suite.mode,
+    cwd: workspace,
+    // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
+    prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree, suite.feature(req.version)),
+    pluginDir: req.pluginDir,
+    profile: req.profile,
+    oracle: req.oracle,
+    transcriptPath,
+  });
+  one.costUsd = session.costUsd;
+  one.durationMs = session.durationMs;
+  one.usage.push(session.modelUsage);
+  one.questionsAsked = req.oracle.asked - asked;
+  one.harnessCostUsd = req.oracle.costUsd - oracleCost;
+  one.aborted = usageLimitError(session.error);
+  if (one.aborted) return one;
+  const status = await exec('git', ['status', '--porcelain'], workspace);
+  one.run = {
+    ...scoreRun(verifierReports(transcriptPath).at(-1), c),
+    touched: status.output.trim() !== '',
+    costUsd: session.costUsd,
+    durationMs: session.durationMs,
+    error: session.error,
+  };
+  if (session.error) one.failures.push(session.error);
+  return one;
+}
+
 /** Runs every case of a verifier eval `VERIFY_EVAL_RUNS` times, sequentially, and scores the mode. */
 export async function runVerifierEval(suite: VerifySuite, req: VerifyModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
@@ -214,71 +254,18 @@ export async function runVerifierEval(suite: VerifySuite, req: VerifyModeRequest
   const notApplicable = suite.notApplicable(req.version, req.pluginDir);
   if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
-  const askedBefore = req.oracle.asked;
-  const oracleCostBefore = req.oracle.costUsd;
-  const usage: Record<string, ModelUsage>[] = [];
-  const failures: string[] = [];
+  const tally = new EvalTally();
   const evaluation: VerifierEval = { version: suite.evalVersion, cases: [] };
-  let costUsd = 0;
-  let durationMs = 0;
-  let aborted: string | undefined;
-
   for (const c of suite.cases(req.version).filter((x) => !req.cases || req.cases.includes(x.name))) {
+    if (tally.aborted) break;
     const entry = { name: c.name, expectFail: hasDefect(c), runs: [] as VerifyRun[] };
     evaluation.cases.push(entry);
-    for (let i = 1; i <= VERIFY_EVAL_RUNS && !aborted; i++) {
-      const workspace = await suite.prepare(c, req.version);
-      const dir = join(req.runDir, suite.mode, `${c.name}-${i}`);
-      mkdirSync(dir, { recursive: true });
-      console.log(`[${suite.mode}] ${c.name} ${i}/${VERIFY_EVAL_RUNS} in ${workspace}`);
-      const changed = (await execOrThrow('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], workspace)).trim();
-      // The commit before the feature: the product before it, as the plugin's `BASE TREE` would record it. No `^{tree}`: cmd.exe, the shell on Windows, strips the caret.
-      const baseTree = (await execOrThrow('git', ['log', '-1', '--format=%T', 'HEAD~1'], workspace)).trim();
-      const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({
-        mode: suite.mode,
-        cwd: workspace,
-        // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
-        prompt: promptFor(workspace, req.pluginDir, req.verifier ?? req.profile, changed, req.version, baseTree, suite.feature(req.version)),
-        pluginDir: req.pluginDir,
-        profile: req.profile,
-        oracle: req.oracle,
-        transcriptPath,
-      });
-      costUsd += session.costUsd;
-      durationMs += session.durationMs;
-      usage.push(session.modelUsage);
-      aborted = usageLimitError(session.error);
-      if (aborted) break;
-      const reports = verifierReports(transcriptPath);
-      const status = await exec('git', ['status', '--porcelain'], workspace);
-      entry.runs.push({
-        ...scoreRun(reports[reports.length - 1], c),
-        touched: status.output.trim() !== '',
-        costUsd: session.costUsd,
-        durationMs: session.durationMs,
-        error: session.error,
-      });
-      if (session.error) failures.push(`${c.name}-${i}: ${session.error}`);
+    for (let i = 1; i <= VERIFY_EVAL_RUNS && !tally.aborted; i++) {
+      const name = `${c.name}-${i}`;
+      const run = tally.add(name, await verifyOnce(suite, req, c, join(req.runDir, suite.mode, name)));
+      if (run) entry.runs.push(run);
     }
-    if (aborted) break;
   }
 
-  const runs = evaluation.cases.flatMap((c) => c.runs);
-  const merged: Record<string, ModelUsage> = {};
-  usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = verifyChecks(runs);
-  return {
-    ...base,
-    durationMs,
-    costUsd,
-    harnessCostUsd: req.oracle.costUsd - oracleCostBefore,
-    questionsAsked: req.oracle.asked - askedBefore,
-    tokens: sumTokens(merged),
-    models: [...new Set(usage.flatMap((u) => Object.keys(u)))],
-    e2e: { pass: Object.values(checks).every(Boolean), checks },
-    verifierEval: evaluation,
-    error: failures.length ? failures.join(' | ') : undefined,
-    aborted,
-  };
+  return { ...base, ...tally.result(verifyChecks(evaluation.cases.flatMap((c) => c.runs))), verifierEval: evaluation };
 }

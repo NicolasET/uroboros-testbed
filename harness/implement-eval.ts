@@ -5,14 +5,14 @@
 // implement takes from the first implementer to the session's end, what the session costs, and how many implementers ran
 // at once. From 0.25.0 the plugin is measured twice: as it runs by default, and with `--parallel=3`, one implementer per story.
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import type { ModelUsage } from '@anthropic-ai/claude-agent-sdk';
+import { basename, dirname, join, resolve } from 'node:path';
 import { everyTaskChecked } from './checks.ts';
 import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
 import { implementPlan } from './implement-pilot.ts';
 import { readImplementerTimeline, summarizeImplementers, type ImplementerSummary } from './implementers.ts';
 import { modelFlags, type RoleProfile } from './model-profile.ts';
+import { emptyRun, EvalTally, type OneRun } from './one-run.ts';
 import { Oracle } from './oracle.ts';
 import { sumTokens, usageLimitError, type ModeResult } from './results.ts';
 import { markerFields } from './run-marker.ts';
@@ -239,6 +239,32 @@ export function implementChecks(runs: ImplementRun[], expected: number, version:
   };
 }
 
+/** Runs one variant of an implement eval once and measures it, its transcript under `dir`. */
+export async function implementOnce(suite: ImplementSuite, req: ImplementModeRequest, variant: ImplementVariant, dir: string): Promise<OneRun<ImplementRun>> {
+  const one = emptyRun<ImplementRun>();
+  const oracle = new Oracle(readFileSync(suite.truth, 'utf8'), req.oracleLog);
+  const workspace = await suite.prepare(req.version, req.profile, req.implementer);
+  mkdirSync(dir, { recursive: true });
+  console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
+  const transcriptPath = join(dir, 'transcript.jsonl');
+  const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
+  one.costUsd = session.costUsd;
+  one.durationMs = session.durationMs;
+  one.usage.push(session.modelUsage);
+  one.questionsAsked = oracle.asked;
+  one.harnessCostUsd = oracle.costUsd;
+  one.aborted = usageLimitError(session.error);
+  if (one.aborted) return one;
+  // Measuring must never crash the run: a run that could not be measured is recorded as a failure.
+  try {
+    one.run = await measureRun(suite, workspace, transcriptPath, session, oracle.asked, req.version);
+  } catch (e) {
+    one.failures.push(`measuring: ${String(e).slice(0, 300)}`);
+  }
+  if (session.error) one.failures.push(session.error);
+  return one;
+}
+
 /** Runs every variant of an implement eval `IMPLEMENT_EVAL_RUNS` times (a pilot: the named variants once), sequentially, and measures each run. */
 export async function runImplementEval(suite: ImplementSuite, req: ImplementModeRequest): Promise<ModeResult> {
   const startedAt = new Date().toISOString();
@@ -246,55 +272,19 @@ export async function runImplementEval(suite: ImplementSuite, req: ImplementMode
   const notApplicable = suite.notApplicable(req.version);
   if (notApplicable) return { ...base, durationMs: 0, costUsd: 0, tokens: sumTokens({}), models: [], e2e: { pass: true, checks: {} }, notApplicable };
 
-  const oracle = new Oracle(readFileSync(suite.truth, 'utf8'), req.oracleLog);
+  const tally = new EvalTally();
   const plan = implementPlan(suite.variants(req.version), IMPLEMENT_EVAL_RUNS, req.cases);
   const evaluation: ImplementEval = { version: suite.evalVersion, variants: plan.variants.map((v) => ({ ...v, runs: [] })) };
-  const usage: Record<string, ModelUsage>[] = [];
-  const failures: string[] = [];
-  let costUsd = 0;
-  let durationMs = 0;
-  let aborted: string | undefined;
-
   // The variants alternate run by run, so a slower hour of the API weighs on each of them alike.
-  for (let i = 1; i <= plan.runs && !aborted; i++) {
+  for (let i = 1; i <= plan.runs && !tally.aborted; i++) {
     for (const variant of evaluation.variants) {
-      const workspace = await suite.prepare(req.version, req.profile, req.implementer);
-      const dir = join(req.runDir, suite.mode, `${variant.name}-${i}`);
-      mkdirSync(dir, { recursive: true });
-      console.log(`[${suite.mode}] ${variant.name} ${i}/${plan.runs} in ${workspace}`);
-      const askedBefore = oracle.asked;
-      const transcriptPath = join(dir, 'transcript.jsonl');
-      const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.profile, oracle, transcriptPath });
-      costUsd += session.costUsd;
-      durationMs += session.durationMs;
-      usage.push(session.modelUsage);
-      aborted = usageLimitError(session.error);
-      if (aborted) break;
-      // Measuring must never crash the run: a run that could not be measured is recorded as a failure.
-      try {
-        variant.runs.push(await measureRun(suite, workspace, transcriptPath, session, oracle.asked - askedBefore, req.version));
-      } catch (e) {
-        failures.push(`${variant.name}-${i}: measuring: ${String(e).slice(0, 300)}`);
-      }
-      if (session.error) failures.push(`${variant.name}-${i}: ${session.error}`);
+      if (tally.aborted) break;
+      const name = `${variant.name}-${i}`;
+      const run = tally.add(name, await implementOnce(suite, req, variant, join(req.runDir, suite.mode, name)));
+      if (run) variant.runs.push(run);
     }
   }
 
-  const runs = evaluation.variants.flatMap((v) => v.runs);
-  const merged: Record<string, ModelUsage> = {};
-  usage.forEach((u, i) => Object.entries(u).forEach(([model, mu]) => (merged[`${model}#${i}`] = mu)));
-  const checks = implementChecks(runs, plan.runs * evaluation.variants.length, req.version);
-  return {
-    ...base,
-    durationMs,
-    costUsd,
-    harnessCostUsd: oracle.costUsd,
-    questionsAsked: oracle.asked,
-    tokens: sumTokens(merged),
-    models: [...new Set(usage.flatMap((u) => Object.keys(u)))],
-    e2e: { pass: Object.values(checks).every(Boolean), checks },
-    implementEval: evaluation,
-    error: failures.length ? failures.join(' | ') : undefined,
-    aborted,
-  };
+  const checks = implementChecks(evaluation.variants.flatMap((v) => v.runs), plan.runs * evaluation.variants.length, req.version);
+  return { ...base, ...tally.result(checks), implementEval: evaluation };
 }
