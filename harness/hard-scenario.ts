@@ -30,6 +30,8 @@ export interface HardCase {
   overlay: string | null;
   /** The acceptance criteria (`AC-<n>`) the defect can break in some order of steps its text allows: a verifier `fail` on one is a catch. */
   expectFail: string[];
+  /** What else fixes the rule the defect breaks: decisions of the log, lines of goal.md outside its criteria. A probe that fails on one is a catch too. */
+  alsoNamed?: string[];
   /** The planted defect in plain words, for the reviewer eval's judge; null for the clean copy. */
   defect: string | null;
 }

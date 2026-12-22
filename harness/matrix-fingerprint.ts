@@ -15,6 +15,7 @@ import type { ModelsFile } from './models-file.ts';
 import type { Fingerprint, MatrixCase, MatrixConfig } from './matrix-unit.ts';
 import { readRefuteLists } from './refute-eval.ts';
 import { PAUSE_REVIEW, readReviewCases, refuterPrompt, REVIEW_DIR, stepBPrompt, type StepBInput } from './review-eval.ts';
+import { verifyCase } from './verify-hard-eval.ts';
 import { HARD_REVIEW } from './review-hard-eval.ts';
 import type { VariantRole } from './role-variant.ts';
 import { MEDIUM_DIR } from './small-eval.ts';
@@ -65,7 +66,7 @@ function sources({ mode, case: name }: MatrixCase): { paths: string[]; entry: un
     }
     case 'verify-hard': {
       const c = entry(readHardCases(), name);
-      return { paths: [...hardProduct, ...hardFeature('verify'), ...overlay(HARD_DIR, c.overlay)], entry: c.expectFail };
+      return { paths: [...hardProduct, ...hardFeature('verify'), ...overlay(HARD_DIR, c.overlay)], entry: verifyCase(c) };
     }
     case 'refute': {
       const list = entry(readRefuteLists(), name);

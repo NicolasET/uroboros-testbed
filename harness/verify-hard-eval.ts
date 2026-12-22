@@ -1,14 +1,24 @@
 // The hard verifier eval (`verify-hard` mode): the verify eval's measure on the hard scenario. The verifier is dispatched
 // with the V1 prompt of a large run (goal.md and plan.md) on the reference migration with one planted defect, committed
 // over the earlier feature, and on a clean copy. A `fail` on a criterion the defect breaks is a catch.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { VERIFY_HARD_EVAL_VERSION } from './config.ts';
 import { execOrThrow } from './exec.ts';
-import { copyHardFeature, createHardBase, hardFeature, hardNotApplicable, layChange, readHardCases, type HardCase } from './hard-scenario.ts';
+import { copyHardFeature, createHardBase, HARD_DIR, hardFeature, hardNotApplicable, layChange, readHardCases, type HardCase } from './hard-scenario.ts';
 import type { ModeResult } from './results.ts';
 import { runVerifierEval, verifierAvailable, type VerifyCase, type VerifyModeRequest, type VerifySuite } from './verify-eval.ts';
 
-/** A hard case as the verifier eval scores it: every criterion it names counts for a scenario `fail` and for a probe `fail` alike. */
-export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: c.expectFail });
+const goalLines = readFileSync(join(HARD_DIR, 'feature-goal', 'goal.md'), 'utf8').split('\n');
+/** `goal.md:<line>` of a criterion: some verifiers name it by its line alone. */
+const lineOf = (criterion: string): string => `goal.md:${goalLines.findIndex((l) => l.startsWith(`- ${criterion}:`)) + 1}`;
+
+/**
+ * A hard case as the verifier eval scores it. A scenario `fail` counts on a criterion the case names; a probe `fail` on
+ * one too, by its id or its line, and on what else fixes the same rule: on 2026-12-22 Haiku named `rank-empty`'s missing
+ * field as a breach of D1 and of the goal condition, which was a catch and scored as a miss.
+ */
+export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: [...c.expectFail, ...c.expectFail.map(lineOf), ...(c.alsoNamed ?? [])] });
 
 /** The earlier feature committed, then the change and the feature artifacts (state file after the first round's review) committed on top. */
 export async function prepareVerifyHard(c: VerifyCase, version: string): Promise<string> {

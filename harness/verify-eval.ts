@@ -167,7 +167,7 @@ export function scoreRun(report: string | undefined, c: VerifyCase): Pick<Verify
   const fails = results.filter((r) => r.outcome === 'fail');
   const probeFails = probes.filter((p) => p.outcome === 'fail');
   const hitsExpected = (ids: string[]) => ids.some((id) => expected.has(id));
-  const namesExpected = (source: string) => (c.expectProbe ?? []).some((fr) => new RegExp(`\\b${fr}\\b`).test(source));
+  const namesExpected = (source: string) => (c.expectProbe ?? []).some((fr) => new RegExp(`\\b${fr.replaceAll('.', '\\.')}\\b`).test(source));
   return {
     reported: true,
     caught: hasDefect(c) ? fails.some((r) => hitsExpected(r.ids)) || probeFails.some((p) => namesExpected(p.source)) : undefined,

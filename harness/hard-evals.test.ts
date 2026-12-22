@@ -11,7 +11,7 @@ import { HARD_IMPLEMENT_VARIANTS, prepareImplementHard } from './implement-hard-
 import type { RoleProfile } from './model-profile.ts';
 import { prepareReviewHard } from './review-hard-eval.ts';
 import { stepBPrompt, type StepBInput } from './review-eval.ts';
-import { promptFor } from './verify-eval.ts';
+import { promptFor, scoreRun } from './verify-eval.ts';
 import { prepareVerifyHard, verifyCase } from './verify-hard-eval.ts';
 import { runGate, runHiddenTestFile, type HiddenTestsResult } from './verify.ts';
 
@@ -93,7 +93,19 @@ describe('hard evals: the dispatches', () => {
 
   it('the verifier counts a probe fail on a criterion its case names like a scenario fail', () => {
     const ids = verifyCase(cases.find((c) => c.name === 'ids-restart')!);
-    assert.deepEqual(ids.expectProbe, ['AC-8']);
+    assert.deepEqual(ids.expectProbe, ['AC-8', 'goal.md:17', 'D6']);
+  });
+
+  it('a probe that names the rule a defect breaks by its decision or its line is a catch; one that names another rule is not', () => {
+    const c = verifyCase(cases.find((k) => k.name === 'rank-empty')!);
+    const caught = (source: string) => scoreRun(`VERIFIER-REPORT\nresults:\n  - id: AC-1\n    outcome: pass\nprobes:\n  - id: P1\n    source: ${source}\n    kind: positive\n    outcome: fail\n`, c).caught;
+    for (const source of ['goal.md:10 (AC-1)', 'goal.md:10', 'goal.md:5 and D1 (loop-state.md:32)', 'goal.md:5 (the fields of `Listing`)']) assert.equal(caught(source), true, source);
+    for (const source of ['D13 (loop-state.md:44)', 'goal.md:50', 'goal.md:17 (AC-8)']) assert.equal(caught(source), false, source);
+  });
+
+  it('every decision a case names is one of the log', () => {
+    const log = readFileSync(join(HARD_DIR, 'feature-goal', 'state', 'verify.md'), 'utf8');
+    for (const id of cases.flatMap((c) => c.alsoNamed ?? []).filter((n) => n.startsWith('D'))) assert.match(log, new RegExp(`^- ${id} `, 'm'));
   });
 });
 
