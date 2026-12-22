@@ -3,7 +3,7 @@
 FROM node:24-bookworm-slim
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates curl git jq lsof procps python3 \
+  && apt-get install -y --no-install-recommends ca-certificates curl git iproute2 jq lsof procps python3 \
   && rm -rf /var/lib/apt/lists/* \
   # The harness (root) works in repositories the session's user owns, and reads the ones it wrote.
   && git config --system --add safe.directory '*'
