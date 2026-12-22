@@ -6,8 +6,10 @@ import { IDLE_CLOSE_MS, ROOT, SESSION_TIMEOUT_MS, WORKSPACES_ROOT, type Mode } f
 import type { RoleProfile } from './model-profile.ts';
 import type { AskedQuestion, Oracle } from './oracle.ts';
 import { readQuestionHook, type QuestionRules } from './question-hook.ts';
+import { redact } from './redact.ts';
 import { raiseAnswers, roleChoicesFromFlags } from './raise-question.ts';
 import { sessionTmp, tempEnv } from './run-temp.ts';
+import { asSessionUser, giveTo, sessionUser } from './session-user.ts';
 import { killsHarness, outsidePath, type Fence } from './sandbox.ts';
 import { userTurns } from './user-turns.ts';
 
@@ -101,12 +103,15 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
   mkdirSync(tmp, { recursive: true });
   const fence: Fence = { allowed: [req.cwd, ...(req.pluginDir ? [req.pluginDir] : []), tmp, ...(req.extraAllowed ?? [])], sensitive: [ROOT, WORKSPACES_ROOT, homedir()], cwd: req.cwd };
   const rules = hookRules(req.pluginDir);
+  const user = sessionUser();
+  await giveTo(user, [req.cwd, tmp]);
 
   try {
     for await (const m of query({
       prompt: turns.input(),
       options: {
         cwd: req.cwd,
+        ...asSessionUser(user),
         ...(req.pluginDir ? { plugins: [{ type: 'local' as const, path: req.pluginDir }] } : {}),
         model: req.profile.alias,
         effort: req.profile.effort,
@@ -118,6 +123,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
         // in canUseTool. Every other tool is approved there instead.
         permissionMode: 'default',
         abortController,
+        // The model a session runs a command with can read this environment: `redact` keeps the credential out of what is written.
         env: { ...process.env, ...tempEnv(tmp) },
         // Reads inside the workspace need no permission; everything else comes here, subagents' calls included.
         canUseTool: async (toolName, toolInput, { blockedPath }) => {
@@ -143,7 +149,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
         },
       },
     })) {
-      appendFileSync(req.transcriptPath, JSON.stringify(m) + '\n');
+      appendFileSync(req.transcriptPath, redact(JSON.stringify(m)) + '\n');
       if (m.type === 'system' && m.subtype === 'init') outcome.sessionId = m.session_id;
       if (req.stopWhen?.(m)) {
         outcome.stopped = true;

@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { sessionUser } from './session-user.ts';
 
 export interface SessionFiles {
   /** The main thread: one line per entry, a request's usage on its assistant entries. */
@@ -39,7 +40,7 @@ export function subagentRequests(jsonl: string): SubagentMeta['requests'] {
   return [...byId.values()];
 }
 
-export const claudeProjectsDir = (): string => join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects');
+export const claudeProjectsDir = (): string => join(process.env.CLAUDE_CONFIG_DIR ?? join(sessionUser()?.home ?? homedir(), '.claude'), 'projects');
 
 /** Claude Code names a project's folder after its working directory, every character but a letter or a digit as `-`. */
 export const projectSlug = (cwd: string): string => cwd.replace(/[^a-zA-Z0-9]/g, '-');

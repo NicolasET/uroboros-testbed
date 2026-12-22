@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { withoutCredentials } from './redact.ts';
 
 export interface ExecResult {
   code: number;
@@ -9,7 +10,7 @@ export interface ExecResult {
 export function exec(command: string, args: string[], cwd: string, timeoutMs = 10 * 60 * 1000, extraEnv: Record<string, string> = {}): Promise<ExecResult> {
   return new Promise((resolve) => {
     // A child test runner must not inherit NODE_TEST_CONTEXT (it would report to our runner, not print TAP).
-    const { NODE_TEST_CONTEXT: _inherited, ...env } = process.env;
+    const { NODE_TEST_CONTEXT: _inherited, ...env } = withoutCredentials();
     const child = spawn(command, args, { cwd, shell: process.platform === 'win32', env: { ...env, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     child.stdout.on('data', (chunk) => (output += chunk));

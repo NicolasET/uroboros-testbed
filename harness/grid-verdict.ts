@@ -20,7 +20,7 @@ interface CleanPolicy {
  * that a reviewer may rightly name on `review-hard`'s clean copy (the maintainer's decision, 2026-12-08; the README's
  * hard evals section lists them), so its cells are decided by the planted defects alone and its clean copy is data.
  */
-const CLEAN_IS_DATA: Partial<Record<Mode, string>> = {
+export const CLEAN_IS_DATA: Partial<Record<Mode, string>> = {
   'review-hard': 'data only: the scenario leaves two points undecided',
 };
 

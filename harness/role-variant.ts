@@ -1,5 +1,6 @@
 import type { EffortLevel } from '@anthropic-ai/claude-agent-sdk';
 import type { Mode } from './config.ts';
+import { readModels } from './models-file.ts';
 
 /** The roles a run may put on another model and effort, one per run. */
 export const VARIANT_ROLES = ['reviewer', 'verifier', 'implementer', 'refuter', 'orchestrator'] as const;
@@ -27,8 +28,10 @@ export const VARIANT_DEFAULT_MODES: Record<VariantRole, readonly Mode[]> = {
   orchestrator: ['default', 'medium'],
 };
 
-export const MODEL_ALIASES = ['fable', 'opus', 'sonnet', 'haiku'] as const;
-export type ModelAlias = (typeof MODEL_ALIASES)[number];
+const { families } = readModels();
+/** The families `grid/models.json` lists; each alias resolves to its latest release. */
+export const MODEL_ALIASES: readonly string[] = Object.keys(families);
+export type ModelAlias = string;
 export const EFFORTS: readonly EffortLevel[] = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 /**
@@ -36,12 +39,7 @@ export const EFFORTS: readonly EffortLevel[] = ['low', 'medium', 'high', 'xhigh'
  * Opus 5.5, Sonnet 5.5 and Haiku 5.5 take all five). A cell outside this table does not exist: it is recorded so, never
  * run and never counted as a failure.
  */
-export const ACCEPTED_EFFORTS: Record<ModelAlias, readonly EffortLevel[]> = {
-  fable: EFFORTS,
-  opus: EFFORTS,
-  sonnet: EFFORTS,
-  haiku: EFFORTS,
-};
+export const ACCEPTED_EFFORTS: Record<ModelAlias, readonly EffortLevel[]> = Object.fromEntries(Object.entries(families).map(([alias, f]) => [alias, f.efforts]));
 
 /** One role on a model and effort other than the role model's: `--reviewer=sonnet:high`. Every other role stays on the role model. */
 export interface RoleVariant {
@@ -53,14 +51,14 @@ export interface RoleVariant {
 /** Reads `<alias>:<effort>`, the form uroboros takes for its own role flags. */
 export function parseVariant(role: VariantRole, value: string): RoleVariant {
   const [alias, effort] = value.split(':');
-  if (!alias || !(MODEL_ALIASES as readonly string[]).includes(alias)) throw new Error(`--${role}: unknown model "${alias ?? ''}" (one of ${MODEL_ALIASES.join(', ')})`);
+  if (!alias || !MODEL_ALIASES.includes(alias)) throw new Error(`--${role}: unknown model "${alias ?? ''}" (one of ${MODEL_ALIASES.join(', ')})`);
   if (!effort || !(EFFORTS as readonly string[]).includes(effort)) throw new Error(`--${role}: unknown effort "${effort ?? ''}" (one of ${EFFORTS.join(', ')})`);
-  return { role, alias: alias as ModelAlias, effort: effort as EffortLevel };
+  return { role, alias, effort: effort as EffortLevel };
 }
 
 /** Why a variant's cell does not exist — its model takes no such effort — or undefined when it does. */
 export function missingCell(variant: Pick<RoleVariant, 'alias' | 'effort'>, accepted: Record<ModelAlias, readonly EffortLevel[]> = ACCEPTED_EFFORTS): string | undefined {
-  return accepted[variant.alias].includes(variant.effort) ? undefined : `does not exist: ${variant.alias} takes no \`${variant.effort}\` effort`;
+  return accepted[variant.alias]?.includes(variant.effort) ? undefined : `does not exist: ${variant.alias} takes no \`${variant.effort}\` effort`;
 }
 
 /** The directory name a variant's result is stored under, inside its version's `variants/`. */
