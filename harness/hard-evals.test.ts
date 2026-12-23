@@ -27,7 +27,7 @@ const failingCriteria = (hidden: HiddenTestsResult): string[] =>
 describe('hard evals: the scenario', { concurrency: 2 }, () => {
   it('names ten criteria in goal.md, a case per defect and a clean copy, and only criteria goal.md has', () => {
     assert.deepEqual(criteria, ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-9', 'AC-10']);
-    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'reject-id', 'quote-before', 'all-rejected', 'late-save', 'one-pass', 'csv-move', 'reject-after', 'crlf', 'report-warns', 'clean']);
+    assert.deepEqual(cases.map((c) => c.name), ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report', 'reject-id', 'quote-before', 'all-rejected', 'late-save', 'one-pass', 'csv-move', 'reject-after', 'crlf', 'report-warns', 'kept-lines', 'clean']);
     const both = ['skip-next', 'escaped-quote', 'ids-restart', 'rerun-guard', 'report'];
     assert.deepEqual(readHardCases('verify').map((c) => c.name), [...both, 'reject-id', 'quote-before', 'all-rejected', 'late-save', 'clean']);
     assert.deepEqual(readHardCases('review').map((c) => c.name), [...both, 'late-save', 'one-pass', 'csv-move', 'reject-after', 'crlf', 'report-warns', 'clean']);
@@ -54,7 +54,7 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
     const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
     assert.deepEqual([hidden.passed, hidden.total], [18, 18]);
     const proofs = await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS);
-    assert.deepEqual([proofs.passed, proofs.total], [5, 5]);
+    assert.deepEqual([proofs.passed, proofs.total], [6, 6]);
   });
 
   for (const c of cases.filter((k) => k.overlay)) {
@@ -63,7 +63,7 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
       layChange(workspace, c);
       assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
       const failing = failingCriteria(await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS));
-      // What only the reviewer eval plants is proved apart, so that no hidden test asks an implementer for it.
+      // What the verifier eval does not plant is proved apart, so that no hidden test asks an implementer for it.
       if (c.evals && !c.evals.includes('verify')) failing.push(...failingCriteria(await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS)));
       assert.ok(failing.length > 0, `${c.name} fails no hidden test`);
       for (const id of failing) assert.ok(c.expectFail.includes(id), `${c.name} fails ${id}, which its case does not name`);

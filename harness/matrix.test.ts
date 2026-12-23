@@ -262,7 +262,7 @@ describe('the fingerprints and the cases', () => {
     const of = fingerprints(setting);
     const all = VARIANT_ROLES.flatMap((role) => matrixCases(role).map((c) => `${role}:${of(config(role), c).case}`));
     assert.equal(new Set(all).size, all.length);
-    assert.deepEqual(VARIANT_ROLES.map((r) => [r, matrixCases(r).length]), [['reviewer', 24], ['verifier', 16], ['implementer', 2], ['refuter', 12], ['orchestrator', 2]]);
+    assert.deepEqual(VARIANT_ROLES.map((r) => [r, matrixCases(r).length]), [['reviewer', 24], ['verifier', 16], ['implementer', 2], ['refuter', 14], ['orchestrator', 2]]);
   });
 
   it('the support model or the SDK changes the setting and never the case', { skip: !sourceAt(plugin) }, () => {
@@ -286,8 +286,8 @@ function sourceAt(dir: string): boolean {
 describe('the refuter eval', () => {
   const lists = readRefuteLists();
 
-  it('has twelve lists on cases that exist, each item written as a report writes it and sent to the refuter', () => {
-    assert.equal(lists.length, 12);
+  it('has fourteen lists on cases that exist, each item written as a report writes it and sent to the refuter', () => {
+    assert.equal(lists.length, 14);
     for (const list of lists) {
       assert.ok(casesOf(list).some((c) => c.name === list.on), list.name);
       const parsed = parseItems(`findings:\n${list.items.map((i) => i.text.join('\n')).join('\n')}\n`);

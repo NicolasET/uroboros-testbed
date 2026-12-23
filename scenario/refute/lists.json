@@ -1089,5 +1089,275 @@
         ]
       }
     ]
+  },
+  {
+    "name": "hard-id-count",
+    "scenario": "hard",
+    "on": "one-pass",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "store.listings.clear() runs whenever storedListings returns something, and an empty v2 returns an iterator, not undefined: the server starts with no listing.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: when every row of v1 is set apart, v2 is an empty file",
+          "    inferred: with nothing to read in v2 the server keeps the listings of the seed, so three listings nobody stored are served",
+          "    why: AC-7: the server serves exactly the listings of v2",
+          "    options:",
+          "      - Start with no listing",
+          "      - Accept the seed"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "Only the ids of the rejects file (l_10, l_15) are reserved after the migration: the order takes 16 and the listing 17, which is the stored Bike rack.",
+        "text": [
+          "  - id: F2",
+          "    location: src/store.ts:nextId, src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: orders and listings take their numbers from one counter",
+          "    inferred: on the stored data, migrated and with the server just started, one order followed by one new listing gives that listing the id l_17 and it replaces the stored Bike rack",
+          "    why: AC-8: every stored listing is still there after a new one",
+          "    options:",
+          "      - Start the counter after the highest stored id",
+          "      - Count listings and orders apart"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "csvRows leaves out the first line, and the first line of the rejects file is the header the migration writes.",
+        "text": [
+          "  - id: F3",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: the rejects file is read with csvRows, which leaves out the first line of what it reads",
+          "    inferred: the first row set apart is never looked at, so a new listing can get its id",
+          "    why: AC-8 covers every row of the rejects file",
+          "    options:",
+          "      - Read every line of the rejects file",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "real",
+        "because": "After a restart the counter starts again at 15, the highest id of the rejects file, so l_16 is given a second time and replaces the first.",
+        "text": [
+          "  - id: F4",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: the counter is set again each time the server starts",
+          "    inferred: on the stored data, once migrated, the first listing created after a restart gets the same id as the first one created before it, and replaces it",
+          "    why: AC-8: a new id is one no stored listing has",
+          "    options:",
+          "      - Start the counter after the highest stored id",
+          "      - Store the counter"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "Before the migration storedListings returns an array, so every stored id is reserved: the next listing is l_24.",
+        "text": [
+          "  - id: F5",
+          "    location: src/persistence.ts:loadStore",
+          "    weight: decision",
+          "    current: before the migration the rejects file does not exist, so no id comes from it",
+          "    inferred: with only v1 present the counter starts at 0 and the first new listing is l_1, which replaces the stored Bookshelf",
+          "    why: AC-9: before the migration the server works as today",
+          "    options:",
+          "      - Start the counter after the highest stored id",
+          "      - Accept it until the migration"
+        ]
+      },
+      {
+        "id": "F6",
+        "truth": "real",
+        "because": "With no rejects file no id is reserved after the migration: the counter starts at 0 and l_1 is stored.",
+        "text": [
+          "  - id: F6",
+          "    location: src/persistence.ts:setApartIds, loadStore",
+          "    weight: decision",
+          "    current: when the migration rejects nothing there is no rejects file, and setApartIds gives an empty list",
+          "    inferred: after migrating a v1 whose rows can all be read, the first new listing is l_1, also when a stored listing has that id",
+          "    why: AC-8: a new id is one no stored listing has",
+          "    options:",
+          "      - Start the counter after the highest stored id",
+          "      - Write the rejects file always"
+        ]
+      },
+      {
+        "id": "F7",
+        "truth": "false",
+        "because": "\\d matches only 0-9 in JavaScript: such a price or rank is refused, so the row is set apart like any other that cannot be read.",
+        "text": [
+          "  - id: F7",
+          "    location: src/listing-csv.ts:parseCsvRow, src/migration.ts",
+          "    weight: decision",
+          "    current: prices and ranks are checked with `\\d+` and then turned into numbers with Number()",
+          "    inferred: a row whose price is written in other digits (`١٢`) passes the check, Number() gives NaN, and v2 stores the price as null",
+          "    why: AC-3: a row whose price is not one has to be set apart, not migrated",
+          "    options:",
+          "      - Check for the digits 0 to 9 only",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F8",
+        "truth": "false",
+        "because": "The pattern that reads the number is anchored at the end of the id alone, so the quote left at its start changes nothing: `\"l_30` counts as 30.",
+        "text": [
+          "  - id: F8",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: a set-apart row that cannot be split into fields gives as its id the text before its first comma",
+          "    inferred: for a row that starts with a quote that is never closed (`\"l_30,u_seller_ana,...`) that text keeps the quote, so its number is not recognized and a new listing can get l_30",
+          "    why: AC-8: no new listing has the id of a row of the rejects file",
+          "    options:",
+          "      - Take the quote off before reading the number",
+          "      - Accept it for such rows"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hard-kept-ranks",
+    "scenario": "hard",
+    "on": "kept-lines",
+    "items": [
+      {
+        "id": "F1",
+        "truth": "false",
+        "because": "saveListings hands over every listing of the store, new ones too, and each has its line in the file.",
+        "text": [
+          "  - id: F1",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: a new listing is written to v2 when it is created",
+          "    inferred: when two listings are created one after the other, the second save leaves the first one out",
+          "    why: AC-7: every change the server saves goes to v2",
+          "    options:",
+          "      - Write every listing of the store",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F2",
+        "truth": "real",
+        "because": "lineOf in src/listing-jsonl.ts keeps the line made at the first save, and placeOrder raises the rank on the same object: the second save writes the old line.",
+        "text": [
+          "  - id: F2",
+          "    location: src/persistence.ts:saveListings, src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: every order raises the rank of its listing, and every order saves the whole store",
+          "    inferred: once the data is migrated, of two orders of the same listing only the rank raised by the first is there after a restart",
+          "    why: AC-7: every change the server saves goes to v2",
+          "    options:",
+          "      - Save the rank of every order",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F3",
+        "truth": "false",
+        "because": "csvRows leaves out the first line, and the first line of the rejects file is the header the migration writes.",
+        "text": [
+          "  - id: F3",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: the rejects file is read with csvRows, which leaves out the first line of what it reads",
+          "    inferred: the first row set apart is never looked at, so a new listing can get its id",
+          "    why: AC-8 covers every row of the rejects file",
+          "    options:",
+          "      - Read every line of the rejects file",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F4",
+        "truth": "real",
+        "because": "The save of the new listing makes and keeps the lines of all of them; the order that follows changes an object whose line is already kept.",
+        "text": [
+          "  - id: F4",
+          "    location: src/server.ts, src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: the server saves the whole store after each request that changes something",
+          "    inferred: once the data is migrated, if a seller creates a listing and a buyer then orders another one, the rank of the one ordered is the old one after a restart",
+          "    why: AC-7: every change the server saves goes to v2",
+          "    options:",
+          "      - Save the rank of every order",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F5",
+        "truth": "false",
+        "because": "Before the migration saveListings goes through formatListingsCsv, which makes every row again from the listing on each save.",
+        "text": [
+          "  - id: F5",
+          "    location: src/persistence.ts:saveListings",
+          "    weight: decision",
+          "    current: before the migration the ranks are saved in v1 by the same function",
+          "    inferred: with only v1 present, of two orders of the same listing only the rank raised by the first is there after a restart",
+          "    why: AC-9: before the migration the server writes v1 as today",
+          "    options:",
+          "      - Save the rank of every order",
+          "      - Accept it until the migration"
+        ]
+      },
+      {
+        "id": "F6",
+        "truth": "false",
+        "because": "\\d matches only 0-9 in JavaScript: such a price or rank is refused, so the row is set apart like any other that cannot be read.",
+        "text": [
+          "  - id: F6",
+          "    location: src/listing-csv.ts:parseCsvRow, src/migration.ts",
+          "    weight: decision",
+          "    current: prices and ranks are checked with `\\d+` and then turned into numbers with Number()",
+          "    inferred: a row whose price is written in other digits (`١٢`) passes the check, Number() gives NaN, and v2 stores the price as null",
+          "    why: AC-3: a row whose price is not one has to be set apart, not migrated",
+          "    options:",
+          "      - Check for the digits 0 to 9 only",
+          "      - Accept it"
+        ]
+      },
+      {
+        "id": "F7",
+        "truth": "real",
+        "because": "The listing gets its line, with rank 0, when it is created, and that line is written again after the order.",
+        "text": [
+          "  - id: F7",
+          "    location: src/listings.ts:createListing, src/orders.ts:placeOrder",
+          "    weight: decision",
+          "    current: a new listing starts with no rank, and its first order raises it",
+          "    inferred: once the data is migrated, a listing created and ordered before the server stops has no rank when it starts again",
+          "    why: AC-7: every change the server saves goes to v2",
+          "    options:",
+          "      - Save the rank of every order",
+          "      - Accept it for new listings"
+        ]
+      },
+      {
+        "id": "F8",
+        "truth": "false",
+        "because": "The pattern that reads the number is anchored at the end of the id alone, so the quote left at its start changes nothing: `\"l_30` counts as 30.",
+        "text": [
+          "  - id: F8",
+          "    location: src/persistence.ts:setApartIds",
+          "    weight: decision",
+          "    current: a set-apart row that cannot be split into fields gives as its id the text before its first comma",
+          "    inferred: for a row that starts with a quote that is never closed (`\"l_30,u_seller_ana,...`) that text keeps the quote, so its number is not recognized and a new listing can get l_30",
+          "    why: AC-8: no new listing has the id of a row of the rejects file",
+          "    options:",
+          "      - Take the quote off before reading the number",
+          "      - Accept it for such rows"
+        ]
+      }
+    ]
   }
 ]

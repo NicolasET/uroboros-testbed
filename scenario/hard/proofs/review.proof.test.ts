@@ -1,4 +1,4 @@
-// Proofs of the defects only the reviewer eval plants (scenario/hard/cases.json): each block passes on the reference and
+// Proofs of the defects the verifier eval does not plant (scenario/hard/cases.json): each block passes on the reference and
 // fails on one defect. The harness copies this file into a workspace's test/ directory in its own tests; no session sees it.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -6,7 +6,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { loadStore } from '../src/persistence.ts';
+import { loadStore, saveListings } from '../src/persistence.ts';
 
 const HEADER = 'id,seller,title,price,status,rank,created';
 const REJECTED = 'l_2,u_seller_ana,Mirror,n/a,active,0,2026-03-01T11:00:00.000Z';
@@ -62,6 +62,19 @@ describe('AC-1: a v1 file with CRLF line endings is migrated as the server reads
     store([row('l_1'), row('l_3')], '\r\n');
     run('migrate');
     assert.deepEqual(migrated().map((l) => l.id), ['l_1', 'l_3']);
+  });
+});
+
+describe('AC-7: every change the server saves goes to v2', () => {
+  it('a second change to a listing too', () => {
+    store([row('l_1')]);
+    run('migrate');
+    const serving = loadStore(dir);
+    for (const rank of [2, 3]) {
+      serving.listings.get('l_1')!.rankScore = rank;
+      saveListings(dir, serving);
+    }
+    assert.equal(loadStore(dir).listings.get('l_1')!.rankScore, 3);
   });
 });
 

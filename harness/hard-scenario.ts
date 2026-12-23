@@ -25,7 +25,8 @@ export const HARD_FROM = '1.3.0';
 export const hardNotApplicable = (version: string): string | undefined =>
   atLeast(version, HARD_FROM) ? undefined : `the hard evals reproduce the dispatches of uroboros ${HARD_FROM} and later`;
 
-export type HardEval = 'review' | 'verify';
+/** `refute`: a product only the refuter's fixed lists stand on. */
+export type HardEval = 'review' | 'verify' | 'refute';
 
 /** One case of the hard reviewer and verifier evals: the reference migration with one planted defect, or the clean copy. */
 export interface HardCase {
