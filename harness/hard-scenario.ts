@@ -35,7 +35,7 @@ export interface HardCase {
   evals?: HardEval[];
   /** Directory under `scenario/hard/` copied over the reference; null for the clean copy. */
   overlay: string | null;
-  /** The evals whose product takes the reference's corrections (`CORRECTED`) under the defect. */
+  /** The verifier eval's clean copy only: it takes the reference's corrections (`CORRECTED`) and a layer of its own (`CLEAN_COPY`). */
   correctedFor?: HardEval[];
   /** The acceptance criteria (`AC-<n>`) the defect can break in some order of steps its text allows: a verifier `fail` on one is a catch. */
   expectFail: string[];
@@ -73,6 +73,13 @@ export async function createHardBase(mode: Mode): Promise<string> {
  */
 export const CORRECTED = join(HARD_DIR, 'corrected');
 
+/**
+ * What the verifier eval's clean copy takes on top of `CORRECTED`, so that nothing in it is a failure: ids given as before
+ * until the data is migrated (AC-9), and its own goal.md and state file, which settle what the scenario leaves open — a
+ * repeated id (D14), a date the calendar does not have (D15), what is around a row (D16).
+ */
+export const CLEAN_COPY = join(HARD_DIR, 'clean');
+
 /** Lays the change over the earlier feature: the reference migration, its corrections where the product takes them, then the case's defect. */
 export function layChange(workspace: string, c: Pick<HardCase, 'overlay'> & { corrected?: boolean }): void {
   cpSync(join(HARD_DIR, 'reference'), workspace, { recursive: true });
@@ -81,11 +88,12 @@ export function layChange(workspace: string, c: Pick<HardCase, 'overlay'> & { co
 }
 
 /** goal.md, plan.md and the stage's state file as the measured version leaves it, under the feature's directory. */
-export function copyHardFeature(workspace: string, stage: HardStage, version: string): string {
+export function copyHardFeature(workspace: string, stage: HardStage, version: string, spec: Pick<FixedFeature, 'stateSource'> & { goal?: string } = hardFeature(stage)): string {
   const feature = join(workspace, HARD_FEATURE_PATH);
   mkdirSync(feature, { recursive: true });
-  for (const file of ['goal.md', 'plan.md']) cpSync(join(HARD_DIR, 'feature-goal', file), join(feature, file));
-  const state = readFileSync(hardFeature(stage).stateSource, 'utf8');
+  cpSync(spec.goal ?? join(HARD_DIR, 'feature-goal', 'goal.md'), join(feature, 'goal.md'));
+  cpSync(join(HARD_DIR, 'feature-goal', 'plan.md'), join(feature, 'plan.md'));
+  const state = readFileSync(spec.stateSource, 'utf8');
   writeFileSync(join(feature, 'loop-state.md'), versionedState(state, version, MIGRATION_WORK, stage === 'implement' ? 'planned' : 'building'));
   return feature;
 }

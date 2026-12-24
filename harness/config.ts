@@ -95,10 +95,13 @@ export const MODELS_EVAL_VERSION = 3;
  * `verify-hard` v5 (approved by the maintainer, 2026-12-23): its clean copy takes the corrections of
  * `scenario/hard/corrected/`; the first matrix's verifiers had found real faults in it. Nothing else of the hard evals changes,
  * so the other two keep their versions.
+ * `verify-hard` v6 (approved by the maintainer, 2026-12-24): v5's corrections also changed the ids given before the
+ * migration, which AC-9 forbids; the clean copy now has a layer of its own (`scenario/hard/clean/`) that gives them as before,
+ * and its goal.md settles the three points verifiers still reported (D14 to D16). Every other case is as in v5.
  */
 export const IMPLEMENT_HARD_EVAL_VERSION = 3;
 export const REVIEW_HARD_EVAL_VERSION = 4;
-export const VERIFY_HARD_EVAL_VERSION = 5;
+export const VERIFY_HARD_EVAL_VERSION = 6;
 
 /** The refuter eval (`scenario/refute/`, matrix only): fixed lists of findings whose truth is known. 2: the products of `hard-clean`, `hard-id-count` and `hard-kept-ranks` take the corrections of `scenario/hard/corrected/`, where a false item was nearly true. */
 export const REFUTE_EVAL_VERSION = 2;

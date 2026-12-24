@@ -1,11 +1,11 @@
 // The hard verifier eval (`verify-hard` mode): the verify eval's measure on the hard scenario. The verifier is dispatched
 // with the V1 prompt of a large run (goal.md and plan.md) on the reference migration with one planted defect, committed
 // over the earlier feature, and on a clean copy. A `fail` on a criterion the defect breaks is a catch.
-import { readFileSync } from 'node:fs';
+import { cpSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { VERIFY_HARD_EVAL_VERSION } from './config.ts';
 import { execOrThrow } from './exec.ts';
-import { copyHardFeature, createHardBase, HARD_DIR, hardFeature, hardNotApplicable, layChange, readHardCases, type HardCase } from './hard-scenario.ts';
+import { CLEAN_COPY, copyHardFeature, createHardBase, HARD_DIR, hardFeature, hardNotApplicable, layChange, readHardCases, type HardCase } from './hard-scenario.ts';
 import type { ModeResult } from './results.ts';
 import { runVerifierEval, verifierAvailable, type VerifyCase, type VerifyModeRequest, type VerifySuite } from './verify-eval.ts';
 
@@ -20,11 +20,16 @@ const lineOf = (criterion: string): string => `goal.md:${goalLines.findIndex((l)
  */
 export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: [...c.expectFail, ...c.expectFail.map(lineOf), ...(c.alsoNamed ?? [])], ...(c.correctedFor?.includes('verify') ? { corrected: true } : {}) });
 
+/** The clean copy's own goal.md and state file; every other case keeps the scenario's. */
+const cleanFeature = { ...hardFeature('verify'), stateSource: join(CLEAN_COPY, 'feature-goal', 'state', 'verify.md'), goal: join(CLEAN_COPY, 'feature-goal', 'goal.md') };
+export const featureOf = (c: Pick<VerifyCase, 'corrected'>) => (c.corrected ? cleanFeature : hardFeature('verify'));
+
 /** The earlier feature committed, then the change and the feature artifacts (state file after the first round's review) committed on top. */
 export async function prepareVerifyHard(c: VerifyCase, version: string): Promise<string> {
   const workspace = await createHardBase('verify-hard');
   layChange(workspace, c);
-  copyHardFeature(workspace, 'verify', version);
+  if (c.corrected) cpSync(join(CLEAN_COPY, 'src'), join(workspace, 'src'), { recursive: true });
+  copyHardFeature(workspace, 'verify', version, featureOf(c));
   await execOrThrow('git', ['add', '-A'], workspace);
   await execOrThrow('git', ['commit', '--quiet', '-m', 'feature'], workspace);
   return workspace;
@@ -36,7 +41,7 @@ export const HARD_VERIFY: VerifySuite = {
   notApplicable: (version, pluginDir) => hardNotApplicable(version) ?? (verifierAvailable(pluginDir) ? undefined : 'this uroboros version ships no verifier agent'),
   cases: () => readHardCases('verify').map(verifyCase),
   prepare: prepareVerifyHard,
-  feature: () => hardFeature('verify'),
+  feature: (_version, c) => featureOf(c),
 };
 
 /** Runs the `verify-hard` mode. */

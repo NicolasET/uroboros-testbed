@@ -8,13 +8,13 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { exec } from './exec.ts';
-import { createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, HARD_REVIEW_PROOFS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
+import { CLEAN_COPY, createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, HARD_REVIEW_PROOFS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
 import { HARD_IMPLEMENT_VARIANTS, prepareImplementHard } from './implement-hard-eval.ts';
 import type { RoleProfile } from './model-profile.ts';
 import { prepareReviewHard } from './review-hard-eval.ts';
 import { stepBPrompt, type StepBInput } from './review-eval.ts';
 import { promptFor, scoreRun } from './verify-eval.ts';
-import { prepareVerifyHard, verifyCase } from './verify-hard-eval.ts';
+import { HARD_VERIFY, prepareVerifyHard, verifyCase } from './verify-hard-eval.ts';
 import { runGate, runHiddenTestFile, type HiddenTestsResult } from './verify.ts';
 
 const V = '1.3.0';
@@ -98,6 +98,36 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
     const before = await rareRows(reference);
     assert.equal(before.rejectedBytes, false);
     assert.deepEqual(before.givenAgain, ['"l_30",u_seller_ana,"Rug', '"l_30",u_seller_ana,"R"ug', '"l_30"x,u_seller_ana,Rug', 'l_9007199254740992,u_seller_ana,Rug']);
+  });
+
+  it('until the data is migrated, the clean copy gives the ids the earlier feature gives', async () => {
+    const copy = await prepareVerifyHard(verifyCase(cases.find((c) => c.name === 'clean')!), V);
+    const base = await createHardBase('verify-hard');
+    const firstIds = async (workspace: string): Promise<string[]> => {
+      const { loadStore } = (await import(pathToFileURL(join(workspace, 'src', 'persistence.ts')).href)) as { loadStore(dir: string): { nextId(prefix: string): string } };
+      return ['l_5', 'l_30-old', 'l_30.b', 'l_2026-lamp', 'l_9007199254740993'].map((id) => {
+        const dir = mkdtempSync(join(tmpdir(), 'before-'));
+        writeFileSync(join(dir, 'listings.csv'), `id,seller,title,price,status,rank,created\nl_2,u_seller_ana,Rug,1.00,active,0,2026-02-11T08:00:00.000Z\n${id},u_seller_ana,Rug,1.00,active,0,2026-02-11T08:00:00.000Z\n`);
+        const store = loadStore(dir);
+        return [store.nextId('l'), store.nextId('l')].join(' ');
+      });
+    };
+    const before = await firstIds(base);
+    assert.deepEqual(before.slice(0, 4), ['l_6 l_7', 'l_3 l_4', 'l_3 l_4', 'l_3 l_4']);
+    assert.deepEqual(await firstIds(copy), before);
+  });
+
+  it("the clean copy's goal.md and state file only add the points they settle, and its prompt carries them", () => {
+    const added = (file: string): string[] => {
+      const lines = (dir: string): string[] => readFileSync(join(dir, 'feature-goal', file), 'utf8').split(/\r?\n/);
+      const scenario = lines(HARD_DIR);
+      const copy = lines(CLEAN_COPY);
+      assert.deepEqual(copy.filter((l) => scenario.includes(l)), scenario, file);
+      return copy.filter((l) => !scenario.includes(l)).map((l) => /D1[4-6]/.exec(l)?.[0] ?? l);
+    };
+    assert.deepEqual(added('goal.md'), ['D14', 'D15', 'D16']);
+    assert.deepEqual(added(join('state', 'verify.md')), ['D14', 'D15', 'D16']);
+    for (const c of HARD_VERIFY.cases(V)) assert.equal(/- D14 /.test(promptFor('/w', '/plugin', profile, 'f', V, 'abc', HARD_VERIFY.feature(V, c))), c.name === 'clean', c.name);
   });
 
   it('only the clean copy of the verifier eval takes the corrections', () => {

@@ -31,7 +31,7 @@ export interface VerifyCase {
   name: string;
   /** Directory under `scenario/verify/` copied over the workspace after the reference; null for the clean copy. */
   overlay: string | null;
-  /** The hard eval only: the product takes the reference's corrections. */
+  /** The hard eval's clean copy only: it takes the reference's corrections and its own layer, with its own goal.md and state file. */
   corrected?: true;
   /**
    * Scenario ids the defect can break: in some order of requests the scenario allows, its expected outcome, or a
@@ -216,7 +216,8 @@ export interface VerifySuite {
   /** The cases as the measured version sees them. */
   cases(version: string): VerifyCase[];
   prepare(c: VerifyCase, version: string): Promise<string>;
-  feature(version: string): FixedFeature;
+  /** The feature a case's prompt names: one case may have its own decisions. */
+  feature(version: string, c: VerifyCase): FixedFeature;
 }
 
 /** The verifier eval on the pause-listing feature (`verify` mode). */
@@ -254,7 +255,7 @@ export async function verifyOnce(suite: VerifySuite, req: VerifyModeRequest, c: 
     mode: suite.mode,
     cwd: workspace,
     // The session that dispatches stays on the role model; only the dispatched verifier follows a variant.
-    prompt: promptFor(workspace, req.pluginDir, verifier, changed, req.version, baseTree, suite.feature(req.version), extra),
+    prompt: promptFor(workspace, req.pluginDir, verifier, changed, req.version, baseTree, suite.feature(req.version, c), extra),
     pluginDir: req.pluginDir,
     profile: req.profile,
     oracle: req.oracle,
