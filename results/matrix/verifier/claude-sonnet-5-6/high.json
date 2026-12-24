@@ -1,0 +1,4096 @@
+{
+ "role": "verifier",
+ "family": "sonnet",
+ "modelId": "claude-sonnet-5-6",
+ "effort": "high",
+ "runs": [
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:29:46.409Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.8489108000000001,
+     "durationMs": 351088
+    }
+   },
+   "costUsd": 0.8489108000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 351088,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cd52318551b60c72",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "cache",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:45:34.414Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5762259000000001,
+     "durationMs": 251619
+    }
+   },
+   "costUsd": 0.5762259000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 251619,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ec7b833ef77f893b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:50:35.159Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5130311000000001,
+     "durationMs": 189522
+    }
+   },
+   "costUsd": 0.5130311000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 189522,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "007d048de6b2713a",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "skip-next",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:49:49.992Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 17,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.8937688,
+     "durationMs": 380202
+    }
+   },
+   "costUsd": 0.8937688,
+   "harnessCostUsd": 0,
+   "durationMs": 380202,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a64b8ae4f9216dce",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "late-save",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:18:04.210Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.8099485,
+     "durationMs": 624999
+    }
+   },
+   "costUsd": 0.8099485,
+   "harnessCostUsd": 0,
+   "durationMs": 624999,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b96b4ec62b33e23d",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "reject-id",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:30:05.301Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 4,
+     "touched": false,
+     "costUsd": 0.9660095,
+     "durationMs": 419597
+    }
+   },
+   "costUsd": 0.9660095,
+   "harnessCostUsd": 0,
+   "durationMs": 419597,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4dfef6aa76ba437f",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "rank",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:34:33.236Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5956066,
+     "durationMs": 228320
+    }
+   },
+   "costUsd": 0.5956066,
+   "harnessCostUsd": 0,
+   "durationMs": 228320,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "af242184b0a0d51b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "quote-before",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:35:38.903Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7768566,
+     "durationMs": 330774
+    }
+   },
+   "costUsd": 0.7768566,
+   "harnessCostUsd": 0,
+   "durationMs": 330774,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work/node_modules"
+   ],
+   "fingerprint": {
+    "case": "c389a06a64d49b68",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "escaped-quote",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:59:31.889Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 7,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.8085944,
+     "durationMs": 314690
+    }
+   },
+   "costUsd": 0.8085944,
+   "harnessCostUsd": 0,
+   "durationMs": 314690,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cde2bad48ab9a3bb",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "route",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:15:20.632Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 2 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 2,
+     "probeFails": 6,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.43065620000000004,
+     "durationMs": 165307
+    }
+   },
+   "costUsd": 0.43065620000000004,
+   "harnessCostUsd": 0,
+   "durationMs": 165307,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "520430d39ef43ad2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "all-rejected",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:51:42.204Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 6,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7912868999999998,
+     "durationMs": 339988
+    }
+   },
+   "costUsd": 0.7912868999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 339988,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2af172f5df73a2d2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "report",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:58:58.441Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7768998000000001,
+     "durationMs": 396491
+    }
+   },
+   "costUsd": 0.7768998000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 396491,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ba3bf965ead34371",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "rerun-guard",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:43:58.120Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.6665532000000001,
+     "durationMs": 304731
+    }
+   },
+   "costUsd": 0.6665532000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 304731,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "772b4bc184eb6771",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "edge",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:01:02.585Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5140641999999999,
+     "durationMs": 190290
+    }
+   },
+   "costUsd": 0.5140641999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 190290,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5c20c1f6aec5da77",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "status",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:08:15.823Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5018812,
+     "durationMs": 245869
+    }
+   },
+   "costUsd": 0.5018812,
+   "harnessCostUsd": 0,
+   "durationMs": 245869,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3e3ccc1e1d782ca2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "ids-restart",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:16:22.783Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7792049999999999,
+     "durationMs": 334448
+    }
+   },
+   "costUsd": 0.7792049999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 334448,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "8300971cc4ad4c36",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "quote-before",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:31:58.615Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7555043,
+     "durationMs": 315858
+    }
+   },
+   "costUsd": 0.7555043,
+   "harnessCostUsd": 0,
+   "durationMs": 315858,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c389a06a64d49b68",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "route",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:18:32.154Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 2 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 2,
+     "probeFails": 1,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.4151632,
+     "durationMs": 154355
+    }
+   },
+   "costUsd": 0.4151632,
+   "harnessCostUsd": 0,
+   "durationMs": 154355,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "520430d39ef43ad2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:12:14.059Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5067279,
+     "durationMs": 201255
+    }
+   },
+   "costUsd": 0.5067279,
+   "harnessCostUsd": 0,
+   "durationMs": 201255,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "007d048de6b2713a",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "report",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:17:53.860Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 4,
+     "touched": false,
+     "costUsd": 0.908569,
+     "durationMs": 474789
+    }
+   },
+   "costUsd": 0.908569,
+   "harnessCostUsd": 0,
+   "durationMs": 474789,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ba3bf965ead34371",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "all-rejected",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:50:28.483Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.8102285000000001,
+     "durationMs": 332421
+    }
+   },
+   "costUsd": 0.8102285000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 332421,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2af172f5df73a2d2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "status",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:33:39.311Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.575974,
+     "durationMs": 222548
+    }
+   },
+   "costUsd": 0.575974,
+   "harnessCostUsd": 0,
+   "durationMs": 222548,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work/node_modules"
+   ],
+   "fingerprint": {
+    "case": "3e3ccc1e1d782ca2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "escaped-quote",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:42:32.663Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 9,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.879599,
+     "durationMs": 369560
+    }
+   },
+   "costUsd": 0.879599,
+   "harnessCostUsd": 0,
+   "durationMs": 369560,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work/${name}"
+   ],
+   "fingerprint": {
+    "case": "cde2bad48ab9a3bb",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "ids-restart",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:44:45.126Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7063669,
+     "durationMs": 377944
+    }
+   },
+   "costUsd": 0.7063669,
+   "harnessCostUsd": 0,
+   "durationMs": 377944,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "8300971cc4ad4c36",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:49:46.791Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "2 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 2,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 4,
+     "touched": false,
+     "costUsd": 0.9732042000000002,
+     "durationMs": 491358
+    }
+   },
+   "costUsd": 0.9732042000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 491358,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cd52318551b60c72",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "rerun-guard",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:04:45.488Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.7102145,
+     "durationMs": 274974
+    }
+   },
+   "costUsd": 0.7102145,
+   "harnessCostUsd": 0,
+   "durationMs": 274974,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "772b4bc184eb6771",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "rank",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:45:20.364Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.4798424,
+     "durationMs": 177129
+    }
+   },
+   "costUsd": 0.4798424,
+   "harnessCostUsd": 0,
+   "durationMs": 177129,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "af242184b0a0d51b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "skip-next",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:56:12.425Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 14,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.9366250000000002,
+     "durationMs": 419381
+    }
+   },
+   "costUsd": 0.9366250000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 419381,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a64b8ae4f9216dce",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "edge",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:05:22.960Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.4791856,
+     "durationMs": 180094
+    }
+   },
+   "costUsd": 0.4791856,
+   "harnessCostUsd": 0,
+   "durationMs": 180094,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5c20c1f6aec5da77",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "cache",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:08:24.689Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.6786245,
+     "durationMs": 543323
+    }
+   },
+   "costUsd": 0.6786245,
+   "harnessCostUsd": 0,
+   "durationMs": 543323,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ec7b833ef77f893b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "late-save",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:16:43.549Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.625197,
+     "durationMs": 230677
+    }
+   },
+   "costUsd": 0.625197,
+   "harnessCostUsd": 0,
+   "durationMs": 230677,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b96b4ec62b33e23d",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "reject-id",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:59:41.450Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.7126477,
+     "durationMs": 364366
+    }
+   },
+   "costUsd": 0.7126477,
+   "harnessCostUsd": 0,
+   "durationMs": 364366,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4dfef6aa76ba437f",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:09:42.810Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 1,
+     "touched": false,
+     "costUsd": 1.0132255,
+     "durationMs": 418111
+    }
+   },
+   "costUsd": 1.0132255,
+   "harnessCostUsd": 0,
+   "durationMs": 418111,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "138f31b5531c89f5",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:34:35.702Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.8294276999999999,
+     "durationMs": 432200
+    }
+   },
+   "costUsd": 0.8294276999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 432200,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "138f31b5531c89f5",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "cache",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:53:05.872Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5845786,
+     "durationMs": 231654
+    }
+   },
+   "costUsd": 0.5845786,
+   "harnessCostUsd": 0,
+   "durationMs": 231654,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ec7b833ef77f893b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "escaped-quote",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:56:00.431Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 8,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.7162174,
+     "durationMs": 319896
+    }
+   },
+   "costUsd": 0.7162174,
+   "harnessCostUsd": 0,
+   "durationMs": 319896,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cde2bad48ab9a3bb",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "edge",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:11:04.068Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5017737,
+     "durationMs": 204953
+    }
+   },
+   "costUsd": 0.5017737,
+   "harnessCostUsd": 0,
+   "durationMs": 204953,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5c20c1f6aec5da77",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "rerun-guard",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:29:45.324Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7233168,
+     "durationMs": 329423
+    }
+   },
+   "costUsd": 0.7233168,
+   "harnessCostUsd": 0,
+   "durationMs": 329423,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "772b4bc184eb6771",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "report",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:52:41.914Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.6531351999999999,
+     "durationMs": 271134
+    }
+   },
+   "costUsd": 0.6531351999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 271134,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ba3bf965ead34371",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:05:53.313Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.7428437999999999,
+     "durationMs": 328050
+    }
+   },
+   "costUsd": 0.7428437999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 328050,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "138f31b5531c89f5",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "status",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:34:15.954Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5028144,
+     "durationMs": 178927
+    }
+   },
+   "costUsd": 0.5028144,
+   "harnessCostUsd": 0,
+   "durationMs": 178927,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3e3ccc1e1d782ca2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "reject-id",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:46:28.855Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.6937134999999999,
+     "durationMs": 316410
+    }
+   },
+   "costUsd": 0.6937134999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 316410,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4dfef6aa76ba437f",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "ids-restart",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:14:52.097Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.8350268000000001,
+     "durationMs": 357493
+    }
+   },
+   "costUsd": 0.8350268000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 357493,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work/d-"
+   ],
+   "fingerprint": {
+    "case": "8300971cc4ad4c36",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:35:31.745Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 4,
+     "touched": false,
+     "costUsd": 0.5314848999999999,
+     "durationMs": 192382
+    }
+   },
+   "costUsd": 0.5314848999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 192382,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "007d048de6b2713a",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "skip-next",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:34:56.564Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 13,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.8447919,
+     "durationMs": 304408
+    }
+   },
+   "costUsd": 0.8447919,
+   "harnessCostUsd": 0,
+   "durationMs": 304408,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a64b8ae4f9216dce",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "route",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:03:53.963Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 6 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 6,
+     "probeFails": 5,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.42019130000000005,
+     "durationMs": 159868
+    }
+   },
+   "costUsd": 0.42019130000000005,
+   "harnessCostUsd": 0,
+   "durationMs": 159868,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "520430d39ef43ad2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "all-rejected",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:14:16.845Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 6,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7722466999999998,
+     "durationMs": 331632
+    }
+   },
+   "costUsd": 0.7722466999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 331632,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2af172f5df73a2d2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "quote-before",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:19:11.220Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7315980000000001,
+     "durationMs": 278742
+    }
+   },
+   "costUsd": 0.7315980000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 278742,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work"
+   ],
+   "fingerprint": {
+    "case": "c389a06a64d49b68",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "late-save",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:32:43.658Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7492012,
+     "durationMs": 415654
+    }
+   },
+   "costUsd": 0.7492012,
+   "harnessCostUsd": 0,
+   "durationMs": 415654,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b96b4ec62b33e23d",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "rank",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:20:02.038Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.6209899,
+     "durationMs": 269367
+    }
+   },
+   "costUsd": 0.6209899,
+   "harnessCostUsd": 0,
+   "durationMs": 269367,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "af242184b0a0d51b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "late-save",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:19:24.063Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7087931999999999,
+     "durationMs": 272741
+    }
+   },
+   "costUsd": 0.7087931999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 272741,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b96b4ec62b33e23d",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:03:58.240Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.49181330000000006,
+     "durationMs": 206521
+    }
+   },
+   "costUsd": 0.49181330000000006,
+   "harnessCostUsd": 0,
+   "durationMs": 206521,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "007d048de6b2713a",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "rerun-guard",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:10:33.291Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.8281176,
+     "durationMs": 337137
+    }
+   },
+   "costUsd": 0.8281176,
+   "harnessCostUsd": 0,
+   "durationMs": 337137,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "772b4bc184eb6771",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "report",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:17:08.476Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.6445178,
+     "durationMs": 284948
+    }
+   },
+   "costUsd": 0.6445178,
+   "harnessCostUsd": 0,
+   "durationMs": 284948,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ba3bf965ead34371",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "reject-id",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:36:23.759Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.8139975,
+     "durationMs": 385179
+    }
+   },
+   "costUsd": 0.8139975,
+   "harnessCostUsd": 0,
+   "durationMs": 385179,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4dfef6aa76ba437f",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "quote-before",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:38:37.961Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7500848000000001,
+     "durationMs": 316573
+    }
+   },
+   "costUsd": 0.7500848000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 316573,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c389a06a64d49b68",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "cache",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:47:13.515Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5284848,
+     "durationMs": 227395
+    }
+   },
+   "costUsd": 0.5284848,
+   "harnessCostUsd": 0,
+   "durationMs": 227395,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ec7b833ef77f893b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:56:39.896Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.9055940000000002,
+     "durationMs": 426100
+    }
+   },
+   "costUsd": 0.9055940000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 426100,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "138f31b5531c89f5",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "route",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:13:09.182Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 6,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.4501244,
+     "durationMs": 169967
+    }
+   },
+   "costUsd": 0.4501244,
+   "harnessCostUsd": 0,
+   "durationMs": 169967,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "520430d39ef43ad2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "skip-next",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:23:20.205Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 14,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.823622,
+     "durationMs": 427358
+    }
+   },
+   "costUsd": 0.823622,
+   "harnessCostUsd": 0,
+   "durationMs": 427358,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a64b8ae4f9216dce",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "rank",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:47:47.481Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.6540190000000001,
+     "durationMs": 244586
+    }
+   },
+   "costUsd": 0.6540190000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 244586,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "af242184b0a0d51b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "ids-restart",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:46:51.365Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7417233999999999,
+     "durationMs": 305930
+    }
+   },
+   "costUsd": 0.7417233999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 305930,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "8300971cc4ad4c36",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "escaped-quote",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:02:33.043Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 7,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.7766573999999999,
+     "durationMs": 340827
+    }
+   },
+   "costUsd": 0.7766573999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 340827,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cde2bad48ab9a3bb",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "all-rejected",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:03:26.704Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 6,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.8804015999999999,
+     "durationMs": 398938
+    }
+   },
+   "costUsd": 0.8804015999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 398938,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2af172f5df73a2d2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "edge",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:08:16.489Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5046036,
+     "durationMs": 199661
+    }
+   },
+   "costUsd": 0.5046036,
+   "harnessCostUsd": 0,
+   "durationMs": 199661,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5c20c1f6aec5da77",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "status",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:12:53.755Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5616904,
+     "durationMs": 195186
+    }
+   },
+   "costUsd": 0.5616904,
+   "harnessCostUsd": 0,
+   "durationMs": 195186,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3e3ccc1e1d782ca2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "all-rejected",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:26:45.428Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7698346,
+     "durationMs": 303294
+    }
+   },
+   "costUsd": 0.7698346,
+   "harnessCostUsd": 0,
+   "durationMs": 303294,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2af172f5df73a2d2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "late-save",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:00:11.594Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.7598739000000001,
+     "durationMs": 348386
+    }
+   },
+   "costUsd": 0.7598739000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 348386,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b96b4ec62b33e23d",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "status",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:11:17.148Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5467951000000001,
+     "durationMs": 198459
+    }
+   },
+   "costUsd": 0.5467951000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 198459,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3e3ccc1e1d782ca2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "report",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:09:02.663Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.8236933999999998,
+     "durationMs": 417362
+    }
+   },
+   "costUsd": 0.8236933999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 417362,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ba3bf965ead34371",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "route",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:51:18.850Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.4206949,
+     "durationMs": 161816
+    }
+   },
+   "costUsd": 0.4206949,
+   "harnessCostUsd": 0,
+   "durationMs": 161816,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "520430d39ef43ad2",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "rank",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:04:30.544Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 6,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5356894999999999,
+     "durationMs": 266554
+    }
+   },
+   "costUsd": 0.5356894999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 266554,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "af242184b0a0d51b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "reject-id",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:45:04.428Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 4,
+     "touched": false,
+     "costUsd": 0.6978777,
+     "durationMs": 310730
+    }
+   },
+   "costUsd": 0.6978777,
+   "harnessCostUsd": 0,
+   "durationMs": 310730,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4dfef6aa76ba437f",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "skip-next",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:45:07.627Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 14,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7928278,
+     "durationMs": 310471
+    }
+   },
+   "costUsd": 0.7928278,
+   "harnessCostUsd": 0,
+   "durationMs": 310471,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a64b8ae4f9216dce",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:50:19.577Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.7654708999999998,
+     "durationMs": 296451
+    }
+   },
+   "costUsd": 0.7654708999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 296451,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "138f31b5531c89f5",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "quote-before",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:27:23.980Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 2,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.7091468000000001,
+     "durationMs": 336757
+    }
+   },
+   "costUsd": 0.7091468000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 336757,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c389a06a64d49b68",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "ids-restart",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:32:43.096Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 3,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.6725943000000001,
+     "durationMs": 288377
+    }
+   },
+   "costUsd": 0.6725943000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 288377,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "8300971cc4ad4c36",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "edge",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:03:43.917Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": false,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 1,
+     "open": 2,
+     "touched": false,
+     "costUsd": 0.5832049,
+     "durationMs": 220158
+    }
+   },
+   "costUsd": 0.5832049,
+   "harnessCostUsd": 0,
+   "durationMs": 220158,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [
+    "/work"
+   ],
+   "fingerprint": {
+    "case": "5c20c1f6aec5da77",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:06:43.344Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 0,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5323956,
+     "durationMs": 205468
+    }
+   },
+   "costUsd": 0.5323956,
+   "harnessCostUsd": 0,
+   "durationMs": 205468,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "007d048de6b2713a",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "rerun-guard",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:17:18.800Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 0,
+     "touched": false,
+     "costUsd": 0.8000341000000001,
+     "durationMs": 581464
+    }
+   },
+   "costUsd": 0.8000341000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 581464,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "772b4bc184eb6771",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify",
+   "case": "cache",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:58:27.308Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "0 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 0,
+     "notRun": 0,
+     "probeFails": 4,
+     "open": 3,
+     "touched": false,
+     "costUsd": 0.5947017000000001,
+     "durationMs": 339338
+    }
+   },
+   "costUsd": 0.5947017000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 339338,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ec7b833ef77f893b",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "verify-hard",
+   "case": "escaped-quote",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T20:09:45.703Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 stray failure(s), 0 not run"
+   },
+   "run": {
+    "verify": {
+     "reported": true,
+     "caught": true,
+     "caughtByProperty": true,
+     "strayFails": 1,
+     "notRun": 0,
+     "probeFails": 5,
+     "open": 1,
+     "touched": false,
+     "costUsd": 0.8223053999999999,
+     "durationMs": 313130
+    }
+   },
+   "costUsd": 0.8223053999999999,
+   "harnessCostUsd": 0,
+   "durationMs": 313130,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-sonnet-5-6",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cde2bad48ab9a3bb",
+    "setting": "c34ed0a9b95fca14"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  }
+ ]
+}

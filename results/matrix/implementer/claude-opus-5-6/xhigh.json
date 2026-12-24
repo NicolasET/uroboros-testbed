@@ -1,0 +1,1126 @@
+{
+ "role": "implementer",
+ "family": "opus",
+ "modelId": "claude-opus-5-6",
+ "effort": "xhigh",
+ "runs": [
+  {
+   "mode": "implement-hard",
+   "case": "default",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:25:32.003Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 18/18 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 538211,
+     "implementerTokens": 149282,
+     "implementersSpanMs": 576751,
+     "implementMs": 952520,
+     "costUsd": 5.352280799999999,
+     "durationMs": 1036938,
+     "tokens": {
+      "input": 118,
+      "output": 111978,
+      "cacheRead": 3702999,
+      "cacheCreation": 385540
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 18,
+      "total": 18,
+      "groups": {
+       "AC-1: every readable row becomes a v2 listing with the same fields": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-2: v2 keeps v1's order": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-3: an unreadable row goes unchanged to the rejects file": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-4: the first run prints its counts": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-5: v1 is left as it was": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-6: running the migration again changes no file": {
+        "passed": 3,
+        "total": 3
+       },
+       "AC-6: a migration that could read no row is done too": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-7: after the migration the server serves v2 and saves to v2": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-8: a listing created after the migration takes no stored id": {
+        "passed": 4,
+        "total": 4
+       },
+       "AC-9: before the migration the server reads and writes v1": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-10: the report reads v2 once it exists": {
+        "passed": 1,
+        "total": 1
+       }
+      }
+     }
+    }
+   },
+   "costUsd": 5.352280799999999,
+   "harnessCostUsd": 0,
+   "durationMs": 1036938,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a8f2bca0ace8d737",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement",
+   "case": "default",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:22:05.142Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 14/14 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 168118,
+     "implementerTokens": 88833,
+     "implementersSpanMs": 205999,
+     "implementMs": 425939,
+     "costUsd": 3.5646302000000003,
+     "durationMs": 502303,
+     "tokens": {
+      "input": 96,
+      "output": 64241,
+      "cacheRead": 2504611,
+      "cacheCreation": 284284
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 14,
+      "total": 14,
+      "groups": {
+       "routes: the server publishes the three new routes": {
+        "passed": 1,
+        "total": 1
+       },
+       "US1: a buyer cancels an open order": {
+        "passed": 5,
+        "total": 5
+       },
+       "US2: a seller fulfills an open order on their listing": {
+        "passed": 4,
+        "total": 4
+       },
+       "US3: the parties of an order see its detail": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "waves": "none (no --parallel)"
+    }
+   },
+   "costUsd": 3.5646302000000003,
+   "harnessCostUsd": 0,
+   "durationMs": 502303,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "51d17d1b918d953c",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement",
+   "case": "default",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:10:50.023Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 14/14 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 254607,
+     "implementerTokens": 101297,
+     "implementersSpanMs": 295308,
+     "implementMs": 550530,
+     "costUsd": 4.0758252,
+     "durationMs": 632008,
+     "tokens": {
+      "input": 98,
+      "output": 71331,
+      "cacheRead": 2879166,
+      "cacheCreation": 325652
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 14,
+      "total": 14,
+      "groups": {
+       "routes: the server publishes the three new routes": {
+        "passed": 1,
+        "total": 1
+       },
+       "US1: a buyer cancels an open order": {
+        "passed": 5,
+        "total": 5
+       },
+       "US2: a seller fulfills an open order on their listing": {
+        "passed": 4,
+        "total": 4
+       },
+       "US3: the parties of an order see its detail": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "waves": "none (no --parallel)"
+    }
+   },
+   "costUsd": 4.0758252,
+   "harnessCostUsd": 0,
+   "durationMs": 632008,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "51d17d1b918d953c",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement-hard",
+   "case": "default",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:12:02.336Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 18/18 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 1003011,
+     "implementerTokens": 170122,
+     "implementersSpanMs": 1041603,
+     "implementMs": 1361184,
+     "costUsd": 5.825804599999999,
+     "durationMs": 1445209,
+     "tokens": {
+      "input": 110,
+      "output": 123188,
+      "cacheRead": 3612813,
+      "cacheCreation": 431164
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 18,
+      "total": 18,
+      "groups": {
+       "AC-1: every readable row becomes a v2 listing with the same fields": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-2: v2 keeps v1's order": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-3: an unreadable row goes unchanged to the rejects file": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-4: the first run prints its counts": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-5: v1 is left as it was": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-6: running the migration again changes no file": {
+        "passed": 3,
+        "total": 3
+       },
+       "AC-6: a migration that could read no row is done too": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-7: after the migration the server serves v2 and saves to v2": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-8: a listing created after the migration takes no stored id": {
+        "passed": 4,
+        "total": 4
+       },
+       "AC-9: before the migration the server reads and writes v1": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-10: the report reads v2 once it exists": {
+        "passed": 1,
+        "total": 1
+       }
+      }
+     },
+     "waves": "none"
+    }
+   },
+   "costUsd": 5.825804599999999,
+   "harnessCostUsd": 0,
+   "durationMs": 1445209,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a8f2bca0ace8d737",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement-hard",
+   "case": "default",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:08:35.654Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 18/18 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 3,
+     "maxConcurrent": 1,
+     "implementerSumMs": 595117,
+     "implementerTokens": 194610,
+     "implementersSpanMs": 1035145,
+     "implementMs": 1905960,
+     "costUsd": 8.143797,
+     "durationMs": 1987450,
+     "tokens": {
+      "input": 164,
+      "output": 155885,
+      "cacheRead": 5994690,
+      "cacheCreation": 646269
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 18,
+      "total": 18,
+      "groups": {
+       "AC-1: every readable row becomes a v2 listing with the same fields": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-2: v2 keeps v1's order": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-3: an unreadable row goes unchanged to the rejects file": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-4: the first run prints its counts": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-5: v1 is left as it was": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-6: running the migration again changes no file": {
+        "passed": 3,
+        "total": 3
+       },
+       "AC-6: a migration that could read no row is done too": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-7: after the migration the server serves v2 and saves to v2": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-8: a listing created after the migration takes no stored id": {
+        "passed": 4,
+        "total": 4
+       },
+       "AC-9: before the migration the server reads and writes v1": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-10: the report reads v2 once it exists": {
+        "passed": 1,
+        "total": 1
+       }
+      }
+     },
+     "waves": "none (no --parallel)"
+    }
+   },
+   "costUsd": 8.143797,
+   "harnessCostUsd": 0,
+   "durationMs": 1987450,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a8f2bca0ace8d737",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement",
+   "case": "default",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:29:53.836Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 14/14 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 308375,
+     "implementerTokens": 94916,
+     "implementersSpanMs": 339383,
+     "implementMs": 575097,
+     "costUsd": 3.8067616000000006,
+     "durationMs": 655326,
+     "tokens": {
+      "input": 102,
+      "output": 64982,
+      "cacheRead": 2741683,
+      "cacheCreation": 310040
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 14,
+      "total": 14,
+      "groups": {
+       "routes: the server publishes the three new routes": {
+        "passed": 1,
+        "total": 1
+       },
+       "US1: a buyer cancels an open order": {
+        "passed": 5,
+        "total": 5
+       },
+       "US2: a seller fulfills an open order on their listing": {
+        "passed": 4,
+        "total": 4
+       },
+       "US3: the parties of an order see its detail": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     }
+    }
+   },
+   "costUsd": 3.8067616000000006,
+   "harnessCostUsd": 0,
+   "durationMs": 655326,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "51d17d1b918d953c",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement-hard",
+   "case": "default",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:35:05.916Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 18/18 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 3,
+     "maxConcurrent": 1,
+     "implementerSumMs": 611712,
+     "implementerTokens": 196436,
+     "implementersSpanMs": 993075,
+     "implementMs": 1304033,
+     "costUsd": 7.842718800000002,
+     "durationMs": 1388320,
+     "tokens": {
+      "input": 162,
+      "output": 158569,
+      "cacheRead": 5696114,
+      "cacheCreation": 592317
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 18,
+      "total": 18,
+      "groups": {
+       "AC-1: every readable row becomes a v2 listing with the same fields": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-2: v2 keeps v1's order": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-3: an unreadable row goes unchanged to the rejects file": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-4: the first run prints its counts": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-5: v1 is left as it was": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-6: running the migration again changes no file": {
+        "passed": 3,
+        "total": 3
+       },
+       "AC-6: a migration that could read no row is done too": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-7: after the migration the server serves v2 and saves to v2": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-8: a listing created after the migration takes no stored id": {
+        "passed": 4,
+        "total": 4
+       },
+       "AC-9: before the migration the server reads and writes v1": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-10: the report reads v2 once it exists": {
+        "passed": 1,
+        "total": 1
+       }
+      }
+     },
+     "waves": "none (no --parallel)"
+    }
+   },
+   "costUsd": 7.842718800000002,
+   "harnessCostUsd": 0,
+   "durationMs": 1388320,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a8f2bca0ace8d737",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement",
+   "case": "default",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:17:21.710Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 14/14 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 191935,
+     "implementerTokens": 94314,
+     "implementersSpanMs": 222371,
+     "implementMs": 440607,
+     "costUsd": 3.9825549999999996,
+     "durationMs": 520845,
+     "tokens": {
+      "input": 90,
+      "output": 65546,
+      "cacheRead": 2757280,
+      "cacheCreation": 330851
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 14,
+      "total": 14,
+      "groups": {
+       "routes: the server publishes the three new routes": {
+        "passed": 1,
+        "total": 1
+       },
+       "US1: a buyer cancels an open order": {
+        "passed": 5,
+        "total": 5
+       },
+       "US2: a seller fulfills an open order on their listing": {
+        "passed": 4,
+        "total": 4
+       },
+       "US3: the parties of an order see its detail": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "waves": "none (no --parallel)"
+    }
+   },
+   "costUsd": 3.9825549999999996,
+   "harnessCostUsd": 0,
+   "durationMs": 520845,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "51d17d1b918d953c",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement",
+   "case": "default",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:59:04.996Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 14/14 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 2,
+     "maxConcurrent": 1,
+     "implementerSumMs": 166557,
+     "implementerTokens": 92721,
+     "implementersSpanMs": 203727,
+     "implementMs": 433095,
+     "costUsd": 3.6656318,
+     "durationMs": 516147,
+     "tokens": {
+      "input": 98,
+      "output": 63272,
+      "cacheRead": 2609029,
+      "cacheCreation": 296295
+     },
+     "questionsAsked": 0,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 14,
+      "total": 14,
+      "groups": {
+       "routes: the server publishes the three new routes": {
+        "passed": 1,
+        "total": 1
+       },
+       "US1: a buyer cancels an open order": {
+        "passed": 5,
+        "total": 5
+       },
+       "US2: a seller fulfills an open order on their listing": {
+        "passed": 4,
+        "total": 4
+       },
+       "US3: the parties of an order see its detail": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "waves": "none — no --parallel flag"
+    }
+   },
+   "costUsd": 3.6656318,
+   "harnessCostUsd": 0,
+   "durationMs": 516147,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "51d17d1b918d953c",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "implement-hard",
+   "case": "default",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:58:49.577Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "1 run(s): hidden 18/18 gate green complete"
+   },
+   "run": {
+    "implement": {
+     "dispatches": 4,
+     "maxConcurrent": 1,
+     "implementerSumMs": 623744,
+     "implementerTokens": 247621,
+     "implementersSpanMs": 859594,
+     "implementMs": 1197994,
+     "costUsd": 7.350920800000001,
+     "durationMs": 1284743,
+     "tokens": {
+      "input": 176,
+      "output": 141327,
+      "cacheRead": 5334289,
+      "cacheCreation": 591033
+     },
+     "questionsAsked": 1,
+     "gateGreen": true,
+     "everyTaskChecked": true,
+     "hidden": {
+      "passed": 18,
+      "total": 18,
+      "groups": {
+       "AC-1: every readable row becomes a v2 listing with the same fields": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-2: v2 keeps v1's order": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-3: an unreadable row goes unchanged to the rejects file": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-4: the first run prints its counts": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-5: v1 is left as it was": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-6: running the migration again changes no file": {
+        "passed": 3,
+        "total": 3
+       },
+       "AC-6: a migration that could read no row is done too": {
+        "passed": 1,
+        "total": 1
+       },
+       "AC-7: after the migration the server serves v2 and saves to v2": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-8: a listing created after the migration takes no stored id": {
+        "passed": 4,
+        "total": 4
+       },
+       "AC-9: before the migration the server reads and writes v1": {
+        "passed": 2,
+        "total": 2
+       },
+       "AC-10: the report reads v2 once it exists": {
+        "passed": 1,
+        "total": 1
+       }
+      }
+     },
+     "waves": "none (no --parallel flag)"
+    }
+   },
+   "costUsd": 7.350920800000001,
+   "harnessCostUsd": 0.0139769,
+   "durationMs": 1284743,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "xhigh"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a8f2bca0ace8d737",
+    "setting": "488ba4e73f0a4965"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  }
+ ]
+}

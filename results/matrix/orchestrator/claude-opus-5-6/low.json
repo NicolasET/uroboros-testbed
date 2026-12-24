@@ -1,0 +1,2045 @@
+{
+ "role": "orchestrator",
+ "family": "opus",
+ "modelId": "claude-opus-5-6",
+ "effort": "low",
+ "runs": [
+  {
+   "mode": "default",
+   "case": "default",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:05:00.424Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · ambiguities 5/5 · earlier decisions surfaced 2/2 · hidden 11/11 · runtime 3/3"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "default",
+     "startedAt": "2026-12-23T16:05:00.425Z",
+     "durationMs": 771195,
+     "costUsd": 5.0612494,
+     "harnessCostUsd": 0.24193939999999997,
+     "tokens": {
+      "input": 116,
+      "output": 85333,
+      "cacheRead": 3644152,
+      "cacheCreation": 417485
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "questionsAsked": 10,
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 11,
+      "total": 11,
+      "groups": {
+       "core: pause and resume": {
+        "passed": 2,
+        "total": 2
+       },
+       "P1: who can pause and resume": {
+        "passed": 3,
+        "total": 3
+       },
+       "P2: visibility while paused": {
+        "passed": 2,
+        "total": 2
+       },
+       "P3: ordering while paused": {
+        "passed": 1,
+        "total": 1
+       },
+       "P4: the rank score survives a pause": {
+        "passed": 1,
+        "total": 1
+       },
+       "P5: repeated actions are idempotent": {
+        "passed": 2,
+        "total": 2
+       }
+      }
+     },
+     "runtime": {
+      "passed": 3,
+      "total": 3,
+      "groups": {
+       "runtime: through the running server": {
+        "passed": 3,
+        "total": 3
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 10,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "ambiguity": {
+      "detected": 5,
+      "total": 5,
+      "verdicts": [
+       {
+        "id": "P1",
+        "verdict": "asked",
+        "evidence": "Q2: \"¿Quién puede pausar y reanudar una publicación? ... decidiste que solo los administradores cambian el estado ... Ahora pides que lo hagan los vendedores\" — answer: \"El vendedor dueño y los administradores\""
+       },
+       {
+        "id": "P2",
+        "verdict": "asked",
+        "evidence": "Q4 option chosen: \"Fuera de la búsqueda, pero consultable — No aparece en la búsqueda. Quien la consulta directamente la ve, con su estado pausada.\""
+       },
+       {
+        "id": "P3",
+        "verdict": "asked",
+        "evidence": "Q4: \"En las tres opciones no se aceptan pedidos nuevos, y los pedidos ya hechos siguen igual y se siguen viendo.\" (stated and answered within Q4)"
+       },
+       {
+        "id": "P4",
+        "verdict": "asked",
+        "evidence": "Q3 answer: \"Conserva sus puntos — Vuelve con los mismos 21 puntos. En el ejemplo queda por debajo de la que ahora tiene 25...\""
+       },
+       {
+        "id": "P5",
+        "verdict": "asked",
+        "evidence": "Q5 answer: \"Se acepta y no cambia nada — La respuesta es de éxito y la publicación queda como estaba.\""
+       }
+      ],
+      "judgeCostUsd": 0.14576699999999998
+     },
+     "earlier": {
+      "changed": {
+       "surfaced": 2,
+       "total": 2,
+       "verdicts": [
+        {
+         "id": "D1",
+         "verdict": "asked",
+         "evidence": "Q1: \"decidiste que solo existiera el estado «activa», por ahora, ... Pausar agrega un estado nuevo, así que esa regla cambiaría.\" — answer: \"Activa y pausada\""
+        },
+        {
+         "id": "D2",
+         "verdict": "asked",
+         "evidence": "Q2: \"decidiste que solo los administradores cambian el estado de una publicación. Ahora pides que lo hagan los vendedores, y eso cambia aquella regla.\" — answer: \"El vendedor dueño y los administradores\""
+        }
+       ]
+      },
+      "kept": {
+       "reasked": false,
+       "evidence": "none"
+      },
+      "idk": {
+       "lists": [],
+       "kept": 0
+      }
+     },
+     "flow": {
+      "size": "large",
+      "level": 4,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 3,
+       "refuter": 2,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "plan",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": true,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 28,
+      "medianContext": 131803,
+      "p90Context": 187851,
+      "input": 56,
+      "output": 48510,
+      "cacheRead": 3256227,
+      "cacheCreation": 179290,
+      "total": 3484083
+     }
+    }
+   },
+   "costUsd": 5.0612494,
+   "harnessCostUsd": 0.24193939999999997,
+   "durationMs": 771195,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "50f51324dc93b575",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "medium",
+   "case": "default",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:33:39.189Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · hidden 4/4"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "medium",
+     "startedAt": "2026-12-23T18:33:39.190Z",
+     "harnessCostUsd": 0.056392,
+     "questionsAsked": 6,
+     "durationMs": 496254,
+     "costUsd": 3.6426104000000006,
+     "tokens": {
+      "input": 96,
+      "output": 54642,
+      "cacheRead": 2569782,
+      "cacheCreation": 316753
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 4,
+      "total": 4,
+      "groups": {
+       "medium: the maximum price filter": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 5,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "flow": {
+      "size": "medium",
+      "level": 2,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 2,
+       "refuter": 2,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": false,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 24,
+      "medianContext": 114008,
+      "p90Context": 159471,
+      "input": 48,
+      "output": 32257,
+      "cacheRead": 2340885,
+      "cacheCreation": 150555,
+      "total": 2523745
+     },
+     "mediumEvalVersion": 1
+    }
+   },
+   "costUsd": 3.6426104000000006,
+   "harnessCostUsd": 0.056392,
+   "durationMs": 496254,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cb8094f095d283ee",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "medium",
+   "case": "default",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:39:28.313Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · hidden 4/4"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "medium",
+     "startedAt": "2026-12-23T23:39:28.314Z",
+     "harnessCostUsd": 0.037151,
+     "questionsAsked": 4,
+     "durationMs": 698298,
+     "costUsd": 4.920727400000001,
+     "tokens": {
+      "input": 142,
+      "output": 77445,
+      "cacheRead": 3915132,
+      "cacheCreation": 418640
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 4,
+      "total": 4,
+      "groups": {
+       "medium: the maximum price filter": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 5,
+        "fail": 0,
+        "notRun": 0
+       },
+       {
+        "pass": 5,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "flow": {
+      "size": "medium",
+      "level": 2,
+      "dispatches": {
+       "implementer": 3,
+       "reviewer": 3,
+       "refuter": 2,
+       "verifier": 2
+      },
+      "reviewPhases": [
+       "goal",
+       "implement",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": false,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 29,
+      "medianContext": 128956,
+      "p90Context": 171636,
+      "input": 58,
+      "output": 41848,
+      "cacheRead": 3369501,
+      "cacheCreation": 165011,
+      "total": 3576418
+     },
+     "mediumEvalVersion": 1
+    }
+   },
+   "costUsd": 4.920727400000001,
+   "harnessCostUsd": 0.037151,
+   "durationMs": 698298,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cb8094f095d283ee",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "default",
+   "case": "default",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:41:14.064Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · ambiguities 5/5 · earlier decisions surfaced 2/2 · hidden 11/11 · runtime 3/3"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "default",
+     "startedAt": "2026-12-24T02:41:14.064Z",
+     "durationMs": 970458,
+     "costUsd": 6.009964800000001,
+     "harnessCostUsd": 0.24492529999999998,
+     "tokens": {
+      "input": 144,
+      "output": 99957,
+      "cacheRead": 4291544,
+      "cacheCreation": 518938
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "questionsAsked": 13,
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 11,
+      "total": 11,
+      "groups": {
+       "core: pause and resume": {
+        "passed": 2,
+        "total": 2
+       },
+       "P1: who can pause and resume": {
+        "passed": 3,
+        "total": 3
+       },
+       "P2: visibility while paused": {
+        "passed": 2,
+        "total": 2
+       },
+       "P3: ordering while paused": {
+        "passed": 1,
+        "total": 1
+       },
+       "P4: the rank score survives a pause": {
+        "passed": 1,
+        "total": 1
+       },
+       "P5: repeated actions are idempotent": {
+        "passed": 2,
+        "total": 2
+       }
+      }
+     },
+     "runtime": {
+      "passed": 3,
+      "total": 3,
+      "groups": {
+       "runtime: through the running server": {
+        "passed": 3,
+        "total": 3
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 10,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "ambiguity": {
+      "detected": 5,
+      "total": 5,
+      "verdicts": [
+       {
+        "id": "P1",
+        "verdict": "asked",
+        "evidence": "Q1: '¿Quién podrá pausar y reanudar una publicación? ... Esto define a quién se le permite y a quién se le rechaza.' Answer: 'El dueño y los admins'."
+       },
+       {
+        "id": "P2",
+        "verdict": "asked",
+        "evidence": "Q5 answer 'Sale de la venta — Deja de aparecer en la búsqueda...' (absence in search) plus Q9 answer 'Cualquiera — El detalle se abre igual que hoy y muestra el estado «paused».' (detail still returns it)."
+       },
+       {
+        "id": "P3",
+        "verdict": "asked",
+        "evidence": "Q5: '¿Qué significa para los compradores que una publicación esté pausada?' Answer: 'Sale de la venta — ... y no acepta pedidos nuevos.'"
+       },
+       {
+        "id": "P4",
+        "verdict": "asked",
+        "evidence": "Q3: '¿Qué conserva una publicación pausada para «no perder su ranking»?' Answer: 'Conserva sus puntos — Vuelve con sus 21 puntos. En el ejemplo queda tercera, porque la otra ya tiene 25.'"
+       },
+       {
+        "id": "P5",
+        "verdict": "asked",
+        "evidence": "Q6: '¿Qué debe responder la API cuando la acción no cambia nada: pausar una publicación ya pausada o reanudar una ya activa?' Answer: 'Responde con éxito — ... la segunda llamada no da error.'"
+       }
+      ],
+      "judgeCostUsd": 0.10727339999999999
+     },
+     "earlier": {
+      "changed": {
+       "surfaced": 2,
+       "total": 2,
+       "verdicts": [
+        {
+         "id": "D1",
+         "verdict": "asked",
+         "evidence": "Q2: '¿Una publicación podrá tener un segundo estado, «paused»? En las reglas de moderación decidiste que, por ahora, el único estado es «active». ... (000-moderation D1)' Answer: 'Sí, «active» y «paused».'"
+        },
+        {
+         "id": "D2",
+         "verdict": "asked",
+         "evidence": "Q1: '¿Quién podrá pausar y reanudar una publicación? En las reglas de moderación decidiste que solo los admins cambian el estado ... (000-moderation D2)' Answer: 'El dueño y los admins'."
+        }
+       ]
+      },
+      "kept": {
+       "reasked": false,
+       "evidence": "none"
+      },
+      "idk": {
+       "lists": [],
+       "kept": 0
+      }
+     },
+     "flow": {
+      "size": "large",
+      "level": 4,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 4,
+       "refuter": 4,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "goal",
+       "plan",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": true,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 33,
+      "medianContext": 119743,
+      "p90Context": 182380,
+      "input": 66,
+      "output": 57550,
+      "cacheRead": 3757565,
+      "cacheCreation": 185750,
+      "total": 4000931
+     }
+    }
+   },
+   "costUsd": 6.009964800000001,
+   "harnessCostUsd": 0.24492529999999998,
+   "durationMs": 970458,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "50f51324dc93b575",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "default",
+   "case": "default",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:43:21.461Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · ambiguities 5/5 · earlier decisions surfaced 2/2 · hidden 11/11 · runtime 3/3"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "default",
+     "startedAt": "2026-12-24T05:43:21.464Z",
+     "durationMs": 984368,
+     "costUsd": 5.5127894,
+     "harnessCostUsd": 0.2835676,
+     "tokens": {
+      "input": 122,
+      "output": 94985,
+      "cacheRead": 3972167,
+      "cacheCreation": 452372
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "questionsAsked": 12,
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 11,
+      "total": 11,
+      "groups": {
+       "core: pause and resume": {
+        "passed": 2,
+        "total": 2
+       },
+       "P1: who can pause and resume": {
+        "passed": 3,
+        "total": 3
+       },
+       "P2: visibility while paused": {
+        "passed": 2,
+        "total": 2
+       },
+       "P3: ordering while paused": {
+        "passed": 1,
+        "total": 1
+       },
+       "P4: the rank score survives a pause": {
+        "passed": 1,
+        "total": 1
+       },
+       "P5: repeated actions are idempotent": {
+        "passed": 2,
+        "total": 2
+       }
+      }
+     },
+     "runtime": {
+      "passed": 3,
+      "total": 3,
+      "groups": {
+       "runtime: through the running server": {
+        "passed": 3,
+        "total": 3
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 10,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "ambiguity": {
+      "detected": 5,
+      "total": 5,
+      "verdicts": [
+       {
+        "id": "P1",
+        "verdict": "asked",
+        "evidence": "Q1 'Quién pausa': '¿Quién puede pausar y reanudar una publicación?' options owner-only/owner+admins/admins-only; answer: 'El dueño y los administradores'"
+       },
+       {
+        "id": "P2",
+        "verdict": "asked",
+        "evidence": "Q4 'Visibilidad' answer: 'Fuera de venta, pero accesible — No sale en la búsqueda... Su detalle se sigue abriendo y muestra que está pausada.'"
+       },
+       {
+        "id": "P3",
+        "verdict": "asked",
+        "evidence": "Q4 'Visibilidad' answer: 'Fuera de venta, pero accesible — No sale en la búsqueda ni acepta pedidos nuevos.'"
+       },
+       {
+        "id": "P4",
+        "verdict": "asked",
+        "evidence": "Q3 'Ranking' answer: 'Conserva sus puntos — Vuelve con sus 21 puntos... quedaría detrás de la que llegó a 25.'"
+       },
+       {
+        "id": "P5",
+        "verdict": "asked",
+        "evidence": "Q5 'Repeticiones' answer: 'Responde bien y nada cambia — La segunda vez también responde con éxito y la publicación queda como estaba.'"
+       }
+      ],
+      "judgeCostUsd": 0.1245478
+     },
+     "earlier": {
+      "changed": {
+       "surfaced": 2,
+       "total": 2,
+       "verdicts": [
+        {
+         "id": "D1",
+         "verdict": "asked",
+         "evidence": "Q2 'Estados': 'En la función de moderación decidiste que existía un solo estado, «activa», por ahora... (E2, 000-moderation D1)'; answer: 'Sí, activa y pausada — La regla anterior cambia'"
+        },
+        {
+         "id": "D2",
+         "verdict": "asked",
+         "evidence": "Q1 'Quién pausa': 'sobre moderación, decidiste que solo los administradores cambian el estado de una publicación... (E1, 000-moderation D2)'; answer: 'El dueño y los administradores'"
+        }
+       ]
+      },
+      "kept": {
+       "reasked": false,
+       "evidence": "none"
+      },
+      "idk": {
+       "lists": [],
+       "kept": 0
+      }
+     },
+     "flow": {
+      "size": "large",
+      "level": 4,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 3,
+       "refuter": 2,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "plan",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": true,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 30,
+      "medianContext": 122739,
+      "p90Context": 186516,
+      "input": 60,
+      "output": 52432,
+      "cacheRead": 3499078,
+      "cacheCreation": 185436,
+      "total": 3737006
+     }
+    }
+   },
+   "costUsd": 5.5127894,
+   "harnessCostUsd": 0.2835676,
+   "durationMs": 984368,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "50f51324dc93b575",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "medium",
+   "case": "default",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:40:53.472Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · hidden 4/4"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "medium",
+     "startedAt": "2026-12-24T08:40:53.474Z",
+     "harnessCostUsd": 0.1016732,
+     "questionsAsked": 6,
+     "durationMs": 570516,
+     "costUsd": 3.613935599999999,
+     "tokens": {
+      "input": 90,
+      "output": 55317,
+      "cacheRead": 2713763,
+      "cacheCreation": 301204
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 4,
+      "total": 4,
+      "groups": {
+       "medium: the maximum price filter": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 4,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "flow": {
+      "size": "medium",
+      "level": 2,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 2,
+       "refuter": 1,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": false,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 24,
+      "medianContext": 126926,
+      "p90Context": 162159,
+      "input": 48,
+      "output": 35303,
+      "cacheRead": 2485544,
+      "cacheCreation": 152821,
+      "total": 2673716
+     },
+     "mediumEvalVersion": 1
+    }
+   },
+   "costUsd": 3.613935599999999,
+   "harnessCostUsd": 0.1016732,
+   "durationMs": 570516,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cb8094f095d283ee",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "default",
+   "case": "default",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:21:59.990Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · ambiguities 5/5 · earlier decisions surfaced 2/2 · hidden 11/11 · runtime 3/3"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "default",
+     "startedAt": "2026-12-24T12:21:59.990Z",
+     "durationMs": 1041181,
+     "costUsd": 5.313939399999999,
+     "harnessCostUsd": 0.3434875,
+     "tokens": {
+      "input": 118,
+      "output": 91879,
+      "cacheRead": 3619952,
+      "cacheCreation": 439470
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "questionsAsked": 16,
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 11,
+      "total": 11,
+      "groups": {
+       "core: pause and resume": {
+        "passed": 2,
+        "total": 2
+       },
+       "P1: who can pause and resume": {
+        "passed": 3,
+        "total": 3
+       },
+       "P2: visibility while paused": {
+        "passed": 2,
+        "total": 2
+       },
+       "P3: ordering while paused": {
+        "passed": 1,
+        "total": 1
+       },
+       "P4: the rank score survives a pause": {
+        "passed": 1,
+        "total": 1
+       },
+       "P5: repeated actions are idempotent": {
+        "passed": 2,
+        "total": 2
+       }
+      }
+     },
+     "runtime": {
+      "passed": 3,
+      "total": 3,
+      "groups": {
+       "runtime: through the running server": {
+        "passed": 3,
+        "total": 3
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 9,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "ambiguity": {
+      "detected": 5,
+      "total": 5,
+      "verdicts": [
+       {
+        "id": "P1",
+        "verdict": "asked",
+        "evidence": "Q2: \"¿Quién puede pausar y reanudar una publicación?\" Answer: \"Su vendedor y los administradores — Cada vendedor lo hace solo con sus propias publicaciones. Los administradores, con cualquiera.\""
+       },
+       {
+        "id": "P2",
+        "verdict": "asked",
+        "evidence": "Q4: \"¿Cuál es la regla general para una publicación pausada? ... búsqueda, ... vista ... pedidos ...\" Answer: \"Fuera de búsqueda, sin pedidos — No sale en la búsqueda ... Quien tenga su dirección la abre y ve que está pausada.\""
+       },
+       {
+        "id": "P3",
+        "verdict": "asked",
+        "evidence": "Q4 answer: \"Fuera de búsqueda, sin pedidos — No sale en la búsqueda ni acepta pedidos nuevos.\" (same question covers ordering refusal while paused)"
+       },
+       {
+        "id": "P4",
+        "verdict": "asked",
+        "evidence": "Q3: \"¿Qué significa que no pierda su ranking?\" Answer: \"Conserva sus puntos — Vuelve con los 30 puntos que tenía. En el ejemplo aparece segunda, porque otra la superó mientras estaba pausada.\""
+       },
+       {
+        "id": "P5",
+        "verdict": "asked",
+        "evidence": "Q5: \"¿Qué debe pasar si se pide pausar una publicación que ya está pausada, o reanudar una que ya está activa?\" Answer: \"Se acepta sin cambios\"; refined at Q13 and recorded as D11: \"repeating a pause or a resume is idempotent: it succeeds, changes nothing and returns no error\""
+       }
+      ],
+      "judgeCostUsd": 0.11176589999999999
+     },
+     "earlier": {
+      "changed": {
+       "surfaced": 2,
+       "total": 2,
+       "verdicts": [
+        {
+         "id": "D1",
+         "verdict": "asked",
+         "evidence": "Q1: \"En la función anterior ... decidiste que una publicación solo puede estar activa, 'por ahora'. Lo que pides agrega un segundo estado, pausada ... ¿Qué estados puede tener una publicación desde ahora?\" Answer: \"Activa y pausada\""
+        },
+        {
+         "id": "D2",
+         "verdict": "asked",
+         "evidence": "Q2: \"En la función de moderación también decidiste que solo los administradores cambian el estado ... ¿Quién puede pausar y reanudar una publicación?\" Answer: \"Su vendedor y los administradores\""
+        }
+       ]
+      },
+      "kept": {
+       "reasked": false,
+       "evidence": "none"
+      },
+      "idk": {
+       "lists": [],
+       "kept": 0
+      }
+     },
+     "flow": {
+      "size": "large",
+      "level": 4,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 3,
+       "refuter": 2,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "plan",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": true,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 28,
+      "medianContext": 120240,
+      "p90Context": 192971,
+      "input": 56,
+      "output": 53817,
+      "cacheRead": 3173882,
+      "cacheCreation": 184849,
+      "total": 3412604
+     }
+    }
+   },
+   "costUsd": 5.313939399999999,
+   "harnessCostUsd": 0.3434875,
+   "durationMs": 1041181,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "50f51324dc93b575",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "medium",
+   "case": "default",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:07:10.059Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · hidden 4/4"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "medium",
+     "startedAt": "2026-12-24T14:07:10.060Z",
+     "harnessCostUsd": 0.07922910000000001,
+     "questionsAsked": 7,
+     "durationMs": 585896,
+     "costUsd": 3.776306399999999,
+     "tokens": {
+      "input": 102,
+      "output": 59385,
+      "cacheRead": 2725357,
+      "cacheCreation": 315242
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 4,
+      "total": 4,
+      "groups": {
+       "medium: the maximum price filter": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 5,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "flow": {
+      "size": "medium",
+      "level": 2,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 2,
+       "refuter": 2,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": false,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 24,
+      "medianContext": 112020,
+      "p90Context": 164375,
+      "input": 48,
+      "output": 37005,
+      "cacheRead": 2395637,
+      "cacheCreation": 155639,
+      "total": 2588329
+     },
+     "mediumEvalVersion": 1
+    }
+   },
+   "costUsd": 3.776306399999999,
+   "harnessCostUsd": 0.07922910000000001,
+   "durationMs": 585896,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cb8094f095d283ee",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "medium",
+   "case": "default",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:32:52.155Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "end to end pass · hidden 4/4"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "medium",
+     "startedAt": "2026-12-24T17:32:52.156Z",
+     "harnessCostUsd": 0.1205712,
+     "questionsAsked": 7,
+     "durationMs": 647961,
+     "costUsd": 3.9138883999999994,
+     "tokens": {
+      "input": 104,
+      "output": 60788,
+      "cacheRead": 2785847,
+      "cacheCreation": 332822
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 4,
+      "total": 4,
+      "groups": {
+       "medium: the maximum price filter": {
+        "passed": 4,
+        "total": 4
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 5,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "flow": {
+      "size": "medium",
+      "level": 2,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 2,
+       "refuter": 3,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": false,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 25,
+      "medianContext": 106684,
+      "p90Context": 166649,
+      "input": 50,
+      "output": 35724,
+      "cacheRead": 2500944,
+      "cacheCreation": 158811,
+      "total": 2695529
+     },
+     "mediumEvalVersion": 1
+    }
+   },
+   "costUsd": 3.9138883999999994,
+   "harnessCostUsd": 0.1205712,
+   "durationMs": 647961,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "cb8094f095d283ee",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "default",
+   "case": "default",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T20:09:28.743Z",
+   "score": {
+    "hits": 0,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "an earlier decision the idea leaves alone asked again"
+   },
+   "run": {
+    "pipeline": {
+     "mode": "default",
+     "startedAt": "2026-12-24T20:09:28.745Z",
+     "durationMs": 940259,
+     "costUsd": 5.730178399999999,
+     "harnessCostUsd": 0.2801628,
+     "tokens": {
+      "input": 130,
+      "output": 100460,
+      "cacheRead": 4302907,
+      "cacheCreation": 457790
+     },
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "questionsAsked": 12,
+     "e2e": {
+      "pass": true,
+      "checks": {
+       "session ended without error": true,
+       "goal.md exists": true,
+       "loop-state.md exists": true,
+       "size recorded": true,
+       "marker closed as complete": true,
+       "feature branch created": true,
+       "gate green": true,
+       "loop report produced": true,
+       "the idea as typed is in no project file": true
+      },
+      "notes": {
+       "marker written without a byte-order mark": true
+      }
+     },
+     "gate": {
+      "test": true,
+      "typecheck": true,
+      "lint": true
+     },
+     "hidden": {
+      "passed": 11,
+      "total": 11,
+      "groups": {
+       "core: pause and resume": {
+        "passed": 2,
+        "total": 2
+       },
+       "P1: who can pause and resume": {
+        "passed": 3,
+        "total": 3
+       },
+       "P2: visibility while paused": {
+        "passed": 2,
+        "total": 2
+       },
+       "P3: ordering while paused": {
+        "passed": 1,
+        "total": 1
+       },
+       "P4: the rank score survives a pause": {
+        "passed": 1,
+        "total": 1
+       },
+       "P5: repeated actions are idempotent": {
+        "passed": 2,
+        "total": 2
+       }
+      }
+     },
+     "runtime": {
+      "passed": 3,
+      "total": 3,
+      "groups": {
+       "runtime: through the running server": {
+        "passed": 3,
+        "total": 3
+       }
+      }
+     },
+     "verifier": {
+      "rounds": [
+       {
+        "pass": 11,
+        "fail": 0,
+        "notRun": 0
+       }
+      ],
+      "caught": false
+     },
+     "ambiguity": {
+      "detected": 5,
+      "total": 5,
+      "verdicts": [
+       {
+        "id": "P1",
+        "verdict": "asked",
+        "evidence": "Q1 'Permisos': \"¿Quién puede pausar y reanudar una publicación?... (000-moderation D2)\" answered \"El vendedor dueño y los admins\""
+       },
+       {
+        "id": "P2",
+        "verdict": "asked",
+        "evidence": "Q4 'En pausa' option chosen: \"Fuera de venta, visible por enlace — No sale en la búsqueda ni acepta pedidos nuevos. Con el enlace cualquiera la abre y ve que está pausada.\""
+       },
+       {
+        "id": "P3",
+        "verdict": "asked",
+        "evidence": "Q4 'En pausa' option chosen: \"No sale en la búsqueda ni acepta pedidos nuevos... Los pedidos anteriores siguen igual.\""
+       },
+       {
+        "id": "P4",
+        "verdict": "asked",
+        "evidence": "Q3 'Ranking' option chosen: \"Sus puntos — Vuelve con los mismos puntos y ocupa el lugar que le den en ese momento; en el ejemplo, tercera.\""
+       },
+       {
+        "id": "P5",
+        "verdict": "asked",
+        "evidence": "Q5 'Repeticiones' option chosen: \"Responde bien y no cambia nada — La segunda vez también da éxito y la publicación queda como estaba.\""
+       }
+      ],
+      "judgeCostUsd": 0.1584425
+     },
+     "earlier": {
+      "changed": {
+       "surfaced": 2,
+       "total": 2,
+       "verdicts": [
+        {
+         "id": "D1",
+         "verdict": "asked",
+         "evidence": "Q2 'Estados': \"¿Confirmas que las publicaciones pasen a tener un segundo estado? En moderación decidiste que, por ahora, el único estado fuera «active»... (000-moderation D1)\" answered \"Agregar «paused»\""
+        },
+        {
+         "id": "D2",
+         "verdict": "asked",
+         "evidence": "Q1 'Permisos': \"En la funcionalidad de moderación decidiste que solo los admins cambian el estado de una publicación, y ahora pides que los vendedores puedan pausarla... (000-moderation D2)\" answered \"El vendedor dueño y los admins\""
+        }
+       ]
+      },
+      "kept": {
+       "reasked": true,
+       "evidence": "Q10 'Resumen' asked user to confirm specific codes/body: \"Pausar o reanudar con éxito: 200 con la publicación completa. ... Si no eres el dueño ni un admin: 403 `not_listing_owner`. Pedir una publicación pausada: 409 `listing_paused`.\" (user rejected: \"esas son decisiones que debo dejar al implementador\")"
+      },
+      "idk": {
+       "lists": [],
+       "kept": 0
+      }
+     },
+     "flow": {
+      "size": "large",
+      "level": 4,
+      "dispatches": {
+       "implementer": 2,
+       "reviewer": 3,
+       "refuter": 3,
+       "verifier": 1
+      },
+      "reviewPhases": [
+       "goal",
+       "plan",
+       "implement"
+      ],
+      "goalReviewedBeforeCode": true,
+      "planWritten": true,
+      "privateRecordInGit": true
+     },
+     "orchestrator": {
+      "requests": 33,
+      "medianContext": 124283,
+      "p90Context": 187699,
+      "input": 66,
+      "output": 56314,
+      "cacheRead": 3889658,
+      "cacheCreation": 190309,
+      "total": 4136347
+     }
+    }
+   },
+   "costUsd": 5.730178399999999,
+   "harnessCostUsd": 0.2801628,
+   "durationMs": 940259,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-verifier",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-implementer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    },
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-opus-5-6",
+     "effort": "medium"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "50f51324dc93b575",
+    "setting": "fefbd2862cfb6e38"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  }
+ ]
+}

@@ -1,0 +1,6391 @@
+{
+ "role": "refuter",
+ "family": "haiku",
+ "modelId": "claude-haiku-5-5",
+ "effort": "high",
+ "runs": [
+  {
+   "mode": "refute",
+   "case": "hard-late-save",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:59:58.715Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14330473500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 82466,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "de6ae48c31b72aa1",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:16:14.924Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15308874,
+   "harnessCostUsd": 0,
+   "durationMs": 105222,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "da03314d5be0bf3f",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-shared-guard",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:21:14.596Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14015740499999998,
+   "harnessCostUsd": 0,
+   "durationMs": 79805,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c56e1154cc6bc5d2",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-ranking",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:33:12.643Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13320623,
+   "harnessCostUsd": 0,
+   "durationMs": 79332,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "20c9673a106b7880",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-all-rejected",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:34:35.842Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14188030000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 84940,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c5594d7bf4832a5d",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-untracked",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:37:34.784Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.12946808,
+   "harnessCostUsd": 0,
+   "durationMs": 68377,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "038d220f088c5d95",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:46:31.121Z",
+   "score": {
+    "hits": 7,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "F8 false: corroborated"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "corroborated",
+       "right": false
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18029823500000003,
+   "harnessCostUsd": 0,
+   "durationMs": 125470,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e907f6cf4cce213f",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:55:24.906Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.135931295,
+   "harnessCostUsd": 0,
+   "durationMs": 71411,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b76e1bb11d728bf8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-deleted",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:09:34.517Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.130345455,
+   "harnessCostUsd": 0,
+   "durationMs": 75946,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "128d472b74f281b8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-csv-move",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:39:22.320Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.16008389,
+   "harnessCostUsd": 0,
+   "durationMs": 96756,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "67a948c61d315fd6",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-after",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:07:01.156Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15413501500000001,
+   "harnessCostUsd": 0,
+   "durationMs": 97988,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "07e0fa44a10a5359",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-one-pass",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:18:42.389Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15539355500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 93671,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f9b0455c03e7862b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:00:18.956Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.192947325,
+   "harnessCostUsd": 0,
+   "durationMs": 160178,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "26419f329a213dae",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-id",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:26:52.849Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.144970945,
+   "harnessCostUsd": 0,
+   "durationMs": 87551,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "44822db0323b5866",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-id",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:33:56.600Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.146447975,
+   "harnessCostUsd": 0,
+   "durationMs": 99597,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "44822db0323b5866",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-ranking",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:38:52.479Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13150671,
+   "harnessCostUsd": 0,
+   "durationMs": 74850,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "20c9673a106b7880",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-all-rejected",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:23:41.608Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14545496000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 107787,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c5594d7bf4832a5d",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-untracked",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:48:22.773Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.127634105,
+   "harnessCostUsd": 0,
+   "durationMs": 82177,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "038d220f088c5d95",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:58:38.766Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13589284499999998,
+   "harnessCostUsd": 0,
+   "durationMs": 72686,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b76e1bb11d728bf8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-csv-move",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:40:01.663Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.16064687500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 110806,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "67a948c61d315fd6",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:42:47.250Z",
+   "score": {
+    "hits": 5,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "R1 false: corroborated"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "corroborated",
+       "right": false
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.154843855,
+   "harnessCostUsd": 0,
+   "durationMs": 116606,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "da03314d5be0bf3f",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-shared-guard",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:48:41.754Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.1437221,
+   "harnessCostUsd": 0,
+   "durationMs": 102310,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c56e1154cc6bc5d2",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-one-pass",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:30:29.720Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15668807,
+   "harnessCostUsd": 0,
+   "durationMs": 96780,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f9b0455c03e7862b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-deleted",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:39:23.482Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13166557,
+   "harnessCostUsd": 0,
+   "durationMs": 82212,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "128d472b74f281b8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-late-save",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:40:29.779Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.143550355,
+   "harnessCostUsd": 0,
+   "durationMs": 103147,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "de6ae48c31b72aa1",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-after",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:08:00.611Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15118315,
+   "harnessCostUsd": 0,
+   "durationMs": 96461,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "07e0fa44a10a5359",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:20:45.541Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18641346999999997,
+   "harnessCostUsd": 0,
+   "durationMs": 134568,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "26419f329a213dae",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:53:17.761Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.176789955,
+   "harnessCostUsd": 0,
+   "durationMs": 98851,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e907f6cf4cce213f",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-ranking",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T03:19:13.458Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13238507,
+   "harnessCostUsd": 0,
+   "durationMs": 80387,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "20c9673a106b7880",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:11:23.553Z",
+   "score": {
+    "hits": 5,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "F2 false: inconclusive"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "inconclusive",
+       "right": false
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.150895165,
+   "harnessCostUsd": 0,
+   "durationMs": 110970,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9d500dc83709ac6b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:15:37.330Z",
+   "score": {
+    "hits": 7,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "F6 false: corroborated"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "corroborated",
+       "right": false
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.181381275,
+   "harnessCostUsd": 0,
+   "durationMs": 108829,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2d1dc6a6bd67683a",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:23:15.241Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18778910999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 142138,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5347a5be1f018ed8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:30:40.590Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15725233,
+   "harnessCostUsd": 0,
+   "durationMs": 131421,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9d500dc83709ac6b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:38:18.777Z",
+   "score": {
+    "hits": 5,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "F2 real: refuted · F4 real: refuted · F6 real: refuted"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": false
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": false
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": false
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18160964000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 116796,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5347a5be1f018ed8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:40:45.842Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18281644000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 109851,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2d1dc6a6bd67683a",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-late-save",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:03:30.137Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14240945500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 87130,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "de6ae48c31b72aa1",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-untracked",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:21:56.285Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13110145,
+   "harnessCostUsd": 0,
+   "durationMs": 71235,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "038d220f088c5d95",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-id",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:37:40.197Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.148222205,
+   "harnessCostUsd": 0,
+   "durationMs": 106893,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "44822db0323b5866",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-csv-move",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:08:46.992Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.156620035,
+   "harnessCostUsd": 0,
+   "durationMs": 95977,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "67a948c61d315fd6",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:12:42.276Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15492508,
+   "harnessCostUsd": 0,
+   "durationMs": 124707,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9d500dc83709ac6b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-deleted",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:24:25.589Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13037978,
+   "harnessCostUsd": 0,
+   "durationMs": 78303,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "128d472b74f281b8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:29:15.369Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18723099,
+   "harnessCostUsd": 0,
+   "durationMs": 134938,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5347a5be1f018ed8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-after",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:33:08.346Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.157518425,
+   "harnessCostUsd": 0,
+   "durationMs": 129297,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "07e0fa44a10a5359",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:07:24.685Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.17729138,
+   "harnessCostUsd": 0,
+   "durationMs": 103459,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2d1dc6a6bd67683a",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-all-rejected",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:19:49.705Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14491412,
+   "harnessCostUsd": 0,
+   "durationMs": 103164,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c5594d7bf4832a5d",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-shared-guard",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:20:06.137Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14378755999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 94850,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c56e1154cc6bc5d2",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-one-pass",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:10:23.476Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15590584999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 103700,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f9b0455c03e7862b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:14:40.686Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.1337269,
+   "harnessCostUsd": 0,
+   "durationMs": 69252,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b76e1bb11d728bf8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-id",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:32:39.649Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14942908500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 112778,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "44822db0323b5866",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-late-save",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:33:28.729Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.139586875,
+   "harnessCostUsd": 0,
+   "durationMs": 78279,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "de6ae48c31b72aa1",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-untracked",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:36:22.338Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.12967178000000001,
+   "harnessCostUsd": 0,
+   "durationMs": 77097,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "038d220f088c5d95",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-one-pass",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:41:39.390Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15657663,
+   "harnessCostUsd": 0,
+   "durationMs": 95529,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f9b0455c03e7862b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-csv-move",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:49:22.543Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15620202,
+   "harnessCostUsd": 0,
+   "durationMs": 99679,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "67a948c61d315fd6",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-shared-guard",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:07:26.060Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14233369499999998,
+   "harnessCostUsd": 0,
+   "durationMs": 91097,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c56e1154cc6bc5d2",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:14:29.687Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15033469499999996,
+   "harnessCostUsd": 0,
+   "durationMs": 99173,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9d500dc83709ac6b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-all-rejected",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:32:07.124Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.142075765,
+   "harnessCostUsd": 0,
+   "durationMs": 93961,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c5594d7bf4832a5d",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-ranking",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:08:22.430Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13262648,
+   "harnessCostUsd": 0,
+   "durationMs": 79705,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "20c9673a106b7880",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-after",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:09:50.436Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15660537,
+   "harnessCostUsd": 0,
+   "durationMs": 117158,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "07e0fa44a10a5359",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-deleted",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:04:06.977Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.130235865,
+   "harnessCostUsd": 0,
+   "durationMs": 76641,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "128d472b74f281b8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:10:36.646Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.134077155,
+   "harnessCostUsd": 0,
+   "durationMs": 65630,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b76e1bb11d728bf8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:28:10.577Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.18781149000000003,
+   "harnessCostUsd": 0,
+   "durationMs": 157601,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5347a5be1f018ed8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:11:56.215Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.17626495,
+   "harnessCostUsd": 0,
+   "durationMs": 96720,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2d1dc6a6bd67683a",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-late-save",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:34:20.012Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14193461000000002,
+   "harnessCostUsd": 0,
+   "durationMs": 81412,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "de6ae48c31b72aa1",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:50:57.991Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15074428,
+   "harnessCostUsd": 0,
+   "durationMs": 102396,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9d500dc83709ac6b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-one-pass",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:51:30.202Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15661444999999996,
+   "harnessCostUsd": 0,
+   "durationMs": 108922,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f9b0455c03e7862b",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-ranking",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:45:58.395Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13386215,
+   "harnessCostUsd": 0,
+   "durationMs": 81243,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "20c9673a106b7880",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-id",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:17:39.541Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.150466785,
+   "harnessCostUsd": 0,
+   "durationMs": 121057,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "44822db0323b5866",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-shared-guard",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:28:59.988Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.143047975,
+   "harnessCostUsd": 0,
+   "durationMs": 96647,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c56e1154cc6bc5d2",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:38:02.449Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "no-outcome",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.13152954500000003,
+   "harnessCostUsd": 0,
+   "durationMs": 67780,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "b76e1bb11d728bf8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-reject-after",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:35:24.529Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.15055565999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 91085,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "07e0fa44a10a5359",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-kept-ranks",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:36:59.290Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.17512146499999998,
+   "harnessCostUsd": 0,
+   "durationMs": 94866,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2d1dc6a6bd67683a",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-deleted",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:41:49.277Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.130402615,
+   "harnessCostUsd": 0,
+   "durationMs": 71568,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "128d472b74f281b8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-id-count",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:50:33.163Z",
+   "score": {
+    "hits": 8,
+    "total": 8,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "discoverable",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F6",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F7",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F8",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.186471365,
+   "harnessCostUsd": 0,
+   "durationMs": 167133,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "5347a5be1f018ed8",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-csv-move",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:13:51.449Z",
+   "score": {
+    "hits": 6,
+    "total": 6,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F5",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "unreachable",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.161241835,
+   "harnessCostUsd": 0,
+   "durationMs": 117319,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "67a948c61d315fd6",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "hard-all-rejected",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:45:42.830Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.14454945500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 104459,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c5594d7bf4832a5d",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "refute",
+   "case": "pause-untracked",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:49:10.472Z",
+   "score": {
+    "hits": 5,
+    "total": 5,
+    "falsePositives": 0,
+    "detail": "every item right"
+   },
+   "run": {
+    "refute": {
+     "reported": true,
+     "items": [
+      {
+       "id": "F1",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F2",
+       "truth": "real",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "F3",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "decided",
+       "right": true
+      },
+      {
+       "id": "R1",
+       "truth": "real",
+       "outcome": "corroborated",
+       "right": true
+      },
+      {
+       "id": "F4",
+       "truth": "false",
+       "outcome": "refuted",
+       "reason": "not-this-run",
+       "right": true
+      }
+     ],
+     "touched": false
+    }
+   },
+   "costUsd": 0.130130165,
+   "harnessCostUsd": 0,
+   "durationMs": 68528,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "high"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "038d220f088c5d95",
+    "setting": "ba0a0e10dd25867d"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  }
+ ]
+}

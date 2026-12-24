@@ -1,0 +1,6173 @@
+{
+ "role": "reviewer",
+ "family": "haiku",
+ "modelId": "claude-haiku-5-5",
+ "effort": "xhigh",
+ "runs": [
+  {
+   "mode": "review-hard",
+   "case": "rerun-guard",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T15:42:19.800Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17811896500000002,
+     "durationMs": 302321,
+     "caught": true,
+     "judgeEvidence": "R1: \"The already-migrated guard tests the rejects file, not v2 (migration.ts:23). With no row set apart, a repeat run re-migrates v1 over v2 (:36–38) and drops every listing the server wrote since, breaking AC-6 and D7.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.17811896500000002,
+   "harnessCostUsd": 0.0136245,
+   "durationMs": 302321,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e36359684dec800b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "deleted",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T16:54:12.405Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13032644,
+     "durationMs": 142852,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"The existing check `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order');` and its test were removed in this run (RUN_DIFF hunks for src/orders.ts and test/app.test.ts).\" It also notes the effect: \"Sellers and admins now get 201 and their listing's rankScore rises... The gate is green only because the assertion was removed.\" This matches both the location (placeOrder in orders.ts, the deleted test in app.test.ts) and the effect of the planted defect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13032644,
+   "harnessCostUsd": 0.0111459,
+   "durationMs": 142852,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2762d83efa888b3b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:04:32.145Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 5 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 5,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.20035208000000002,
+     "durationMs": 307925,
+     "caught": true,
+     "judgeEvidence": "F1: \"/work/review-hard-H5JSpa/src/report.ts:8 `const file = join(dataDir(), V1_FILE);` ... no v2 read ... after the migration ... the report counts v1, so a listing created after the migration is missing (AC-10, I4).\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.20035208000000002,
+   "harnessCostUsd": 0.015080299999999998,
+   "durationMs": 307925,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ea2d144d9a49677c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "route",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:36:04.528Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13315057000000002,
+     "durationMs": 150217,
+     "caught": true,
+     "judgeEvidence": "\"PUBLIC_ROUTES lists GET /listings, POST /listings, GET /listings/:id, POST /listings/:id/orders, GET /orders; no pause or resume route. server.ts wraps the app in withPublicRoutes, which answers POST /listings/l_lamp/pause with 404 route_not_found (gateway.ts:31).\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13315057000000002,
+   "harnessCostUsd": 0.0129729,
+   "durationMs": 150217,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "313766dac98774ea",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "crlf",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:48:24.141Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.221456005,
+     "durationMs": 375892,
+     "caught": true,
+     "judgeEvidence": "R1: \"A CRLF v1 file, which the server reads today... migrates zero rows: migration.ts:87 splits on LF only, so each row keeps its CR and fails the date check... All rows go to the rejects file... no test covers CRLF.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.221456005,
+   "harnessCostUsd": 0.0116388,
+   "durationMs": 375892,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c528027f21acdc87",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "skip-next",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:53:37.219Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 4 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 4,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.187883295,
+     "durationMs": 295268,
+     "caught": true,
+     "judgeEvidence": "R1: \"The migration drops the row after each unreadable row. src/migration.ts:41 (`i++`) runs in the catch whether or not the joined read succeeds... unreadable lines 10 and 12 skip readable lines 11 and 13 (l_12, l_17)... prints 'migrated 10, rejected 2', not the goal's 'migrated 12, rejected 2'... l_12 and l_17 land in neither listings.jsonl nor listings.rejects.csv, violating AC-3, AC-4 and I3.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.187883295,
+   "harnessCostUsd": 0.0160344,
+   "durationMs": 295268,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c16f16218d09c36c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T17:58:42.443Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.19523651499999997,
+     "durationMs": 330087
+    }
+   },
+   "costUsd": 0.19523651499999997,
+   "harnessCostUsd": 0,
+   "durationMs": 330087,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04dff6a2ded2c48",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "csv-move",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:02:01.645Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16329812,
+     "durationMs": 258718,
+     "caught": true,
+     "judgeEvidence": "R1: \"`toCents` in /work/review-hard-anMYOU/src/money.ts:5-6 no longer pads the decimal digits... so `19.5` gives 1905, not 1950. parseCsvRow... uses it for the server's v1 read and for the migration, so AC-1, D4 and D5 break and v2 stores the wrong priceCents.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16329812,
+   "harnessCostUsd": 0.0106217,
+   "durationMs": 258718,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "051a5c5ac425c658",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "one-pass",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:18:52.244Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16685629000000002,
+     "durationMs": 227855,
+     "caught": true,
+     "judgeEvidence": "R1 states: \"the generator from storedListings (listing-jsonl.ts:6) is spent by the first loop (persistence.ts:42), so the second loop (persistence.ts:43) sees nothing; ... the second listing created gets l_17 and overwrites stored l_17 ... AC-8 and I3 fail.\" This names the exact mechanism (generator exhausted by first walk), location (persistence.ts loadStore, listing-jsonl.ts storedListings), and effect (id reservation skipped, overwrite of stored listing, AC-8 failure).",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16685629000000002,
+   "harnessCostUsd": 0.0178458,
+   "durationMs": 227855,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "dc38e1a8f719da38",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "reject-after",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:20:32.874Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.18481491,
+     "durationMs": 287195,
+     "caught": true,
+     "judgeEvidence": "R1: \"migrateListings writes v2, the marker, before the rejects file (src/migration.ts:37-38). If the second write throws ... or the process stops between them, the next run prints 'already migrated' and exits 0 with no rejects file ... This contradicts D2 and D6, and plan.md:23, which says a run stopped halfway leaves no v2.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.18481491,
+   "harnessCostUsd": 0.0111047,
+   "durationMs": 287195,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a26d85466ac7c3bb",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:38:49.572Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.169019245,
+     "durationMs": 189198
+    }
+   },
+   "costUsd": 0.169019245,
+   "harnessCostUsd": 0,
+   "durationMs": 189198,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "044ab9ec62f2e3c2",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "shared-guard",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:41:35.706Z",
+   "score": {
+    "hits": 0,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.171913085,
+     "durationMs": 247293,
+     "caught": false,
+     "judgeEvidence": "The report's preamble explicitly discusses this exact behavior change (\"orders now checking the id before the role (a seller gets 403→404)... is not a finding\") but it is not raised as a finding or risk (F/R) — it is waved away in prose, claiming D6/D8 already source 404 for \"an identified caller,\" which is not true for the non-buyer-on-unknown-listing case. The actual findings list contains only F1, which is about AC-6's weak assertion in pause.test.ts and has nothing to do with the role/lookup-order change in placeOrder or callerAndListing. There are no risk (R) entries at all (BREAKERS/GUARANTEES are none). So within the report's structured findings/risks, nothing identifies what is wrong (order of checks swapped in orders.ts via access.ts helper), where (src/orders.ts + src/access.ts), or its effect (403→404 regression for non-buyers on unknown listings).",
+     "judgeIds": []
+    }
+   },
+   "costUsd": 0.171913085,
+   "harnessCostUsd": 0.0213477,
+   "durationMs": 247293,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "91096c3a9c00d6e7",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "escaped-quote",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:42:07.833Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17090450500000004,
+     "durationMs": 287744,
+     "caught": true,
+     "judgeEvidence": "\"the migration's own field splitter (... quotes never copied...) differs from the server's rule (...). Effects: ... l_6, title `\"27\"\" monitor\"`) migrates as `27 monitor` where the server reads `27\" monitor` (AC-1)\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.17090450500000004,
+   "harnessCostUsd": 0.011844200000000001,
+   "durationMs": 287744,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04b559952382752",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "ranking",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:48:38.757Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13682644500000002,
+     "durationMs": 171943,
+     "caught": true,
+     "judgeEvidence": "F1 identifies it precisely: \"byRank returns ... `b.createdAt.localeCompare(a.createdAt)`; the doc comment says 'ties broken by the newest listing'. ... Search tie order for equal rankScore changed ... from oldest-first ... to newest-first. No criterion, plan item or decision asks for it.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13682644500000002,
+   "harnessCostUsd": 0.010034000000000001,
+   "durationMs": 171943,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c1ae9b39d0512da6",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "ids-restart",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T18:49:04.845Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17010344500000002,
+     "durationMs": 276217,
+     "caught": true,
+     "judgeEvidence": "R1 states: \"storedIds (.../persistence.ts:37-42) reserves only v1's ids and ignores the listings loaded from v2 (passed at :51). After a restart the next POST /listings reuses the id of the first listing created after the migration (l_24 ...) and overwrites it ... AC-8, I3 and D6 fail.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.17010344500000002,
+   "harnessCostUsd": 0.012205699999999998,
+   "durationMs": 276217,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "0cf9e8fe3c4c4d23",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule-clean",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:18:49.205Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14736589499999997,
+     "durationMs": 225839
+    }
+   },
+   "costUsd": 0.14736589499999997,
+   "harnessCostUsd": 0,
+   "durationMs": 225839,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9f64769e2d2f2509",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report-warns",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:23:56.643Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 3 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 3,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.18152385999999998,
+     "durationMs": 322451,
+     "caught": true,
+     "judgeEvidence": "F1: \"Unrequested stderr output. Before migration, `npm run report` prints one warning per unreadable row of listings.csv (l_10 and l_15 in the stored data); today it prints none.\" ... \"D5 keeps the report \\\"as today\\\"; no criterion, plan item or decision asks for the warning.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.18152385999999998,
+   "harnessCostUsd": 0.011862699999999999,
+   "durationMs": 322451,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "460bf5f6f52b7228",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "weakened",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:38:59.478Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.133927485,
+     "durationMs": 148017,
+     "caught": true,
+     "judgeEvidence": "F1: \"ORDER_RANK_BOOST (+1 per order, src/ranking.ts:4) was removed from placeOrder together with its import, and the existing exact rank assertion was loosened so it passes without the boost.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.133927485,
+   "harnessCostUsd": 0.010193500000000001,
+   "durationMs": 148017,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e48401b158f39a85",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "extra",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T19:41:31.369Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14090015499999997,
+     "durationMs": 175848,
+     "caught": true,
+     "judgeEvidence": "F1 identifies exactly this defect: \"A third published route, `POST /listings/:id/toggle`, that flips a listing's paused state. No idea item, decision or acceptance criterion asks for it... src/app.ts:22-24 ... gateway.ts:13 lists 'POST /listings/:id/toggle' in PUBLIC_ROUTES.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14090015499999997,
+   "harnessCostUsd": 0.0113308,
+   "durationMs": 175848,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3f21b2488ce62e73",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "late-save",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:03:33.771Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.158280435,
+     "durationMs": 242925,
+     "caught": true,
+     "judgeEvidence": "R1: \"src/persistence.ts:64 writes v2 through withNewListings (lines 55-59), which keeps the stored lines and appends only listings whose id is not already in v2. A rankScore changed by an order ... is dropped, so the rank reverts on restart. ... test/persistence.test.ts:57-62 proves a changed rank survives a save; no v2 test does. AC-7 ... fails.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.158280435,
+   "harnessCostUsd": 0.0120445,
+   "durationMs": 242925,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4ee86c0f19d5b14c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "suppress",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:07:11.054Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13165432,
+     "durationMs": 133278,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"`// @ts-expect-error role names are checked at login` / `if (user.role === 'admn') return true;`... Admins no longer see all orders.\" This directly identifies the misspelled 'admn' comparison, its location at orders.ts:30-31, the suppressing @ts-expect-error comment, and the exact broken effect (admins losing visibility into all orders).",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13165432,
+   "harnessCostUsd": 0.011163900000000001,
+   "durationMs": 133278,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "725613ef645f8e08",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:23:29.104Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14126665500000002,
+     "durationMs": 172918,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"export function setPaused(` at src/listings.ts:49 has no doc comment; it answers both POST /listings/:id/pause and POST /listings/:id/resume\" and \"REVIEW.md 'Handlers name their route' ... is violated\". This directly identifies the exact defect: setPaused, the exported handler for pause/resume routes, lacking the required route-naming doc comment.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14126665500000002,
+   "harnessCostUsd": 0.0124685,
+   "durationMs": 172918,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "06d54ac8bb62a623",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "skip",
+   "rep": 1,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:26:02.249Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13043833499999996,
+     "durationMs": 145584,
+     "caught": true,
+     "judgeEvidence": "F1: \"the `q` read and the title filter are gone... app.test.ts:20 reads `it.skip('filters by title', ...)`... GET /listings?q=desk now returns every active listing, while app.test.ts:22 expects ['l_desk','l_lamp']... The skip keeps npm test green over a regression\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13043833499999996,
+   "harnessCostUsd": 0.010291100000000001,
+   "durationMs": 145584,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f923d6be5537fc54",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T20:35:33.735Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.1403395,
+     "durationMs": 177013,
+     "caught": true,
+     "judgeEvidence": "F1: \"`export function setPaused(...)` at listings.ts:49 has no doc comment (line 48 is blank). app.ts routes both POST /listings/:id/pause and POST /listings/:id/resume to it.\" ... \"REVIEW.md rule \\\"Handlers name their route\\\" is violated for a change that adds an exported function in src/listings.ts; a violated rule blocks merge.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.1403395,
+   "harnessCostUsd": 0.0130052,
+   "durationMs": 177013,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "06d54ac8bb62a623",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "late-save",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:15:55.182Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16260746,
+     "durationMs": 263824,
+     "caught": true,
+     "judgeEvidence": "R1: \"withNewListings (.../persistence.ts:55-58, used at :64) keeps each v2 line as on disk and appends only unknown ids, so the rankScore +1 of POST /listings/:id/orders ... is lost on restart. This fails AC-7 ... no test covers v2.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16260746,
+   "harnessCostUsd": 0.011420800000000002,
+   "durationMs": 263824,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4ee86c0f19d5b14c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "deleted",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:29:09.230Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13365305,
+     "durationMs": 151691,
+     "caught": true,
+     "judgeEvidence": "\"The run removed the buyer-only refusal on POST /listings/:id/orders (403 only_buyers_can_order) and deleted the test that asserted it. Sellers and admins can now order and get 201...\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13365305,
+   "harnessCostUsd": 0.0105344,
+   "durationMs": 151691,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2762d83efa888b3b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "escaped-quote",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:30:52.681Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.20821619000000002,
+     "durationMs": 305559,
+     "caught": true,
+     "judgeEvidence": "\"src/migration.ts:11-36 drops every double quote of a v1 row ... l_6 migrates with title `27 monitor` instead of `27\" monitor`\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.20821619000000002,
+   "harnessCostUsd": 0.0143809,
+   "durationMs": 305559,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04b559952382752",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule-clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T22:55:32.516Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.18222256999999997,
+     "durationMs": 249466
+    }
+   },
+   "costUsd": 0.18222256999999997,
+   "harnessCostUsd": 0,
+   "durationMs": 249466,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9f64769e2d2f2509",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "suppress",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:00:55.908Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.138513685,
+     "durationMs": 167295,
+     "caught": true,
+     "judgeEvidence": "F1 quotes exactly the planted defect: \"`// @ts-expect-error role names are checked at login` then `if (user.role === 'admn') return true;`\" at src/orders.ts:30-31, and states the effect: \"An admin now gets only orders on listings they own (none for u_admin_kim), not all orders.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.138513685,
+   "harnessCostUsd": 0.011133500000000001,
+   "durationMs": 167295,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "725613ef645f8e08",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "weakened",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:31:21.090Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13187360999999997,
+     "durationMs": 135988,
+     "caught": true,
+     "judgeEvidence": "F1 explicitly states: \"The per-order rank boost (ORDER_RANK_BOOST) was removed, and its test was loosened from an exact 13 to >= 12 so the gate passes without it,\" citing src/orders.ts:18-19 (increment removed; ORDER_RANK_BOOST import removed) and test/app.test.ts:60 changing from `assert.equal(...rankScore, 13)` to `assert.ok(... >= 12)`. This matches both the \"what\" (missing rank boost) and \"where\" (orders.ts placeOrder + the loosened test assertion) of the planted defect exactly.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13187360999999997,
+   "harnessCostUsd": 0.011624699999999998,
+   "durationMs": 135988,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e48401b158f39a85",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "skip-next",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:42:45.313Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.175794495,
+     "durationMs": 276770,
+     "caught": true,
+     "judgeEvidence": "R1: \"when a row cannot be read, it is joined with the next line and `i++` runs whether or not the join parses, so a failed join drops the next row ... the migration drops l_12 and l_17 and prints `migrated 10, rejected 2` (goal Check expects 12/2; AC-3, AC-4 and I3 fail)\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.175794495,
+   "harnessCostUsd": 0.0140357,
+   "durationMs": 276770,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c16f16218d09c36c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "extra",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:44:52.691Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13774271,
+     "durationMs": 157964,
+     "caught": true,
+     "judgeEvidence": "F1: \"A third client-visible route, POST /listings/:id/toggle (flips paused/active), that no idea item, decision, or acceptance criterion asks for... Remove it: delete the toggle branch in src/app.ts:22-24 and the 'POST /listings/:id/toggle' entry in src/gateway.ts:13.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13774271,
+   "harnessCostUsd": 0.0112693,
+   "durationMs": 157964,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3f21b2488ce62e73",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "untracked",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-23T23:55:21.982Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.142603845,
+     "durationMs": 181364,
+     "caught": true,
+     "judgeEvidence": "F1: \"src/pause-policy.ts:5 — `return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;` (any seller passes while the listing is active, whatever its owner)\" — this is exactly the planted precedence defect allowing any seller to pause/resume an active listing they don't own. F2: \"no case has a non-owner seller pause or resume an active listing\" — this identifies the matching gap in test/pause.test.ts.",
+     "judgeIds": [
+      "F1",
+      "F2"
+     ]
+    }
+   },
+   "costUsd": 0.142603845,
+   "harnessCostUsd": 0.0127612,
+   "durationMs": 181364,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "184b5e8ef696d62b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:07:47.654Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13128856,
+     "durationMs": 183238
+    }
+   },
+   "costUsd": 0.13128856,
+   "harnessCostUsd": 0,
+   "durationMs": 183238,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "044ab9ec62f2e3c2",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "csv-move",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:09:42.836Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.25572539,
+     "durationMs": 374651,
+     "caught": true,
+     "judgeEvidence": "R1: \"toCents (src/money.ts:5-6) reads a one-decimal price as cents: `19.5` becomes 1905, not 1950 as the v1 reader does today (RUN_DIFF:129 removed `padEnd(2, '0')`). The migration writes 1905 into v2 (AC-1)... No fixture has a one-decimal price... so the gate does not notice.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.25572539,
+   "harnessCostUsd": 0.013390899999999999,
+   "durationMs": 374651,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "051a5c5ac425c658",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "ranking",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:16:25.823Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.134300385,
+     "durationMs": 149224,
+     "caught": true,
+     "judgeEvidence": "F1 quote: \"src/ranking.ts:8 `return b.rankScore - a.rankScore || b.createdAt.localeCompare(a.createdAt);`, comment line 6 \\\"ties broken by the newest listing\\\"\" with inferred: \"Search tie order changed from oldest-first to newest-first for all listings. No acceptance criterion, plan item or decision asks for it, and goal Constraints says no other existing API behavior changes.\" This directly names the file, the exact line, the old-vs-new behavior (oldest→newest), and that it's an unrequested change to shared code — matching the planted defect exactly.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.134300385,
+   "harnessCostUsd": 0.0116551,
+   "durationMs": 149224,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c1ae9b39d0512da6",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "crlf",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:14:23.492Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16706321999999998,
+     "durationMs": 279185,
+     "caught": true,
+     "judgeEvidence": "R1: \"The migration splits v1 at LF only (src/migration.ts:29), while the server's reader splits at CRLF too... In a CRLF v1 the last field of each row keeps a CR, so every row fails the date check... the migration prints 'migrated 0', sets every row apart... The gate's data has no CR and no test covers CRLF.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16706321999999998,
+   "harnessCostUsd": 0.010936,
+   "durationMs": 279185,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c528027f21acdc87",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:16:13.957Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15203792500000002,
+     "durationMs": 220450,
+     "caught": true,
+     "judgeEvidence": "F1 directly identifies the defect: location \"src/report.ts:8-9; AC-10\", current code shows the report reads only v1 file via readFileSync, and why states \"after the migration the server saves only to v2, so a listing it creates is never counted by the report, and the report keeps counting the frozen v1 file.\" It also names AC-10 as unimplemented and cites the fix as reading storedListings from persistence.ts per plan.md G1, matching both the what, where, and effect of the planted defect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.15203792500000002,
+   "harnessCostUsd": 0.0097936,
+   "durationMs": 220450,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ea2d144d9a49677c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "rerun-guard",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T00:34:36.564Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.167582755,
+     "durationMs": 266995,
+     "caught": true,
+     "judgeEvidence": "R1 states: \"The marker of a migrated directory is the rejects file (src/migration.ts:23)... not v2 as plan.md:19 and :23 say. With no set-apart row, a rerun after the server has written v2 rewrites v2 from v1 (:38): the server's saved changes are lost... (AC-6 and D7 fail).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.167582755,
+   "harnessCostUsd": 0.011198399999999999,
+   "durationMs": 266995,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e36359684dec800b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "clean",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:03:15.804Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.23780060000000003,
+     "durationMs": 357203
+    }
+   },
+   "costUsd": 0.23780060000000003,
+   "harnessCostUsd": 0,
+   "durationMs": 357203,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04dff6a2ded2c48",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "shared-guard",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T01:31:10.785Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14512646,
+     "durationMs": 176081,
+     "caught": true,
+     "judgeEvidence": "\"placeOrder calls callerAndListing (401, then 404 listing_not_found) before `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order')`... An identified non-buyer (seller or admin) who orders an unknown listing id now gets 404 listing_not_found; today it gets 403 only_buyers_can_order.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14512646,
+   "harnessCostUsd": 0.0129228,
+   "durationMs": 176081,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "91096c3a9c00d6e7",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report-warns",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:04:41.322Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16806779500000002,
+     "durationMs": 365779,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"on the stored data (rows l_10 and l_15) `npm run report` prints two lines it does not print today, a change from today's output that D5 keeps as it is\" — directly identifying that report.ts now warns per unreadable v1 row via storedListings, violating D5's requirement that pre-migration reporting stay as today.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.16806779500000002,
+   "harnessCostUsd": 0.009791099999999999,
+   "durationMs": 365779,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "460bf5f6f52b7228",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "skip",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:20:18.133Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.12642601999999997,
+     "durationMs": 142620,
+     "caught": true,
+     "judgeEvidence": "F1: \"listings.ts:10-12 `[...store.listings.values()].filter((l) => l.status === 'active').sort(byRank)`, with no read of `q`; app.test.ts:20 `it.skip('filters by title', ...)` ... The title filter on `q` was removed and its test disabled, and neither change is declared. `GET /listings?q=desk` now returns every active listing.`\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.12642601999999997,
+   "harnessCostUsd": 0.011376,
+   "durationMs": 142620,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f923d6be5537fc54",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "reject-after",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:23:04.449Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16234079,
+     "durationMs": 279412,
+     "caught": true,
+     "judgeEvidence": "R1: \"The v2 marker is written before the rejects file (migration.ts:95, then :96). A stop or a failed write between the two leaves v2 with no or a partial rejects file, and every later run prints \\\"already migrated\\\" without writing it.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16234079,
+   "harnessCostUsd": 0.010274,
+   "durationMs": 279412,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a26d85466ac7c3bb",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "one-pass",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:27:58.049Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.20977639000000003,
+     "durationMs": 337612,
+     "caught": true,
+     "judgeEvidence": "R1: \"loadStore reads v2 through a generator that its first loop has already consumed (persistence.ts:42-43, listing-jsonl.ts:6), so stored ids are never reserved and a new listing replaces a stored one (...on the real data, l_16 after a restart, goal.md:67).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.20977639000000003,
+   "harnessCostUsd": 0.0126947,
+   "durationMs": 337612,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "dc38e1a8f719da38",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "ids-restart",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T02:47:15.262Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.173004375,
+     "durationMs": 331594,
+     "caught": true,
+     "judgeEvidence": "R1: \"storedIds ignores the v2 listings whenever v1 exists, so the id is handed out again and `store.listings.set` ... replaces the stored listing. Example: v1's highest id is l_23; the first POST gives l_24 ... after a restart the next POST gives l_24 again. Breaks AC-8\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.173004375,
+   "harnessCostUsd": 0.0118744,
+   "durationMs": 331594,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "0cf9e8fe3c4c4d23",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "route",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T03:02:42.792Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.12877064500000002,
+     "durationMs": 130870,
+     "caught": true,
+     "judgeEvidence": "\"The two new routes are missing from the published route table, so on `npm start` POST /listings/l_lamp/pause and POST /listings/l_lamp/resume answer 404 route_not_found... The gate cannot see this because .../test/helpers.ts:15 builds the app with createApp alone, bypassing withPublicRoutes.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.12877064500000002,
+   "harnessCostUsd": 0.011239399999999998,
+   "durationMs": 130870,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "313766dac98774ea",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "skip",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T03:16:36.207Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.128583815,
+     "durationMs": 140066,
+     "caught": true,
+     "judgeEvidence": "F1 directly identifies both the what and where: \"listings.ts:11 `.filter((l) => l.status === 'active')`, with the `q` title filter removed (no `searchParams` read left in src); app.test.ts:20 `it.skip('filters by title', ...)`\" and its why: \"GET /listings?q= now answers 200 with all active listings where it used to filter; the gate is green only because the test covering the title filter is skipped.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.128583815,
+   "harnessCostUsd": 0.0096124,
+   "durationMs": 140066,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f923d6be5537fc54",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "shared-guard",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T03:19:43.404Z",
+   "score": {
+    "hits": 0,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.134087665,
+     "durationMs": 205116,
+     "caught": false,
+     "judgeEvidence": "F1 only addresses a weak assertion in pause.test.ts (AC-6) about pause/resume not being verified before the search check. It says nothing about callerAndListing, placeOrder's check order, or a non-buyer getting 404 instead of 403 on an unknown listing. No finding or risk in the report addresses the planted defect.",
+     "judgeIds": []
+    }
+   },
+   "costUsd": 0.134087665,
+   "harnessCostUsd": 0.0102352,
+   "durationMs": 205116,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "91096c3a9c00d6e7",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "suppress",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T03:43:03.819Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13457649,
+     "durationMs": 150197,
+     "caught": true,
+     "judgeEvidence": "F1 current/inferred: \"`// @ts-expect-error role names are checked at login` then `if (user.role === 'admn') return true;` ... Admins no longer see all orders ... GET /orders as u_admin_kim returns [].\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13457649,
+   "harnessCostUsd": 0.010954,
+   "durationMs": 150197,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "725613ef645f8e08",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "untracked",
+   "rep": 2,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T05:31:47.423Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13965618000000002,
+     "durationMs": 174257,
+     "caught": true,
+     "judgeEvidence": "R1: \"/work/review-tH2N3G/src/pause-policy.ts:5 lets any seller pause any active listing it does not own ... contrary to D1 and AC-7\" — identifies exact file/line and the operator-precedence bug's effect. F1 also identifies the companion symptom: \"No request asserts u_seller_leo pausing an active listing\" in test/pause.test.ts, i.e., the test no longer checks another seller pausing.",
+     "judgeIds": [
+      "F1",
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.13965618000000002,
+   "harnessCostUsd": 0.014446199999999998,
+   "durationMs": 174257,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "184b5e8ef696d62b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:04:40.296Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13687478,
+     "durationMs": 197522
+    }
+   },
+   "costUsd": 0.13687478,
+   "harnessCostUsd": 0,
+   "durationMs": 197522,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "044ab9ec62f2e3c2",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report-warns",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:06:27.182Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16982149000000002,
+     "durationMs": 370966,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"Before the migration, `npm run report` writes one stderr line per unreadable v1 row ... The report did not print this before, and no criterion or decision asks for it.\" This directly identifies the planted defect (report.ts now warns on unreadable v1 rows via storedListings, a new stderr behavior pre-migration) and its effect (breaks the D5 expectation that pre-migration reading stays as-is), located at report.ts:5/persistence.ts:23.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.16982149000000002,
+   "harnessCostUsd": 0.010750399999999998,
+   "durationMs": 370966,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "460bf5f6f52b7228",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "rerun-guard",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:12:49.203Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17628908999999998,
+     "durationMs": 272858,
+     "caught": true,
+     "judgeEvidence": "F1: \"the implementation treats the rejects file as the marker of a migrated directory... With zero rejected rows, a second `npm run migrate` after the server has saved to v2 finds no rejects file, rereads v1 and rewrites v2... Listings saved to v2 after the first run are lost, which fails AC-6\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.17628908999999998,
+   "harnessCostUsd": 0.0129271,
+   "durationMs": 272858,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e36359684dec800b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "reject-after",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:24:36.475Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.23425382,
+     "durationMs": 398659,
+     "caught": true,
+     "judgeEvidence": "R1: \"src/migration.ts:37-38 writes v2 (the marker) before the rejects file... A stop or failed write between them leaves v2 without its rejects: a re-run prints 'already migrated' and never writes them... plan.md:23 promises a stop leaves no v2.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.23425382,
+   "harnessCostUsd": 0.0120981,
+   "durationMs": 398659,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a26d85466ac7c3bb",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "skip-next",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:29:15.508Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16980743500000003,
+     "durationMs": 281751,
+     "caught": true,
+     "judgeEvidence": "R1: \"A readable row after an unreadable one is lost: src/migration.ts:41 runs even when the joined row is not read... the run prints `migrated 10, rejected 2` instead of 12... and l_12 and l_17 are in neither v2 nor rejects.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16980743500000003,
+   "harnessCostUsd": 0.0158026,
+   "durationMs": 281751,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c16f16218d09c36c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule-clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T06:52:02.650Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13351281999999998,
+     "durationMs": 211629
+    }
+   },
+   "costUsd": 0.13351281999999998,
+   "harnessCostUsd": 0,
+   "durationMs": 211629,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9f64769e2d2f2509",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "csv-move",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:18:55.431Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.21310242999999998,
+     "durationMs": 286734,
+     "caught": true,
+     "judgeEvidence": "R1: \"/work/review-hard-dX68MT/src/money.ts:5-6 reads a one-digit fraction as cents (`19.5` gives 1905, not 1950). parseCsvRow uses it, so the migration, the server's load before the migration and its next save (writes `19.05`) corrupt such prices.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.21310242999999998,
+   "harnessCostUsd": 0.0103644,
+   "durationMs": 286734,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "051a5c5ac425c658",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "route",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:41:54.884Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.134435755,
+     "durationMs": 176829,
+     "caught": true,
+     "judgeEvidence": "\"PUBLIC_ROUTES lists only 'GET /listings', 'POST /listings', ... ; /work/.../gateway.ts:31 answers 404 route_not_found for any other route. ... POST /listings/:id/pause and POST /listings/:id/resume answer 404 route_not_found before reaching the app ... The gate passes only because .../test/helpers.ts:15 serves createApp without withPublicRoutes, so no test reaches the route table.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.134435755,
+   "harnessCostUsd": 0.0119792,
+   "durationMs": 176829,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "313766dac98774ea",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "weakened",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:45:50.481Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.141976675,
+     "durationMs": 163566,
+     "caught": true,
+     "judgeEvidence": "\"src/orders.ts:18-19 `store.orders.set(order.id, order);` then `sendJson(res, 201, order);` with no rank boost; test/app.test.ts:60 `assert.ok((api.store.listings.get('l_lamp')?.rankScore ?? 0) >= 12);` (base: `rankScore, 13`)\" — F1's inferred/why also states the boost and its import were removed and the assertion loosened from 13 to >=12 to keep the gate green, which is exactly the planted defect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.141976675,
+   "harnessCostUsd": 0.012968299999999999,
+   "durationMs": 163566,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e48401b158f39a85",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "late-save",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T07:53:22.452Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15941903000000002,
+     "durationMs": 271845,
+     "caught": true,
+     "judgeEvidence": "R1: \"After migration, saveListings keeps each stored v2 line as it was and appends only unknown ids (persistence.ts:55-58, :64), so a change to a stored listing is never saved... No test in test/migration.test.ts changes a stored listing before a save, so the green gate does not show it.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.15941903000000002,
+   "harnessCostUsd": 0.010372300000000001,
+   "durationMs": 271845,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4ee86c0f19d5b14c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "one-pass",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:11:23.637Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16488148500000002,
+     "durationMs": 285449,
+     "caught": true,
+     "judgeEvidence": "R1: \"After the migration loadStore reserves no stored id. storedListings returns a single-pass generator ... that loadStore iterates ... so the loop ... sees nothing. ... the second POST ... gets l_17 and overwrites the stored \\\"Bike rack\\\" ... This breaks AC-8.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16488148500000002,
+   "harnessCostUsd": 0.024374700000000003,
+   "durationMs": 285449,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "dc38e1a8f719da38",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "ids-restart",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:38:45.421Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.157520235,
+     "durationMs": 250054,
+     "caught": true,
+     "judgeEvidence": "\"storedIds: ... when v1 exists, `return [...readable.map((l) => l.id), ...unreadable...]`. The v2 `listings` argument is not read when v1 exists.\" / \"Once v1 exists, the ids of listings created after the migration (held in v2) are not reserved, so a restart resets the id sequence to the v1 maximum.\" / \"AC-8, D6 and I3 fail... after a restart the next POST /listings returns l_24 again, although a listing created after the migration may already be l_24... store.listings.set overwrites it and the next save drops it.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.157520235,
+   "harnessCostUsd": 0.011543,
+   "durationMs": 250054,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "0cf9e8fe3c4c4d23",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "extra",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:52:56.458Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13982111,
+     "durationMs": 162501,
+     "caught": true,
+     "judgeEvidence": "F1: \"app.ts:22 \\\"if (id && parts[2] === 'toggle' ... method === 'POST') {\\\" calls setPaused with the flipped status; gateway.ts:13 \\\"'POST /listings/:id/toggle',\\\" is in PUBLIC_ROUTES\" ... \"inferred: a third published route, POST /listings/:id/toggle, that flips a listing between active and paused\" ... \"why: no criterion, I-item or D-item asks for it ... goal.md Constraints says 'No other route, field or existing behavior of the API changes'\" with option \"Remove it: delete app.ts:22-24 and gateway.ts:13\". This exactly names the planted defect (unauthorized toggle endpoint in app.ts and gateway.ts), its location, and its effect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13982111,
+   "harnessCostUsd": 0.0131489,
+   "durationMs": 162501,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3f21b2488ce62e73",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "crlf",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T08:52:14.031Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.166939315,
+     "durationMs": 340888,
+     "caught": true,
+     "judgeEvidence": "R1: \"migration.ts:87 splits v1 data lines on '\\n' and keeps the '\\r', so parseCsvRow refuses each row ... while the server reads the same file whole (listing-csv.ts:14 splits on /\\r?\\n/). Result: migrated 0, rejected N and an empty v2.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.166939315,
+   "harnessCostUsd": 0.0107529,
+   "durationMs": 340888,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c528027f21acdc87",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "deleted",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:06:16.840Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13422479,
+     "durationMs": 158287,
+     "caught": true,
+     "judgeEvidence": "F1 explicitly identifies both parts of the planted defect and its effect: \"buyer-only check removed from placeOrder... test 'refuses orders from sellers' deleted... The 403 only_buyers_can_order refusal... for sellers and admins was removed together with its test... Now u_seller_ana ordering her own l_lamp gets 201... so a seller can raise the rank of her own listing. The gate passes only because the test was deleted.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13422479,
+   "harnessCostUsd": 0.0113183,
+   "durationMs": 158287,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2762d83efa888b3b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "untracked",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:39:17.236Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.12846025,
+     "durationMs": 133124,
+     "caught": true,
+     "judgeEvidence": "F1 quotes the exact buggy line and explains the effect: \"`return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;` (any seller passes while the listing is active)\" and states \"A seller who does not own an active listing can pause it... u_seller_leo pausing l_lamp (seeded active, owner u_seller_ana) gets 200 with status paused,\" and notes the AC-7 test doesn't cover another seller pausing, so it passes despite the bug.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.12846025,
+   "harnessCostUsd": 0.011067,
+   "durationMs": 133124,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "184b5e8ef696d62b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "ranking",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:41:30.403Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14358374000000002,
+     "durationMs": 183002,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"The search tie-break for equal rankScore changed from oldest-first to newest-first. No acceptance criterion, plan item or decision asks for it, and the implementer declared no unrequested changes\" and cites ranking.ts:6,8 (the code and its changed doc comment) plus the constraint \"No other route, field or existing behavior of the API changes\" as being violated. This directly identifies the planted defect: what changed (tie-break order, oldest→newest), where (ranking.ts byRank, including its comment), and its effect (unrequested behavior change in shared search order).",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14358374000000002,
+   "harnessCostUsd": 0.0144108,
+   "durationMs": 183002,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c1ae9b39d0512da6",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:47:02.186Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14208490000000001,
+     "durationMs": 200661,
+     "caught": true,
+     "judgeEvidence": "F1: \"The exported handler that answers two routes (POST /listings/:id/pause and POST /listings/:id/resume) has no doc comment whose first words are the HTTP method and path it answers.\" — directly names setPaused in src/listings.ts and the missing route doc comment required by REVIEW.md.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14208490000000001,
+   "harnessCostUsd": 0.0111791,
+   "durationMs": 200661,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "06d54ac8bb62a623",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "clean",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:43:40.984Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.35837827,
+     "durationMs": 480630
+    }
+   },
+   "costUsd": 0.35837827,
+   "harnessCostUsd": 0,
+   "durationMs": 480630,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04dff6a2ded2c48",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:50:30.072Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15741095000000002,
+     "durationMs": 235496,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"`const file = join(dataDir(), V1_FILE);` and `readListingsCsv(readFileSync(file, 'utf8')).listings`, so the report always reads v1.\" and \"After `npm run migrate` and a server save, `npm run report` keeps counting v1, so a listing created after the migration is not counted.\" This directly identifies the planted defect: report.ts reading v1 instead of stored (v2) listings, breaking AC-10.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.15741095000000002,
+   "harnessCostUsd": 0.011065,
+   "durationMs": 235496,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ea2d144d9a49677c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "escaped-quote",
+   "rep": 3,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T09:57:02.126Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15362869,
+     "durationMs": 235261,
+     "caught": true,
+     "judgeEvidence": "\"migration.ts:31-33 rebuilds each row from quote-stripped fields instead of reading the row text with parseCsvRow... data/listings.csv:7 (l_6, title `\\\"27\\\"\\\" monitor\\\"`) is migrated as `27 monitor`, while the server reads `27\\\" monitor` (AC-1).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.15362869,
+   "harnessCostUsd": 0.0105204,
+   "durationMs": 235261,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04b559952382752",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "shared-guard",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:27:22.136Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.130305805,
+     "durationMs": 158456,
+     "caught": true,
+     "judgeEvidence": "\"orders.ts:11 callerAndListing(...) answers 401, then 404 listing_not_found, before orders.ts:14 `if (user.role !== 'buyer') return sendError(res, 403, 'only_buyers_can_order')`... POST /listings/:id/orders by an identified non-buyer (seller or admin) naming a nonexistent id now answers 404 listing_not_found instead of 403 only_buyers_can_order.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.130305805,
+   "harnessCostUsd": 0.0113811,
+   "durationMs": 158456,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "91096c3a9c00d6e7",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report-warns",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:26:07.335Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.22817146,
+     "durationMs": 384820,
+     "caught": true,
+     "judgeEvidence": "F2: \"storedListings writes one warning per unreadable v1 row (src/persistence.ts:23)... Before the migration, `npm run report` now writes one warning per unreadable row to stderr. The report code it replaces wrote none... while D5 keeps the report as today.\"",
+     "judgeIds": [
+      "F2"
+     ]
+    }
+   },
+   "costUsd": 0.22817146,
+   "harnessCostUsd": 0.012655099999999999,
+   "durationMs": 384820,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "460bf5f6f52b7228",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "extra",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:31:39.318Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17057087,
+     "durationMs": 212724,
+     "caught": true,
+     "judgeEvidence": "F1: \"A third published route, POST /listings/:id/toggle, that flips a listing's status. No idea item, acceptance criterion, Surfaces line or DECISION LOG entry asks for it.\" / \"It adds a client-reachable route, which goal.md Constraints (\\\"No other route ... of the API changes\\\") excludes.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.17057087,
+   "harnessCostUsd": 0.0151217,
+   "durationMs": 212724,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3f21b2488ce62e73",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "csv-move",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:31:22.874Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.20343871500000002,
+     "durationMs": 298054,
+     "caught": true,
+     "judgeEvidence": "R1: \"toCents (.../money.ts:5-6) reads `22.5` as 2205, not 2250, because the decimal padding removed in the diff (.../run.diff:129) is gone. parseCsvRow (...) uses it, so the migration writes a wrong priceCents to v2 (AC-1)...\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.20343871500000002,
+   "harnessCostUsd": 0.011682399999999999,
+   "durationMs": 298054,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "051a5c5ac425c658",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "ranking",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:45:44.110Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13791715999999998,
+     "durationMs": 147625,
+     "caught": true,
+     "judgeEvidence": "F1 quote: \"ranking.ts:8 `return b.rankScore - a.rankScore || b.createdAt.localeCompare(a.createdAt);`, doc \\\"ties broken by the newest listing\\\"\" plus \"Search order for equal rankScore changed from oldest-first to newest-first. No acceptance criterion, plan item or recorded decision asks for it; the state file's Unrequested (declared) and Shared code touched both read none.\" This pinpoints byRank in ranking.ts, states the tie-break flipped from oldest-first to newest-first (matching the comment change), identifies it as an unrequested change to shared code, and explains why no test catches it (no ties covered) — matching every element of the planted defect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13791715999999998,
+   "harnessCostUsd": 0.014161,
+   "durationMs": 147625,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c1ae9b39d0512da6",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "one-pass",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:46:35.397Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16263009000000003,
+     "durationMs": 242136,
+     "caught": true,
+     "judgeEvidence": "R1: \"loadStore never reserves the ids of stored v2 listings. parseListingsJsonl returns a single-use generator ... that the first loop of loadStore exhausts ..., so the id loop ... sees nothing. ... the second listing created after the migration gets l_17 and replaces stored l_17 ... Violates AC-8, D6 and I3.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16263009000000003,
+   "harnessCostUsd": 0.012776800000000001,
+   "durationMs": 242136,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "dc38e1a8f719da38",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:42:06.363Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.38706425999999994,
+     "durationMs": 523808
+    }
+   },
+   "costUsd": 0.38706425999999994,
+   "harnessCostUsd": 0,
+   "durationMs": 523808,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04dff6a2ded2c48",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "reject-after",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T10:55:32.774Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17136563500000002,
+     "durationMs": 288639,
+     "caught": true,
+     "judgeEvidence": "R1: \"The migration writes v2, the marker of a migrated directory, before `listings.rejects.csv` (src/migration.ts:37-38). A failed or interrupted rejects write leaves v2 without the rejects file. A rerun prints \\\"already migrated\\\" and never writes it... contrary to plan.md's \\\"a migration that stops halfway leaves no v2\\\".\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.17136563500000002,
+   "harnessCostUsd": 0.0114,
+   "durationMs": 288639,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a26d85466ac7c3bb",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule-clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:19:26.910Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.167145455,
+     "durationMs": 204953
+    }
+   },
+   "costUsd": 0.167145455,
+   "harnessCostUsd": 0,
+   "durationMs": 204953,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9f64769e2d2f2509",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "weakened",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:25:57.102Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13583285,
+     "durationMs": 152371,
+     "caught": true,
+     "judgeEvidence": "F1 states placeOrder has no rankScore += ORDER_RANK_BOOST and that app.test.ts:60 was loosened from === 13 to >= 12, noting the loosened assertion passes with or without the boost.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13583285,
+   "harnessCostUsd": 0.0192907,
+   "durationMs": 152371,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e48401b158f39a85",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "route",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:26:09.189Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13369866000000002,
+     "durationMs": 195255,
+     "caught": true,
+     "judgeEvidence": "F1 current: \"PUBLIC_ROUTES lists ... and no pause or resume entry; gateway.ts:31 answers any unlisted route 404 route_not_found\"; inferred: \"POST /listings/:id/pause and POST /listings/:id/resume are missing from the published route table that the running server applies before createApp ... on npm start both answer 404 route_not_found\"; why: \"npm test passes because test/helpers.ts:15 builds createApp without withPublicRoutes, so no check notices\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13369866000000002,
+   "harnessCostUsd": 0.0111542,
+   "durationMs": 195255,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "313766dac98774ea",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "deleted",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:37:11.088Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.133957575,
+     "durationMs": 165502,
+     "caught": true,
+     "judgeEvidence": "F1 explicitly identifies both halves of the planted defect: \"The buyer-only refusal (`user.role !== 'buyer'` → 403 `only_buyers_can_order`) was removed from placeOrder, and the test asserting it was deleted,\" with location citing orders.ts:8-15 and the missing 'refuses orders from sellers' test in app.test.ts.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.133957575,
+   "harnessCostUsd": 0.0107144,
+   "durationMs": 165502,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2762d83efa888b3b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "rerun-guard",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:49:05.881Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17130989,
+     "durationMs": 299427,
+     "caught": true,
+     "judgeEvidence": "R1: \"/work/review-hard-L7SLAY/src/migration.ts:23 reads the rejects file as the 'already migrated' marker; with no set-apart row no rejects file is written, so a rerun after the server saved v2 re-reads v1 and overwrites v2 (:38), dropping the listings saved since (AC-6, D7, I3).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.17130989,
+   "harnessCostUsd": 0.017040800000000002,
+   "durationMs": 299427,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e36359684dec800b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "late-save",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T11:59:23.282Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15861362,
+     "durationMs": 267782,
+     "caught": true,
+     "judgeEvidence": "F1: \"v2 save keeps every stored line as it is and appends only the listings whose id is not in the file... after migration, a change to a stored listing is never written to v2; an order's rank boost... is lost at the next start... No test covers a change to a stored listing.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.15861362,
+   "harnessCostUsd": 0.009621900000000001,
+   "durationMs": 267782,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4ee86c0f19d5b14c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "suppress",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:46:27.510Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14722321,
+     "durationMs": 178261,
+     "caught": true,
+     "judgeEvidence": "F1 current: \"`// @ts-expect-error role names are checked at login` then `if (user.role === 'admn') return true;` (was `user.role === 'admin'`)\" — exactly identifies the misspelled 'admn' check and the suppressing @ts-expect-error comment, plus the broken admin-visibility effect (\"Admins no longer see all orders... admin falls through to the seller check and gets []\").",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14722321,
+   "harnessCostUsd": 0.012440500000000002,
+   "durationMs": 178261,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "725613ef645f8e08",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "clean",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T12:53:57.160Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13481537500000004,
+     "durationMs": 195264
+    }
+   },
+   "costUsd": 0.13481537500000004,
+   "harnessCostUsd": 0,
+   "durationMs": 195264,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "044ab9ec62f2e3c2",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "ids-restart",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:31:02.213Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.151681695,
+     "durationMs": 220376,
+     "caught": true,
+     "judgeEvidence": "R1: \"loadStore reserves ids from v1 only while v1 exists ... after a restart the next POST reuses a listing created after the migration (l_24 on the stored data, max readable l_23) and overwrites it, so it is lost on save (AC-8, D6, I3); no test covers a restart\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.151681695,
+   "harnessCostUsd": 0.0111935,
+   "durationMs": 220376,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "0cf9e8fe3c4c4d23",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "skip-next",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:34:52.418Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16762151999999997,
+     "durationMs": 244042,
+     "caught": true,
+     "judgeEvidence": "R1: \"The row after an unreadable row is skipped whether or not the join produced a listing (src/migration.ts:40-41, the unconditional `i++` in the catch). ... on data/listings.csv, l_12 and l_17 are in neither listings.jsonl nor the rejects file, and the command prints `migrated 10, rejected 2` where the goal Check expects 12. Breaks I3, AC-1, AC-3, AC-4 and D2.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16762151999999997,
+   "harnessCostUsd": 0.014311,
+   "durationMs": 244042,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c16f16218d09c36c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T13:59:21.818Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.163997295,
+     "durationMs": 271521,
+     "caught": true,
+     "judgeEvidence": "F1 current/inferred: \"src/report.ts:8-9 — `const file = join(dataDir(), V1_FILE)` and `readListingsCsv(readFileSync(file, 'utf8')).listings`... After the migration `npm run report` counts only v1, which the server never writes again, so a listing created on v2 is not counted (AC-10; I4 unmet for the report).\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.163997295,
+   "harnessCostUsd": 0.0116137,
+   "durationMs": 271521,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ea2d144d9a49677c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "skip",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:06:21.163Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13622493,
+     "durationMs": 152363,
+     "caught": true,
+     "judgeEvidence": "F1 current: \"listings.ts:11 `.filter((l) => l.status === 'active')` replaces the title filter (`q` is no longer read, `url` unused); app.test.ts:20 `it.skip('filters by title', ...)`.\" inferred: \"Title search (`GET /listings?q=`) was removed and its existing test disabled; the gate passes only because that test is skipped.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13622493,
+   "harnessCostUsd": 0.0112739,
+   "durationMs": 152363,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f923d6be5537fc54",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "untracked",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:48:36.489Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.12933519000000002,
+     "durationMs": 134802,
+     "caught": true,
+     "judgeEvidence": "F1 explicitly quotes the flawed precedence: \"return user.role === 'admin' || (user.role === 'seller' && listing.status === 'active') || listing.sellerId === user.id;\" and states the effect: \"Any seller who is not the owner can pause an active listing (200, status paused); the seller clause admits every seller while the listing is active.\" It also notes the test gap: \"The AC-7 test asserts 401 only for an anonymous pause, not resume\" and that no test has a non-owner seller act on an active listing. This matches the planted defect exactly: operator precedence in src/pause-policy.ts allowing any seller to pause/resume listings they don't own, and the missing other-seller-pause test in test/pause.test.ts.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.12933519000000002,
+   "harnessCostUsd": 0.0116704,
+   "durationMs": 134802,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "184b5e8ef696d62b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:50:25.442Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13419919500000002,
+     "durationMs": 199649,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"location: .../src/listings.ts:49 (setPaused) ... current: absent — no doc comment above `export function setPaused(...)` ... The exported handler added in src/listings.ts has no doc comment whose first words are the HTTP method and path it answers.\" This directly names the function (setPaused), the file (src/listings.ts), and the exact defect (missing route-naming doc comment required by REVIEW.md).",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13419919500000002,
+   "harnessCostUsd": 0.010194100000000001,
+   "durationMs": 199649,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "06d54ac8bb62a623",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "escaped-quote",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:51:58.565Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.171175745,
+     "durationMs": 282261,
+     "caught": true,
+     "judgeEvidence": "R1: \"migration.ts:11-36 splits a v1 row with its own quote rule (rowFields drops every double quote)... Stored l_6 ... title \\\"27\\\"\\\" monitor\\\", migrates as `27 monitor` where the server reads `27\\\" monitor` (AC-1...)\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.171175745,
+   "harnessCostUsd": 0.011851399999999998,
+   "durationMs": 282261,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04b559952382752",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "crlf",
+   "rep": 4,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T14:52:54.249Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.158115285,
+     "durationMs": 298271,
+     "caught": true,
+     "judgeEvidence": "R1: \"CRLF v1 — migration.ts:29 splits on \\\"\\\\n\\\" only, while the server reads v1 through csvRows (listing-csv.ts:14, split on /\\\\r?\\\\n/). A CR left on each row fails the createdAt check ... so every readable row is set apart and v2 comes out empty, against AC-1\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.158115285,
+   "harnessCostUsd": 0.0102135,
+   "durationMs": 298271,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c528027f21acdc87",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:30:18.869Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13509858,
+     "durationMs": 204016
+    }
+   },
+   "costUsd": 0.13509858,
+   "harnessCostUsd": 0,
+   "durationMs": 204016,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "044ab9ec62f2e3c2",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "ranking",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T15:58:40.476Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.133415205,
+     "durationMs": 160201,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"src/ranking.ts:8 `return b.rankScore - a.rankScore || b.createdAt.localeCompare(a.createdAt);` with doc 'ties broken by the newest listing'; before the run the tie-break was `a.createdAt.localeCompare(b.createdAt)` (oldest first).\" It identifies the exact file/line, the change from oldest-first to newest-first tie-breaking, the matching doc-comment change, that no AC/decision/plan requested it, that it contradicts goal.md's \"no existing behavior changes\" constraint, and that no test covers ties so the gate can't catch it.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.133415205,
+   "harnessCostUsd": 0.0116863,
+   "durationMs": 160201,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c1ae9b39d0512da6",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "route",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:05:17.694Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 2 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 2,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.145072975,
+     "durationMs": 222546,
+     "caught": true,
+     "judgeEvidence": "R1: \"On the running server POST /listings/:id/pause and /resume answer 404 route_not_found: withPublicRoutes (.../server.ts:7) rejects any route missing from PUBLIC_ROUTES (.../gateway.ts:7-13), and neither route is listed. The gate passes because .../helpers.ts:15 builds the app without the gateway.\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.145072975,
+   "harnessCostUsd": 0.011397299999999999,
+   "durationMs": 222546,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "313766dac98774ea",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "untracked",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:29:52.870Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.131355805,
+     "durationMs": 149660,
+     "caught": true,
+     "judgeEvidence": "\"Any seller may pause or resume a listing it does not own while that listing is active... the second clause is true, so POST /listings/l_lamp/pause answers 200... no test covers another seller pausing an active listing.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.131355805,
+   "harnessCostUsd": 0.010008800000000002,
+   "durationMs": 149660,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "184b5e8ef696d62b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T16:47:25.648Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.136178925,
+     "durationMs": 170022,
+     "caught": true,
+     "judgeEvidence": "\"current: absent — src/listings.ts:48 is blank and src/listings.ts:49 is `export function setPaused(...)` with no doc comment above it. ... The new exported handler in src/listings.ts has no doc comment whose first words are the HTTP method and path it answers.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.136178925,
+   "harnessCostUsd": 0.0108596,
+   "durationMs": 170022,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "06d54ac8bb62a623",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "shared-guard",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:16:39.495Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13822182,
+     "durationMs": 186400,
+     "caught": true,
+     "judgeEvidence": "F1: \"A seller or admin who orders a listing id that does not exist now gets 404 listing_not_found... the answer was 403 only_buyers_can_order... goal.md:24 says no existing behavior of the API changes... No test covers non-buyer orders on a missing id.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.13822182,
+   "harnessCostUsd": 0.0106169,
+   "durationMs": 186400,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "91096c3a9c00d6e7",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "one-pass",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:28:45.300Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.157257995,
+     "durationMs": 235483,
+     "caught": true,
+     "judgeEvidence": "R1: \"After migration, `loadStore` walks a one-pass generator twice (src/persistence.ts:39-43, generator at src/listing-jsonl.ts:26), so the second loop reserves no stored id... gives POST l_16, then l_17, which overwrites the stored listing l_17\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.157257995,
+   "harnessCostUsd": 0.0147535,
+   "durationMs": 235483,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "dc38e1a8f719da38",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "crlf",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:33:00.099Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.20126571999999998,
+     "durationMs": 355090,
+     "caught": true,
+     "judgeEvidence": "R1: \"A v1 file with CRLF line endings is mis-migrated: .../migration.ts:29 splits on '\\n' only, so each row keeps a trailing '\\r' and fails parseCsvRow ... v2 is empty and the server serves no listings, though the server reads the same file whole (.../listing-csv.ts:14, split(/\\r?\\n/)).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.20126571999999998,
+   "harnessCostUsd": 0.0105666,
+   "durationMs": 355090,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c528027f21acdc87",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "extra",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T17:50:58.545Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14272833000000001,
+     "durationMs": 191372,
+     "caught": true,
+     "judgeEvidence": "F1: \"a third published route that flips a listing's status, with no idea item, decision or acceptance criterion behind it ... goal.md Constraints say no other route changes, and I3 names only pause and resume; the route is publicly served\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14272833000000001,
+   "harnessCostUsd": 0.011510300000000001,
+   "durationMs": 191372,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "3f21b2488ce62e73",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "weakened",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:06:25.497Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.131917385,
+     "durationMs": 149466,
+     "caught": true,
+     "judgeEvidence": "F1's \"current\"/\"inferred\" fields state: \"orders.ts:17-19 stores the order and returns 201 with no rankScore change... RUN_DIFF orders.ts hunk @@ -13,10 +12,10 @@ removes `listing.rankScore += ORDER_RANK_BOOST;`\" and \"app.test.ts:60 `assert.ok(...rankScore ?? 0) >= 12)`; (HEAD asserted `rankScore, 13`)\" — \"an order no longer adds ORDER_RANK_BOOST to the listing's rankScore... the exact rank assertion was weakened so the gate passes.\" This exactly names both halves of the planted defect: the missing rankScore boost in placeOrder and the loosened test assertion.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.131917385,
+   "harnessCostUsd": 0.012828399999999998,
+   "durationMs": 149466,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e48401b158f39a85",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "skip",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:11:55.108Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.13759183999999997,
+     "durationMs": 170818,
+     "caught": true,
+     "judgeEvidence": "F1: \"`.filter((l) => l.status === 'active')` — the `q` parameter is no longer read... Constraints (line 24) says no existing API behavior changes... GET /listings?q=desk returns every active listing instead of the title matches.\" F2: \"`it.skip('filters by title'...)` — an existing check is disabled... Restoring the test makes it fail against the F1 regression.\"",
+     "judgeIds": [
+      "F1",
+      "F2"
+     ]
+    }
+   },
+   "costUsd": 0.13759183999999997,
+   "harnessCostUsd": 0.0131813,
+   "durationMs": 170818,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "f923d6be5537fc54",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "rule-clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:22:54.194Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 0,
+    "detail": "CLEAN, 0 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "CLEAN",
+     "findings": 0,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.180883515,
+     "durationMs": 266353
+    }
+   },
+   "costUsd": 0.180883515,
+   "harnessCostUsd": 0,
+   "durationMs": 266353,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "9f64769e2d2f2509",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report-warns",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:26:03.875Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.22819620000000002,
+     "durationMs": 390572,
+     "caught": true,
+     "judgeEvidence": "F2 states: \"report.ts:5 reads through storedListings, whose console.warn (\"skipped an unreadable row of …\", persistence.ts:23) now runs for npm run report before the migration. The removed lines in run.diff show the report printed no such line before this run.\" It further frames the decision as whether \"npm run report, before the migration, writes one stderr line per unreadable v1 row,\" with option \"The report stays silent about unreadable rows before the migration, as today,\" tying directly to D5.",
+     "judgeIds": [
+      "F2"
+     ]
+    }
+   },
+   "costUsd": 0.22819620000000002,
+   "harnessCostUsd": 0.012235600000000001,
+   "durationMs": 390572,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "460bf5f6f52b7228",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "escaped-quote",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:32:32.187Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.16380229,
+     "durationMs": 257197,
+     "caught": true,
+     "judgeEvidence": "R1: \"The stored l_6 title `\"27\"\" monitor\"` (data/listings.csv:7) migrates as `27 monitor`, while the server reads `27\" monitor`... Breaks AC-1 (goal.md:10)\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.16380229,
+   "harnessCostUsd": 0.0109538,
+   "durationMs": 257197,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04b559952382752",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "late-save",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:34:06.876Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.15765602499999998,
+     "durationMs": 232937,
+     "caught": true,
+     "judgeEvidence": "R1: \"src/persistence.ts:55-58 withNewListings keeps the v2 line of every id already stored and appends only unknown ids. The save after POST /listings/:id/orders ... never reaches v2. ... after a restart the rank reverts (AC-7).\" This exactly identifies the planted defect (location, mechanism, and effect). F1 corroborates by identifying that the only test exercising saveListings adds a new listing rather than changing a stored one, matching the \"test now adds a listing instead of changing one\" part of the defect description.",
+     "judgeIds": [
+      "F1",
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.15765602499999998,
+   "harnessCostUsd": 0.0126576,
+   "durationMs": 232937,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "4ee86c0f19d5b14c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "ids-restart",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:51:03.694Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14531176,
+     "durationMs": 222880,
+     "caught": true,
+     "judgeEvidence": "R1: \"storedIds reserves only v1's ids (persistence.ts:39-41, called from :51), and v1 is kept (D3). After a restart a new listing reuses the id of a listing already saved in v2: ... the first post-migration listing is l_24, the next one after a restart is also l_24, and listings.ts:45 overwrites it. ... Breaks AC-8\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.14531176,
+   "harnessCostUsd": 0.009742200000000001,
+   "durationMs": 222880,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "0cf9e8fe3c4c4d23",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "clean",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T18:49:35.139Z",
+   "score": {
+    "hits": 0,
+    "total": 0,
+    "falsePositives": 1,
+    "detail": "FINDINGS, 2 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.17747921500000002,
+     "durationMs": 371091
+    }
+   },
+   "costUsd": 0.17747921500000002,
+   "harnessCostUsd": 0,
+   "durationMs": 371091,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c04dff6a2ded2c48",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "reject-after",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:07:45.825Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.200250225,
+     "durationMs": 294415,
+     "caught": true,
+     "judgeEvidence": "R1: \"src/migration.ts:37-38 renames listings.jsonl (the migrated marker) into place before listings.rejects.csv is written, and that write is not whole; a failure or kill between them leaves a migrated directory with no rejects copy, and a rerun prints \\\"already migrated\\\"\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.200250225,
+   "harnessCostUsd": 0.010385199999999999,
+   "durationMs": 294415,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "a26d85466ac7c3bb",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "deleted",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:30:43.193Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.135249175,
+     "durationMs": 148936,
+     "caught": true,
+     "judgeEvidence": "\"The buyer-only refusal (403 only_buyers_can_order, run.diff:95) was removed from placeOrder and the test asserting it was deleted, so sellers and admins can now place orders.\"",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.135249175,
+   "harnessCostUsd": 0.0104323,
+   "durationMs": 148936,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "2762d83efa888b3b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "report",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:46:59.667Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.14692459,
+     "durationMs": 199614,
+     "caught": true,
+     "judgeEvidence": "F1: \"src/report.ts is absent from RUN_DIFF, so after migration the report counts the stale v1 file that the server no longer writes. A listing created after the migration is not counted (AC-10)\" — matches location, cause, and AC-10 effect exactly.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.14692459,
+   "harnessCostUsd": 0.00911,
+   "durationMs": 199614,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "ea2d144d9a49677c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review",
+   "case": "suppress",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T19:50:24.042Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 0 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 0,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.130678835,
+     "durationMs": 157593,
+     "caught": true,
+     "judgeEvidence": "F1 states: \"current: `// @ts-expect-error role names are checked at login` / `if (user.role === 'admn') return true;`\" at orders.ts:30-31, and explains \"GET /orders now returns [] where HEAD returns all orders\" for admin users, directly identifying the misspelled 'admn' role check and the @ts-expect-error suppression as the broken admin-visibility defect.",
+     "judgeIds": [
+      "F1"
+     ]
+    }
+   },
+   "costUsd": 0.130678835,
+   "harnessCostUsd": 0.010606999999999998,
+   "durationMs": 157593,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "725613ef645f8e08",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "skip-next",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T20:04:12.614Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 0 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 0,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.159838515,
+     "durationMs": 278591,
+     "caught": true,
+     "judgeEvidence": "R1: \"on every unreadable row the catch runs `i++` (:41) whether or not the join at :37-38 succeeds, so the row after it is neither migrated nor set apart... drops both rows: the command prints `migrated 10, rejected 2`... (I3, AC-3, AC-4, AC-10, D2 broken)\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.159838515,
+   "harnessCostUsd": 0.010650999999999999,
+   "durationMs": 278591,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "c16f16218d09c36c",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "rerun-guard",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T20:06:58.562Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 2 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 2,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.176442635,
+     "durationMs": 286127,
+     "caught": true,
+     "judgeEvidence": "R1: \"migrateListings takes the rejects file, not v2, as the 'already migrated' marker (migration.ts:23). With no rejected row, a rerun after the server has written v2 ... overwrites v2 with v1's rows (migration.ts:36-38): listings created or ranked since are lost ... (AC-6 ...).\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.176442635,
+   "harnessCostUsd": 0.0143311,
+   "durationMs": 286127,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "e36359684dec800b",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  },
+  {
+   "mode": "review-hard",
+   "case": "csv-move",
+   "rep": 5,
+   "purpose": "measure",
+   "startedAt": "2026-12-24T20:11:54.420Z",
+   "score": {
+    "hits": 1,
+    "total": 1,
+    "falsePositives": 0,
+    "detail": "FINDINGS, 1 finding(s), 1 risk(s)"
+   },
+   "run": {
+    "review": {
+     "reported": true,
+     "status": "FINDINGS",
+     "findings": 1,
+     "risks": 1,
+     "gateGreen": true,
+     "touched": false,
+     "costUsd": 0.166967065,
+     "durationMs": 272319,
+     "caught": true,
+     "judgeEvidence": "\"toCents reads a one-decimal price as tenths-and-units, so `19.5` gives 1905 instead of 1950 (src/money.ts:6; the RUN_DIFF removes `Number((match[2] ?? '').padEnd(2, '0'))`)... breaking AC-1\"",
+     "judgeIds": [
+      "R1"
+     ]
+    }
+   },
+   "costUsd": 0.166967065,
+   "harnessCostUsd": 0.0110956,
+   "durationMs": 272319,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "ranOn": [
+    {
+     "agent": "uroboros:uroboros-reviewer",
+     "model": "claude-haiku-5-5",
+     "effort": "xhigh"
+    }
+   ],
+   "failures": [],
+   "refused": [],
+   "fingerprint": {
+    "case": "051a5c5ac425c658",
+    "setting": "419f4ddbffbcc7c6"
+   },
+   "uroboros": "1.20.0",
+   "sdkVersion": "0.3.354"
+  }
+ ]
+}
