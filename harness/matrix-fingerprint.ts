@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { FIXTURE_DIR, JUDGE_MODEL, MATRIX_SCORING, ORACLE_MODEL, ROOT, SCENARIO_DIR, type Mode } from './config.ts';
 import { PAUSE_WORK, versionedState } from './fixed-state.ts';
-import { HARD_DIR, readHardCases, type HardEval } from './hard-scenario.ts';
+import { CORRECTED, HARD_DIR, readHardCases, type HardEval } from './hard-scenario.ts';
 import { IMPLEMENT_DIR, promptFor as implementPrompt } from './implement-eval.ts';
 import { modelGuide } from './model-guide.ts';
 import type { RoleProfile } from './model-profile.ts';
@@ -66,12 +66,12 @@ function sources({ mode, case: name }: MatrixCase): { paths: string[]; entry: un
     }
     case 'verify-hard': {
       const c = entry(readHardCases(), name);
-      return { paths: [...hardProduct, ...hardFeature('verify'), ...overlay(HARD_DIR, c.overlay)], entry: verifyCase(c) };
+      return { paths: [...hardProduct, ...hardFeature('verify'), ...(c.correctedFor?.includes('verify') ? [CORRECTED] : []), ...overlay(HARD_DIR, c.overlay)], entry: verifyCase(c) };
     }
     case 'refute': {
       const list = entry(readRefuteLists(), name);
       const base = list.scenario === 'hard' ? hardReviewSources(list.on) : reviewSources(list.on);
-      return { paths: base.paths, entry: list.items.map(({ id, truth, text }) => ({ id, truth, text })) };
+      return { paths: [...base.paths, ...(list.corrected ? [CORRECTED] : [])], entry: list.items.map(({ id, truth, text }) => ({ id, truth, text })) };
     }
     case 'implement':
       return { paths: ['feature-goal', 'hidden-tests', 'truth.md'].map((f) => join(IMPLEMENT_DIR, f)), entry: name };

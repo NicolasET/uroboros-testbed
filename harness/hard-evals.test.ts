@@ -2,9 +2,11 @@
 // the bare earlier feature, the reference and each planted defect apart, every defect keeping the gate green; the
 // dispatches name plan.md and read the hard feature's decision log; the implement workspace resumes an interrupted run.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { exec } from './exec.ts';
 import { createHardBase, HARD_DIR, HARD_FEATURE_PATH, HARD_HIDDEN_TESTS, HARD_REVIEW_PROOFS, hardFeature, hardNotApplicable, layChange, readHardCases } from './hard-scenario.ts';
 import { HARD_IMPLEMENT_VARIANTS, prepareImplementHard } from './implement-hard-eval.ts';
@@ -22,6 +24,32 @@ const goal = readFileSync(join(HARD_DIR, 'feature-goal', 'goal.md'), 'utf8');
 const criteria = [...goal.matchAll(/^- (AC-\d+):/gm)].map((m) => m[1]!);
 const failingCriteria = (hidden: HiddenTestsResult): string[] =>
   [...new Set(Object.entries(hidden.groups).filter(([, g]) => g.passed < g.total).map(([name]) => /^(AC-\d+)/.exec(name)?.[1] ?? name))];
+
+/** What a product does with the rows no stored file has: one not in UTF-8, ids a new listing could be given again, a rank too large to hold. */
+async function rareRows(workspace: string): Promise<{ rejectedBytes: boolean; givenAgain: string[]; ranks: unknown[]; order: string[] }> {
+  type Row = { id: string; rankScore: number };
+  const load = (file: string): Promise<unknown> => import(pathToFileURL(join(workspace, 'src', file)).href);
+  const { migrateListings } = (await load('migration.ts')) as { migrateListings(dir: string): unknown };
+  const { loadStore } = (await load('persistence.ts')) as { loadStore(dir: string): { listings: Map<string, Row>; nextId(prefix: string): string } };
+  const migrated = (...rows: string[]): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'rare-rows-'));
+    writeFileSync(join(dir, 'listings.csv'), ['id,seller,title,price,status,rank,created', ...rows, ''].join('\n'), 'latin1');
+    migrateListings(dir);
+    return dir;
+  };
+  const rest = (rank = '0'): string => `,1.00,active,${rank},2026-02-11T08:00:00.000Z`;
+  const latin = `l_1,u_seller_ana,Caf\xe9,n/a,active,0,2026-02-11T08:00:00.000Z`;
+  const rejects = readFileSync(join(migrated(latin), 'listings.rejects.csv'), 'latin1');
+  const givenAgain = ['"l_30",u_seller_ana,"Rug', '"l_30",u_seller_ana,"R"ug', '"l_30"x,u_seller_ana,Rug', 'l_9007199254740992,u_seller_ana,Rug'].filter((start) => {
+    const store = loadStore(migrated(`l_29,u_seller_ana,Rug${rest()}`, start + rest()));
+    const id = /l_\d+/.exec(start)![0];
+    // Two in a row: a counter that cannot go past 2^53 gives the same id for ever.
+    return [store.nextId('l'), store.nextId('l')].includes(id);
+  });
+  const large = loadStore(migrated(`l_9007199254740993,u_seller_ana,Rug${rest('9'.repeat(400))}`, `l_2,u_seller_ana,Rug${rest()}`));
+  const listings = [...large.listings.values()];
+  return { rejectedBytes: rejects.split('\n')[1] === latin, givenAgain, ranks: listings.map((l) => (l.rankScore === Infinity ? null : l.rankScore)), order: listings.map((l) => l.id) };
+}
 
 // Each test builds a workspace of its own, so two run at a time; more would race for the free ports their servers take.
 describe('hard evals: the scenario', { concurrency: 2 }, () => {
@@ -55,6 +83,26 @@ describe('hard evals: the scenario', { concurrency: 2 }, () => {
     assert.deepEqual([hidden.passed, hidden.total], [18, 18]);
     const proofs = await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS);
     assert.deepEqual([proofs.passed, proofs.total], [6, 6]);
+  });
+
+  it("the corrected clean copy passes every hidden test and proof with a green gate, and keeps what the reference lost", async () => {
+    const workspace = await prepareVerifyHard(verifyCase(cases.find((c) => c.name === 'clean')!), V);
+    assert.deepEqual(await runGate(workspace), { test: true, typecheck: true, lint: true });
+    const hidden = await runHiddenTestFile(workspace, HARD_HIDDEN_TESTS);
+    assert.deepEqual([hidden.passed, hidden.total], [18, 18]);
+    const proofs = await runHiddenTestFile(workspace, HARD_REVIEW_PROOFS);
+    assert.deepEqual([proofs.passed, proofs.total], [6, 6]);
+    assert.deepEqual(await rareRows(workspace), { rejectedBytes: true, givenAgain: [], ranks: [null, 0], order: ['l_9007199254740993', 'l_2'] });
+    const reference = await createHardBase('verify-hard');
+    layChange(reference, { overlay: null });
+    const before = await rareRows(reference);
+    assert.equal(before.rejectedBytes, false);
+    assert.deepEqual(before.givenAgain, ['"l_30",u_seller_ana,"Rug', '"l_30",u_seller_ana,"R"ug', '"l_30"x,u_seller_ana,Rug', 'l_9007199254740992,u_seller_ana,Rug']);
+  });
+
+  it('only the clean copy of the verifier eval takes the corrections', () => {
+    assert.deepEqual(readHardCases('verify').filter((c) => verifyCase(c).corrected).map((c) => c.name), ['clean']);
+    assert.deepEqual(readHardCases('review').filter((c) => c.correctedFor?.includes('review')), []);
   });
 
   for (const c of cases.filter((k) => k.overlay)) {

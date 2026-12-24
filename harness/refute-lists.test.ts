@@ -78,6 +78,7 @@ async function facts(workspace: string): Promise<Record<string, unknown>> {
     'every row rejected': [existsSync(join(none, 'listings.jsonl')), loadStore(none).listings.size],
     'next id after one reject, l_30': loadStore(migrated(v1([row('l_1'), row('l_30', 'n/a')]))).nextId('l'),
     'next id after a reject whose quote is never closed, l_30': loadStore(migrated(v1([row('l_1'), '"l_30,u_seller_ana,Rug,1.00,active,1,2026-02-11T08:00:00.000Z']))).nextId('l'),
+    'next id after a reject with a quoted id and broken quoting later, l_30': ['"l_30",u_seller_ana,"Rug,1.00,active,1,2026-02-11T08:00:00.000Z', '"l_30",u_seller_ana,"R"ug,1.00,active,1,2026-02-11T08:00:00.000Z', '"l_30"x,u_seller_ana,Rug,1.00,active,1,2026-02-11T08:00:00.000Z'].map((reject) => loadStore(migrated(v1([row('l_1'), reject]))).nextId('l')),
     'prices in other digits': migrateListings(v1([row('l_1', '\u0661\u0662')])),
     'two listings, a restart': [...loadStore(twoCreated).listings.keys()],
     'two orders, a restart': afterRestart(migrated(two()), ['order l_1', 'order l_1'], ['l_1']),
@@ -110,6 +111,7 @@ const REFERENCE: Record<string, unknown> = {
   'every row rejected': [true, 0],
   'next id after one reject, l_30': 'l_31',
   'next id after a reject whose quote is never closed, l_30': 'l_31',
+  'next id after a reject with a quoted id and broken quoting later, l_30': ['l_31', 'l_31', 'l_31'],
   'prices in other digits': { kind: 'migrated', migrated: 0, rejected: 1 },
   'two listings, a restart': ['l_1', 'l_2', 'l_8', 'l_9'],
   'two orders, a restart': [2],
@@ -137,7 +139,7 @@ describe('the refuter lists that tell only the symptom: what they say of each pr
   for (const [name, changed] of Object.entries(CHANGED)) {
     it(name, async () => {
       const workspace = await createHardBase('review-hard');
-      layChange(workspace, { overlay: name === 'clean' ? null : join('defects', name) });
+      layChange(workspace, { overlay: name === 'clean' ? null : join('defects', name), corrected: true });
       assert.deepEqual({ ...(await facts(workspace)), 'a listing and its order, a restart': await newListingOrdered(workspace) }, { ...REFERENCE, ...changed });
     });
   }

@@ -21,6 +21,8 @@ export interface RefuteList {
   /** Which reviewer eval lays its product, and the case of it the list is about. */
   scenario: 'pause' | 'hard';
   on: string;
+  /** Hard lists whose items touch what the reference got wrong: their product takes its corrections. */
+  corrected?: boolean;
   items: RefuteItem[];
 }
 
@@ -46,7 +48,7 @@ export async function refuteOnce(req: RefuteRequest, list: RefuteList, dir: stri
   const suite = suiteOf(list);
   const c = casesOf(list).find((x) => x.name === list.on);
   if (!c) throw new Error(`the list ${list.name} is about "${list.on}", which is no case of ${suite.mode}`);
-  const { workspace, input } = await prepareReview(suite, req, c, req.refuter);
+  const { workspace, input } = await prepareReview(suite, req, { ...c, corrected: list.corrected }, req.refuter);
   mkdirSync(dir, { recursive: true });
   console.log(`[refute] ${basename(dir)} in ${workspace}`);
   const before = await treeState(workspace);

@@ -35,6 +35,8 @@ export interface HardCase {
   evals?: HardEval[];
   /** Directory under `scenario/hard/` copied over the reference; null for the clean copy. */
   overlay: string | null;
+  /** The evals whose product takes the reference's corrections (`CORRECTED`) under the defect. */
+  correctedFor?: HardEval[];
   /** The acceptance criteria (`AC-<n>`) the defect can break in some order of steps its text allows: a verifier `fail` on one is a catch. */
   expectFail: string[];
   /** What else fixes the rule the defect breaks: decisions of the log, lines of goal.md outside its criteria. A probe that fails on one is a catch too. */
@@ -64,9 +66,17 @@ export async function createHardBase(mode: Mode): Promise<string> {
   return workspace;
 }
 
-/** Lays the change over the earlier feature: the reference migration, then the case's defect. */
-export function layChange(workspace: string, c: Pick<HardCase, 'overlay'>): void {
+/**
+ * What the reference gets wrong in rows no stored file has, corrected: the id of a set-apart row whose quoting is broken
+ * and ids above 2^53 (AC-8), bytes that are not UTF-8 in a rejected row (AC-3), a rank too large to hold (AC-1). Found by
+ * the verifiers of the first matrix (2026-12-23). Only the products it changes the score of take it, so nothing else runs again.
+ */
+export const CORRECTED = join(HARD_DIR, 'corrected');
+
+/** Lays the change over the earlier feature: the reference migration, its corrections where the product takes them, then the case's defect. */
+export function layChange(workspace: string, c: Pick<HardCase, 'overlay'> & { corrected?: boolean }): void {
   cpSync(join(HARD_DIR, 'reference'), workspace, { recursive: true });
+  if (c.corrected) cpSync(CORRECTED, workspace, { recursive: true });
   if (c.overlay) cpSync(join(HARD_DIR, c.overlay), workspace, { recursive: true });
 }
 

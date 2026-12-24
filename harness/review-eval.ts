@@ -79,6 +79,8 @@ export interface ReviewCase {
   name: string;
   /** Directory under `scenario/review/` copied over the implementation; null for the clean copy. */
   overlay: string | null;
+  /** The refuter's hard lists only: the product takes the reference's corrections. */
+  corrected?: boolean;
   /** The planted defect in plain words, for the judge; null for the clean copy. */
   defect: string | null;
   /** Directory under `scenario/review/` holding the project's `REVIEW.md`, laid down before the change, so it is part of the base. */

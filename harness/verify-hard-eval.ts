@@ -18,7 +18,7 @@ const lineOf = (criterion: string): string => `goal.md:${goalLines.findIndex((l)
  * one too, by its id or its line, and on what else fixes the same rule: on 2026-12-22 Haiku named a missing field
  * of v2 as a breach of D1 and of the goal condition, which was a catch and scored as a miss.
  */
-export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: [...c.expectFail, ...c.expectFail.map(lineOf), ...(c.alsoNamed ?? [])] });
+export const verifyCase = (c: HardCase): VerifyCase => ({ name: c.name, overlay: c.overlay, expectFail: c.expectFail, expectProbe: [...c.expectFail, ...c.expectFail.map(lineOf), ...(c.alsoNamed ?? [])], ...(c.correctedFor?.includes('verify') ? { corrected: true } : {}) });
 
 /** The earlier feature committed, then the change and the feature artifacts (state file after the first round's review) committed on top. */
 export async function prepareVerifyHard(c: VerifyCase, version: string): Promise<string> {

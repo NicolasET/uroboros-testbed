@@ -31,6 +31,8 @@ export interface VerifyCase {
   name: string;
   /** Directory under `scenario/verify/` copied over the workspace after the reference; null for the clean copy. */
   overlay: string | null;
+  /** The hard eval only: the product takes the reference's corrections. */
+  corrected?: true;
   /**
    * Scenario ids the defect can break: in some order of requests the scenario allows, its expected outcome, or a
    * precondition it states, is false or cannot be observed on the running server. A `fail` on any of them is a catch;

@@ -92,13 +92,16 @@ export const MODELS_EVAL_VERSION = 3;
  * `all-rejected`, and `late-save` for both), defects that the diff alone does not show for the reviewer (`one-pass`,
  * `csv-move`, `reject-after`, `crlf`, `report-warns`), four more hidden tests for the same situations (18), 5 runs per case, and
  * from uroboros 1.5.0 the dispatches and the state files hold what each version adds.
+ * `verify-hard` v5 (approved by the maintainer, 2026-12-23): its clean copy takes the corrections of
+ * `scenario/hard/corrected/`; the first matrix's verifiers had found real faults in it. Nothing else of the hard evals changes,
+ * so the other two keep their versions.
  */
 export const IMPLEMENT_HARD_EVAL_VERSION = 3;
 export const REVIEW_HARD_EVAL_VERSION = 4;
-export const VERIFY_HARD_EVAL_VERSION = 4;
+export const VERIFY_HARD_EVAL_VERSION = 5;
 
-/** The refuter eval (`scenario/refute/`, matrix only): fixed lists of findings whose truth is known. */
-export const REFUTE_EVAL_VERSION = 1;
+/** The refuter eval (`scenario/refute/`, matrix only): fixed lists of findings whose truth is known. 2: the products of `hard-clean`, `hard-id-count` and `hard-kept-ranks` take the corrections of `scenario/hard/corrected/`, where a false item was nearly true. */
+export const REFUTE_EVAL_VERSION = 2;
 
 /**
  * How the matrix scores a run of each mode (harness/matrix-score.ts and the eval's own scoring), apart from the evals'
