@@ -153,8 +153,8 @@ export function drawCore(configs: MatrixConfig[], input: Pick<PlanInput, 'stored
       const rates = perConfig.map(({ config, runs }) => {
         const mine = runs.filter((r) => caseKey(r) === caseKey(c));
         if (mine.length < input.runs) throw new Error(`the core needs the whole matrix: ${configKey(config)} has ${mine.length} of ${input.runs} runs of ${caseKey(c)}`);
-        const { hits, total } = scoresOf(mine);
-        return total ? hits / total : 0;
+        // By runs, not items: a refuter's list holds up to eight, and the ones a weak model misses are few of them.
+        return mine.filter((r) => r.score!.hits === r.score!.total).length / mine.length;
       });
       return Math.max(...rates) - Math.min(...rates);
     };

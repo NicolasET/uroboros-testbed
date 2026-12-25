@@ -26,17 +26,17 @@ Cases: review-hard/clean, review-hard/crlf, review-hard/csv-move, review-hard/es
 | Model | Effort | Right | 95% | Clean copies with noise | Cost per run | Median | Told apart from the best | uroboros |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-5-5 | high | 69/70 | 92%–100% | 0/10 | $0.28 | 6.2 min | no | 1.20.0 |
-| claude-sonnet-5-6 | low | 70/70 | 95%–100% | 1/10 | $0.43 | 2.7 min | no | 1.20.0 |
-| claude-haiku-5-5 | xhigh | 70/70 | 95%–100% | 2/10 | $0.45 | 9.4 min | no | 1.20.0 |
-| claude-sonnet-5-6 | medium | 70/70 | 95%–100% | 1/10 | $0.47 | 3.1 min | no | 1.20.0 |
-| claude-opus-5-6 | low | 70/70 | 95%–100% | 3/10 | $0.67 | 3.3 min | no | 1.20.0 |
+| claude-sonnet-5-6 | low | 70/70 | 95%–100% | 0/10 | $0.43 | 2.7 min | no | 1.20.0 |
+| claude-haiku-5-5 | xhigh | 70/70 | 95%–100% | 0/10 | $0.45 | 9.5 min | no | 1.20.0 |
+| claude-sonnet-5-6 | medium | 70/70 | 95%–100% | 0/10 | $0.48 | 3.1 min | no | 1.20.0 |
+| claude-opus-5-6 | low | 70/70 | 95%–100% | 0/10 | $0.68 | 3.3 min | no | 1.20.0 |
+| claude-sonnet-5-6 | high | 70/70 | 95%–100% | 0/10 | $0.69 | 5.2 min | no | 1.20.0 |
 | claude-opus-5-6 | medium | 70/70 | 95%–100% | 0/10 | $0.69 | 3.2 min | no | 1.20.0 |
-| claude-sonnet-5-6 | high | 70/70 | 95%–100% | 2/10 | $0.69 | 5.1 min | no | 1.20.0 |
-| claude-opus-5-6 | high | 68/70 | 90%–99% | 3/10 | $0.78 | 3.7 min | no | 1.20.0 |
-| claude-opus-5-6 | xhigh | 70/70 | 95%–100% | 2/10 | $1.00 | 5.3 min | no | 1.20.0 |
-| claude-sonnet-5-6 | xhigh | 70/70 | 95%–100% | 3/10 | $1.05 | 8.5 min | no | 1.20.0 |
-| claude-haiku-5-5 | low | 50/70 | 60%–81% | 0/10 | $0.17 | 2.1 min | yes, worse | 1.20.0 |
-| claude-haiku-5-5 | medium | 62/70 | 79%–94% | 2/10 | $0.21 | 3.4 min | yes, worse | 1.20.0 |
+| claude-opus-5-6 | high | 68/70 | 90%–99% | 0/10 | $0.78 | 3.7 min | no | 1.20.0 |
+| claude-opus-5-6 | xhigh | 70/70 | 95%–100% | 0/10 | $1.00 | 5.3 min | no | 1.20.0 |
+| claude-sonnet-5-6 | xhigh | 70/70 | 95%–100% | 0/10 | $1.06 | 8.5 min | no | 1.20.0 |
+| claude-haiku-5-5 | low | 50/70 | 60%–81% | 1/10 | $0.17 | 2.1 min | yes, worse | 1.20.0 |
+| claude-haiku-5-5 | medium | 62/70 | 79%–94% | 0/10 | $0.21 | 3.4 min | yes, worse | 1.20.0 |
 
 Cases: verify-hard/all-rejected, verify-hard/clean, verify-hard/escaped-quote, verify-hard/ids-restart, verify-hard/late-save, verify-hard/quote-before, verify-hard/reject-id, verify-hard/report, verify-hard/rerun-guard, verify-hard/skip-next, verify/cache, verify/clean, verify/edge, verify/rank, verify/route, verify/status.
 

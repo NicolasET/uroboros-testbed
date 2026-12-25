@@ -1,0 +1,44 @@
+{
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+  ],
+  "cases": {
+    "reviewer": [
+      "review/route",
+      "review/shared-guard",
+      "review/clean",
+      "review-hard/late-save",
+      "review-hard/one-pass",
+      "review-hard/report-warns",
+      "review-hard/clean"
+    ],
+    "verifier": [
+      "verify/route",
+      "verify/clean",
+      "verify-hard/escaped-quote",
+      "verify-hard/ids-restart",
+      "verify-hard/rerun-guard",
+      "verify-hard/reject-id",
+      "verify-hard/quote-before",
+      "verify-hard/all-rejected",
+      "verify-hard/late-save",
+      "verify-hard/clean"
+    ],
+    "implementer": [
+      "implement/default",
+      "implement-hard/default"
+    ],
+    "refuter": [
+      "refute/pause-shared-guard",
+      "refute/hard-clean",
+      "refute/hard-id-count",
+      "refute/hard-kept-ranks"
+    ],
+    "orchestrator": [
+      "default/default",
+      "medium/default"
+    ]
+  }
+}

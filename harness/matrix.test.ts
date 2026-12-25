@@ -97,6 +97,14 @@ describe('the plan', () => {
     assert.equal(planMatrix({ ...later, full: true, stored: store.all() }).units.filter((u) => u.modelId === 'sonnet-2').length, 2 * 3 * 5);
   });
 
+  it('the core counts runs, not items: a list that a weak model never gets whole is kept though it misses few of its items', () => {
+    const lists: Array<MatrixCase & { planted: boolean }> = ['tie', 'apart'].map((name) => ({ mode: 'refute', case: name, planted: true }));
+    const input = { configs: OLD, runs: 5, ...world(), casesOf: () => lists };
+    const store = newStore();
+    for (const u of planMatrix({ ...input, stored: [] }).units) store.add(u, { ...result(u.case === 'apart' && u.effort === 'low' ? 7 : 8, 8), fingerprint: input.fingerprint(u, u), uroboros: '1', sdkVersion: '1' });
+    assert.deepEqual(drawCore(OLD, { ...input, stored: store.all() }).cases, { verifier: ['refute/apart'] });
+  });
+
   it('a change in the plugin asks for the control alone, which then settles it', () => {
     const store = newStore();
     fill(store, base);
