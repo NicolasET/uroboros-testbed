@@ -6,10 +6,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { parseMatrixArgs } from './matrix-args.ts';
+import { estimate } from './matrix-cost.ts';
 import { fingerprints, matrixCases, type Setting } from './matrix-fingerprint.ts';
 import { drawCore, planMatrix, type MatrixCore, type PlanInput } from './matrix-plan.ts';
 import { runPool, type Attempt } from './matrix-pool.ts';
-import { renderMatrix, reportRole } from './matrix-report.ts';
+import { levelOf } from './matrix-level.ts';
+import { recommendation, renderMatrix, reportRole } from './matrix-report.ts';
 import { MatrixStore } from './matrix-store.ts';
 import { caseKey, unitId, type Fingerprint, type MatrixCase, type MatrixConfig, type MatrixUnit, type UnitResult } from './matrix-unit.ts';
 import { readModels } from './models-file.ts';
@@ -19,11 +21,11 @@ import { asReviewItem, scoreRefuter } from './refute-scoring.ts';
 import { parseItems, toRefute } from './review-scoring.ts';
 import { VARIANT_ROLES, type VariantRole } from './role-variant.ts';
 import { sessionUser } from './session-user.ts';
-import { distinct, wilson } from './statistics.ts';
+import { distinct, effective, intraclass, wilson } from './statistics.ts';
 import { dockerArgs, pinsFor, readAttempt, wrongModel } from './unit-container.ts';
 import { scoreUnit } from './matrix-score.ts';
 import type { UnitRun } from './matrix-unit.ts';
-import { refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
+import { limitedFamily, refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
 
 const CASES: Array<MatrixCase & { planted: boolean }> = [
   { mode: 'verify', case: 'easy', planted: true },
@@ -173,6 +175,35 @@ describe('the pool', () => {
     assert.equal(new Set(stored).size, units.length);
   });
 
+  it('a family’s own limit holds back only the units that use it, and none is lost', async () => {
+    let refusals = 0;
+    const during: string[] = [];
+    const { stored, waits } = await pool(async (u) => {
+      await soon();
+      if (u.family === 'opus' && refusals < 4) {
+        refusals += 1;
+        return { kind: 'limit', note: 'opus', family: 'opus' };
+      }
+      if (refusals < 4) during.push(u.family);
+      return done;
+    }, { uses: (u: MatrixUnit) => [u.family], probeEveryMs: 60_000 });
+    assert.deepEqual([...stored].sort(), units.map(unitId).sort());
+    assert.ok(during.length > 0 && during.every((f) => f === 'sonnet'));
+    assert.ok(waits >= 1);
+  });
+
+  it('a limit on a family the unit does not use counts as everyone’s', async () => {
+    let calls = 0;
+    const { stored, waits } = await pool(async () => (++calls <= 5 ? { kind: 'limit', note: 'judge', family: 'haiku' } : (await soon(), done)));
+    assert.ok(waits >= 1);
+    assert.equal(new Set(stored).size, units.length);
+  });
+
+  it('starts nothing past the budget, counting what is running, and says so without failing', async () => {
+    const { stored, stopped, failed, budgetSpent } = await pool(async () => (await soon(), done), { budget: { usd: 5, expected: () => 1 } });
+    assert.deepEqual([stored.length, budgetSpent, stopped, failed.length], [5, 5, undefined, 0]);
+  });
+
   it('tries a failure of the machinery again, and gives up on a unit without losing the rest', async () => {
     const bad = units[3]!;
     const { stored, failed, stopped } = await pool(async (u) => (u === bad ? { kind: 'infra', note: 'down' } : done));
@@ -227,6 +258,16 @@ describe('a unit’s container', () => {
     assert.equal(read(undefined, 'killed'), 'infra');
     assert.equal(read(ran('claude-opus-5-6')), 'fatal');
     assert.equal(read(ran('claude-opus-5-7', 'high')), 'fatal');
+  });
+
+  it('tells one family’s limit from the account’s', () => {
+    const families = ['fable', 'opus', 'sonnet', 'haiku'];
+    const event = (rateLimitType: string, status = 'rejected') => JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { status, rateLimitType } });
+    assert.equal(limitedFamily([event('seven_day_opus')], '', families), 'opus');
+    assert.equal(limitedFamily([event('seven_day')], 'You have hit your limit for Opus', families), undefined);
+    assert.equal(limitedFamily([event('seven_day_opus', 'allowed_warning')], '', families), undefined);
+    assert.equal(limitedFamily([], 'You’ve hit your Fable limit', families), 'fable');
+    assert.equal(troubleIn('You’ve hit your weekly Fable limit'), 'limit');
   });
 
   it('a session that ran out of time is the model’s own result, not a failure of the machinery', () => {
@@ -352,6 +393,34 @@ describe('the report', () => {
     assert.match(renderMatrix(store.all()), /\| opus-1 \| low \| 0\/5 \| 0%–43% \| 0\/5 \|/);
   });
 
+  it('runs that answer alike within a case are worth fewer than their number', () => {
+    const alike = [[{ hits: 5, total: 5 }, { hits: 0, total: 5 }, { hits: 5, total: 5 }]];
+    assert.equal(intraclass(alike), 1);
+    assert.deepEqual(effective(alike[0]!, 1), { hits: 2, total: 3 });
+    const mixed = [[{ hits: 3, total: 5 }, { hits: 3, total: 5 }, { hits: 3, total: 5 }]];
+    assert.equal(intraclass(mixed), 0);
+    assert.deepEqual(effective(mixed[0]!, 0), { hits: 9, total: 15 });
+    assert.equal(intraclass([[{ hits: 5, total: 5 }, { hits: 5, total: 5 }]]), 1);
+  });
+
+  it('recommends only what the data shows, and says when it shows nothing', () => {
+    const store = newStore();
+    fill(store, base, () => true);
+    const report = reportRole('verifier', store.all())!;
+    assert.match(recommendation(report), /^No configuration is shown .* these cases alone\.$/);
+    const sure = { ...report, general: true, rows: report.rows.map((r, i) => ({ ...r, tied: true, behind: i ? 0.04 : 0.2, costUsd: i })) };
+    assert.match(recommendation(sure), new RegExp(`^Cheapest shown to be at most 5 points behind the best: ${sure.rows[1]!.config.modelId} at `));
+  });
+
+  it('every mode of the matrix has a level, and each table holds one level alone', () => {
+    for (const role of VARIANT_ROLES) for (const c of matrixCases(role)) assert.ok(levelOf(c) >= 1 && levelOf(c) <= 5);
+    assert.deepEqual([levelOf({ mode: 'review', case: 'x' }), levelOf({ mode: 'implement', case: 'x' }), levelOf({ mode: 'medium', case: 'x' })], [4, 3, 2]);
+    const store = newStore();
+    fill(store, base);
+    assert.equal(reportRole('verifier', store.all(), 3), undefined);
+    assert.match(renderMatrix(store.all()), /## verifier, level 4/);
+  });
+
   it('leaves out runs of a case that has changed since', () => {
     const store = newStore();
     fill(store, base);
@@ -368,7 +437,17 @@ describe('the command', () => {
     assert.throws(() => parseMatrixArgs([...need, '--runs', '1']), /--store/);
     assert.deepEqual(parseMatrixArgs([...need, '--store', 'x', '--configs', 'refuter:haiku:low']).configs, [{ role: 'refuter', family: 'haiku', effort: 'low' }]);
     assert.throws(() => parseMatrixArgs([...need, '--parallel', '0']));
+    assert.equal(parseMatrixArgs([...need, '--budget', '500']).budget, 500);
+    assert.equal(parseMatrixArgs(need).budget, undefined);
+    assert.throws(() => parseMatrixArgs([...need, '--budget', '0']));
     assert.throws(() => parseMatrixArgs(['--tag', 'v1']), /--uroboros/);
+  });
+
+  it('estimates a family with no runs by the one it resembles', () => {
+    const store = newStore();
+    fill(store, base);
+    const unit = { ...planMatrix({ ...base, stored: [] }).units.find((u) => u.family === 'opus')!, family: 'fable', modelId: 'fable-1' };
+    assert.equal(estimate([unit], store.all()).usd, 1.7);
   });
 
   it('every configuration of the matrix takes its effort', () => {

@@ -5,9 +5,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import type { Attempt } from './matrix-pool.ts';
 import { unitId, type MatrixUnit, type UnitRequest, type UnitResult } from './matrix-unit.ts';
-import type { ModelsFile } from './models-file.ts';
+import { readModels, type ModelsFile } from './models-file.ts';
 import { redact } from './redact.ts';
-import { refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
+import { limitedFamily, refusedPaths, sessionErrors, troubleIn } from './unit-trouble.ts';
 
 export const IMAGE = 'uroboros-testbed:matrix';
 export const LABEL = 'uroboros-testbed.matrix';
@@ -61,7 +61,7 @@ export function readAttempt(unit: MatrixUnit, outDir: string, code: number, log:
   for (const text of wrong) {
     const trouble = troubleIn(text);
     const note = (text ?? '').trim().slice(-300);
-    if (trouble === 'limit') return { kind: 'limit', note };
+    if (trouble === 'limit') return { kind: 'limit', note, family: limitedFamily(texts, note, Object.keys(readModels().families)) };
     if (trouble === 'credential') return { kind: 'fatal', note: `the credential was rejected: ${note}` };
     if (trouble === 'infra') return { kind: 'infra', note };
   }

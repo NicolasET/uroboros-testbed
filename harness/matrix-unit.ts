@@ -50,11 +50,13 @@ export interface Fingerprint {
 }
 
 export interface UnitScore {
-  /** What it got right and out of how many: the defect (1), the items of a refuter's list, or the whole run (1). A clean copy asks for nothing: 0 of 0. */
+  /** What it got right and out of how many: the defect (1), the items of a refuter's list, the hidden tests an implementer's first build passes, or the whole run (1). A clean copy asks for nothing: 0 of 0. */
   hits: number;
   total: number;
   /** Clean copies only: it reported something where there was nothing. */
   falsePositives: number;
+  /** Implementer only: the run ended complete, its gate green and every hidden test passing. */
+  finished?: boolean;
   detail: string;
 }
 

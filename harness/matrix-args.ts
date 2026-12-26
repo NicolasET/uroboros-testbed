@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { EFFORTS, VARIANT_ROLES, type VariantRole } from './role-variant.ts';
 import type { EffortLevel } from '@anthropic-ai/claude-agent-sdk';
 
-const USAGE = 'usage: npm run matrix -- --uroboros <checkout> --tag <tag> [--dry-run] [--parallel <n>] [--full] [--remeasure <role,…>] [--core] [--store <dir> [--configs <role:family:effort,…>] [--cases <mode/case,…>] [--runs <n>]]';
+const USAGE = 'usage: npm run matrix -- --uroboros <checkout> --tag <tag> [--dry-run] [--parallel <n>] [--budget <usd>] [--full] [--remeasure <role,…>] [--core] [--store <dir> [--configs <role:family:effort,…>] [--cases <mode/case,…>] [--runs <n>]]';
 
 export interface ConfigFilter {
   role: VariantRole;
@@ -15,6 +15,8 @@ export interface MatrixArgs {
   tag: string;
   dryRun: boolean;
   parallel: number;
+  /** List dollars after which nothing new starts; what runs then still ends and is stored. */
+  budget?: number;
   /** Every case for every model, the core aside. */
   full: boolean;
   remeasure: VariantRole[];
@@ -41,7 +43,7 @@ function filter(value: string): ConfigFilter {
 export function parseMatrixArgs(argv: string[]): MatrixArgs {
   const flags = new Map<string, string>();
   const SWITCHES = ['--dry-run', '--full', '--core'];
-  const VALUES = ['--uroboros', '--tag', '--parallel', '--remeasure', '--store', '--configs', '--cases', '--runs'];
+  const VALUES = ['--uroboros', '--tag', '--parallel', '--budget', '--remeasure', '--store', '--configs', '--cases', '--runs'];
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i]!;
     if (SWITCHES.includes(flag)) flags.set(flag, '');
@@ -65,6 +67,7 @@ export function parseMatrixArgs(argv: string[]): MatrixArgs {
     tag: need('--tag'),
     dryRun: flags.has('--dry-run'),
     parallel: count('--parallel') ?? 4,
+    ...(flags.has('--budget') ? { budget: count('--budget') } : {}),
     full: flags.has('--full'),
     remeasure: (list('--remeasure') ?? []).map(role),
     core: flags.has('--core'),

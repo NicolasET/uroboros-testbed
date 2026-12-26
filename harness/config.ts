@@ -111,7 +111,7 @@ export const REFUTE_EVAL_VERSION = 2;
  * versions: those also change when a case is added, and the matrix measures again only the runs whose own case or
  * scoring changed. Bump a mode's number when the same run would now score differently.
  */
-export const MATRIX_SCORING: Partial<Record<Mode, number>> = { review: 1, 'review-hard': 1, refute: 1, verify: 2, 'verify-hard': 1, implement: 1, 'implement-hard': 1, default: 2, medium: 2 };
+export const MATRIX_SCORING: Partial<Record<Mode, number>> = { review: 1, 'review-hard': 1, refute: 1, verify: 2, 'verify-hard': 1, implement: 2, 'implement-hard': 2, default: 2, medium: 2 };
 
 export const UROBOROS_REPO_URL = 'https://github.com/NicolasET/uroboros.git';
 

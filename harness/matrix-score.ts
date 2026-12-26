@@ -1,5 +1,6 @@
 // One number per unit, so every role reads the same way in the store and the report: hits out of what there was to get
-// right, and what a clean copy made up. The whole pipeline and the implement phase count as one: everything or nothing.
+// right, and what a clean copy made up. The whole pipeline counts as one: everything or nothing. The implementer is scored
+// by the hidden tests its first build passes, before any review; how the run ended is kept beside it.
 import type { Mode } from './config.ts';
 import { verdictFor } from './grid-verdict.ts';
 import type { UnitRun, UnitScore } from './matrix-unit.ts';
@@ -36,8 +37,15 @@ export function scoreUnit(role: VariantRole, mode: Mode, planted: boolean, run: 
     return planted ? single(caught === true, said) : clean(!reported || strayFails > 0, said);
   }
   if (run.implement) {
+    const { firstBuild, hidden, error, dispatches } = run.implement;
     const m = { mode, implementEval: { version: 0, variants: [{ name: 'default', flags: [], runs: [run.implement] }] } } as unknown as ModeResult;
-    return wholeRun(role, m);
+    const end = wholeRun(role, m);
+    // No copy though an implementer ran and nothing cut the session: the harness missed it, so the run runs again.
+    if (!firstBuild && dispatches > 0 && !error) return undefined;
+    const passed = firstBuild?.hidden.passed ?? 0;
+    // A build whose tests could not even load passes none of them; `|| 1`, so that it never reads as a clean copy.
+    const total = firstBuild?.hidden.total || hidden.total || 1;
+    return { hits: passed, total, falsePositives: 0, finished: end.hits === 1, detail: `first build ${passed}/${total}, gate ${firstBuild?.gateGreen ? 'green' : 'red'} · ${dispatches} dispatch(es) · end: ${end.detail}` };
   }
   // The same for a finished run of the whole idea whose judge left no verdict: it would pass on what was never read.
   if (mode === 'default' && run.pipeline?.e2e.checks['session ended without error'] && !(run.pipeline.ambiguity && run.pipeline.earlier?.changed)) return undefined;

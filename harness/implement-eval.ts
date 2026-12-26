@@ -9,6 +9,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { everyTaskChecked } from './checks.ts';
 import { IMPLEMENT_EVAL_RUNS, IMPLEMENT_EVAL_VERSION, SCENARIO_DIR, type Mode } from './config.ts';
 import { execOrThrow } from './exec.ts';
+import { keepFirstBuild, scoreFirstBuild, type FirstBuild } from './first-build.ts';
 import { ORDERS_WORK, versionedState } from './fixed-state.ts';
 import { implementPlan } from './implement-pilot.ts';
 import { readImplementerTimeline, summarizeImplementers, type ImplementerSummary } from './implementers.ts';
@@ -54,6 +55,8 @@ export interface ImplementRun extends ImplementerSummary {
   gateGreen: boolean;
   everyTaskChecked: boolean;
   hidden: HiddenTestsResult;
+  /** The matrix only: the code as the first implementer that built left it, before any review. */
+  firstBuild?: FirstBuild;
   /** The `### Waves` section the run wrote in `loop-state.md` (0.25.0+); undefined when it wrote none. */
   waves?: string;
   error?: string;
@@ -198,6 +201,8 @@ export interface ImplementModeRequest {
   oracleLog: string;
   /** Pilot only: the variants to run, once each (`--cases default`). */
   cases?: string[];
+  /** The matrix only: also keep and score what the implementer built before any review (first-build.ts). */
+  firstBuild?: boolean;
 }
 
 /**
@@ -250,7 +255,9 @@ export async function implementOnce(suite: ImplementSuite, req: ImplementModeReq
   mkdirSync(dir, { recursive: true });
   console.log(`[${suite.mode}] ${basename(dir)} in ${workspace}`);
   const transcriptPath = join(dir, 'transcript.jsonl');
-  const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.session ?? req.profile, oracle, transcriptPath });
+  const firstBuild = join(dir, 'first-build');
+  const hooks = req.firstBuild ? keepFirstBuild(workspace, firstBuild) : undefined;
+  const session = await runSession({ mode: suite.mode, cwd: workspace, prompt: promptFor(req.version, req.profile, variant, req.implementer), pluginDir: req.pluginDir, profile: req.session ?? req.profile, oracle, transcriptPath, hooks });
   one.costUsd = session.costUsd;
   one.durationMs = session.durationMs;
   one.usage.push(session.modelUsage);
@@ -261,6 +268,7 @@ export async function implementOnce(suite: ImplementSuite, req: ImplementModeReq
   // Measuring must never crash the run: a run that could not be measured is recorded as a failure.
   try {
     one.run = await measureRun(suite, workspace, transcriptPath, session, oracle.asked, req.version);
+    if (req.firstBuild) one.run.firstBuild = await scoreFirstBuild(firstBuild, workspace, suite.hiddenTests);
   } catch (e) {
     one.failures.push(`measuring: ${String(e).slice(0, 300)}`);
   }

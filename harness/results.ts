@@ -120,7 +120,7 @@ export interface RunResult {
 
 /** Errors that come from the account, not from uroboros: a mode cut short by one of these is re-run, never scored. */
 export function usageLimitError(error: string | undefined): string | undefined {
-  return error && /hit your (weekly|session|daily|usage) limit|usage limit|rate limit|credit balance/i.test(error) ? error : undefined;
+  return error && /hit your (?:[\w.-]+ ){0,4}limit|usage limit|rate limit|credit balance/i.test(error) ? error : undefined;
 }
 
 export function sumTokens(usage: Record<string, ModelUsage>): ModeResult['tokens'] {

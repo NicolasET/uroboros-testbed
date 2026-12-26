@@ -12,7 +12,7 @@ import { drawCore, planMatrix, type MatrixCore, type MatrixPlan, type PlanInput 
 import { renderMatrix } from './matrix-report.ts';
 import { runPool } from './matrix-pool.ts';
 import { MATRIX_DIR, MatrixStore } from './matrix-store.ts';
-import { caseKey, configKey, MATRIX_MODES, unitId, type MatrixConfig } from './matrix-unit.ts';
+import { caseKey, configKey, MATRIX_MODES, unitId, type MatrixConfig, type MatrixUnit } from './matrix-unit.ts';
 import { resolveModelId } from './model-profile.ts';
 import { readModels, type ModelsFile } from './models-file.ts';
 import { VARIANT_ROLES } from './role-variant.ts';
@@ -22,6 +22,8 @@ const MATRIX_RUNS = join(RUNS_DIR, 'matrix');
 const CORE_FILE = join(ROOT, 'grid', 'core.json');
 /** How often a pool under the account's limit asks whether it has passed. */
 const LIMIT_CHECK_MS = 15 * 60 * 1000;
+/** The same for one family's own limit, while the other families go on: its week seldom ends within the hour. */
+const FAMILY_CHECK_MS = 60 * 60 * 1000;
 
 /** The plugin exactly as tagged, exported from the checkout: what is being edited there never reaches a run. */
 async function exportPlugin(checkout: string, tag: string): Promise<{ dir: string; version: string }> {
@@ -111,6 +113,8 @@ async function main(): Promise<void> {
   if (build.code !== 0) throw new Error(`docker build failed:\n${build.log.slice(-3000)}`);
   await checkImage();
 
+  const before = store.all().map((c) => ({ ...c, runs: [...c.runs] }));
+  const expected = (unit: MatrixUnit): number => estimate([unit], before).usd;
   let stopping = false;
   const running = new Set<string>();
   process.on('SIGINT', () => {
@@ -133,12 +137,15 @@ async function main(): Promise<void> {
       }
     },
     store: (unit, result) => store.add(unit, { ...result, fingerprint: fingerprint(unit, unit), uroboros: plugin.version, sdkVersion }),
+    uses: (unit) => [unit.family, models.support.family],
+    probeEveryMs: FAMILY_CHECK_MS,
+    ...(args.budget ? { budget: { usd: args.budget, expected: (unit) => expected(unit) } } : {}),
     wait: () => new Promise((done) => setTimeout(done, stopping ? 0 : LIMIT_CHECK_MS)),
     log: (line) => console.log(`${new Date().toISOString().slice(11, 19)} ${line}`),
     stopping: () => stopping,
   });
   for (const { unit, note } of report.failed) console.log(`gave up on ${unitId(unit)}: ${note}`);
-  console.log(`${report.done} run(s) stored${report.stopped ? `; stopped: ${report.stopped}` : ''}`);
+  console.log(`${report.done} run(s) stored${report.stopped ? `; stopped: ${report.stopped}` : ''}${report.budgetSpent !== undefined ? `; the budget of $${args.budget} is spent ($${report.budgetSpent.toFixed(0)}): the same command goes on` : ''}`);
   writeFileSync(join(args.store ?? MATRIX_DIR, 'summary.md'), renderMatrix(store.all()));
   const after = planMatrix(input());
   console.log(describePlan(after, estimate(after.units, store.all()), args.parallel));

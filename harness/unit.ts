@@ -62,7 +62,7 @@ async function measure({ unit, version, support }: UnitRequest): Promise<{ one: 
     case 'implement':
     case 'implement-hard': {
       const suite = unit.mode === 'implement' ? ORDER_IMPLEMENT : HARD_IMPLEMENT;
-      const one = await implementOnce(suite, { ...common, profile: named_(), session, implementer: measured, oracleLog }, named(suite.variants(version), unit.case), OUT);
+      const one = await implementOnce(suite, { ...common, profile: named_(), session, implementer: measured, oracleLog, firstBuild: true }, named(suite.variants(version), unit.case), OUT);
       return { one, run: { implement: one.run } };
     }
     case 'default':

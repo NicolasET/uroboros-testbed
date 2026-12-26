@@ -211,7 +211,7 @@ A full run takes hours and has no cost ceiling: the cost is recorded, not capped
 
 ### The model matrix
 
-The marks of uroboros's model question come from the matrix: the five roles (reviewer, refuter, verifier, implementer, orchestrator) on every model and effort of [`grid/models.json`](./grid/models.json) — Haiku, Sonnet and Opus at low, medium, high and xhigh —, five runs per case, on one uroboros tag. `npm run matrix` runs what its store lacks and nothing else, several sessions at a time.
+The marks of uroboros's model question come from the matrix: the five roles (reviewer, refuter, verifier, implementer, orchestrator) on every model and effort of [`grid/models.json`](./grid/models.json) — Haiku, Sonnet, Opus and Fable at low, medium, high and xhigh —, five runs per case, on one uroboros tag. `npm run matrix` runs what its store lacks and nothing else, several sessions at a time.
 
 | Role | Evals |
 |---|---|
@@ -225,7 +225,9 @@ The marks of uroboros's model question come from the matrix: the five roles (rev
 
 - **One session, one container** ([`docker/Dockerfile`](./docker/Dockerfile)): its own network, so every product listens on port 3000 and meets only its own, its own processes and files. The harness runs as root and the session as an unprivileged user that cannot read the scenario, the hidden tests, the harness or the run's output. The plugin is exported from the tag and mounted read-only. Before the first session, a check in a fresh container proves that the session's user can run the fixture's checks and start its server, and cannot read the testbed. Each run also records the paths the fence refused it (`refused`), and its line on screen shows them.
 - **Order**: every configuration's first run, then every second one, so there is a whole table after the first round. A run is stored as it ends. Cut the pool (Ctrl-C) and the same command goes on where it stopped; only the sessions in progress are lost.
-- **The account's limit**: nothing new starts; every 15 minutes one session is tried until one gets through. A failure of the container, the network or the API is tried again, three times at most, and never stored. A session that ran out of time or turns is stored: that is the model's result.
+- **The implementer is scored by its first build**: the hidden tests its code passes when the first implementer that builds returns, before any review ([`harness/first-build.ts`](./harness/first-build.ts)). The final code says little of it: the reviewer and the verifier make it fix its errors first, and 118 of the first matrix's 120 runs ended right. The harness copies the working tree in a hook of the Agent SDK, which the session does not see, and scores the copy once the session is over. Whether the run ended whole, and its dispatches, are reported beside it.
+- **The account's limit**: nothing new starts; every 15 minutes one session is tried until one gets through. A limit on one model family holds back only the runs that use it, and is asked again every hour; Opus's holds back everything, since the session that dispatches runs on it. A failure of the container, the network or the API is tried again, three times at most, and never stored. A session that ran out of time or turns is stored: that is the model's result.
+- **A budget**: `--budget <usd>` starts nothing more once this command has spent that at list prices, counting what is running. The same command goes on later.
 - **Exact models**: each container pins what every alias stands for, so a release in the middle of a matrix changes nothing, and a run whose role ran on another model or effort stops the pool. The session that only dispatches runs on the support model of `grid/models.json`, an exact id: a new Opus does not move the other roles' numbers.
 - **The store**: `results/matrix/<role>/<exact model>/<effort>.json`, committed, one entry per run. `--store <dir>` runs a trial into a store of its own, and is what `--configs`, `--cases` and `--runs` need.
 
@@ -244,7 +246,13 @@ The **core** (`grid/core.json`) is what a later model runs: per role, the cases 
 
 **When a new model ships**: run the command on the latest uroboros tag with `--dry-run`, then without it. The alias resolves to the new release, so the plan holds that model on the core and the controls. A new family is one line in `grid/models.json`, and its name in `matrix.families`.
 
-**The table**: `npm run grid-report`, also written to the store's `summary.md`. Per role, on the cases every configuration ran: how many were right, the 95% interval (Wilson), findings on clean copies (`review-hard`'s is data only, as in the grid), the mean cost and the median time. It says which configurations cannot be told apart from the best one (Newcombe's interval of the difference): "lost nothing" alone punishes more runs, since a model right 98% of the time misses at least one of 50 about 64% of the time. Times come from Linux containers running several at a time: compare them within the table, never with this README's other times.
+**The table**: `npm run grid-report`, also written to the store's `summary.md` when `npm run matrix` ends. One per role and level, on the cases every configuration ran: how many were right, the 95% interval, findings on clean copies (`review-hard`'s is data only, as in the grid), the mean cost and the median time.
+
+- **The level** is the one uroboros's own intake records for the feature when a full run of it exists, otherwise its state file's (`harness/matrix-level.ts`). The pause-listing idea is level 4 on 1.20.0 — large, hard work, since it changes who may change a listing's status — in 52 of the matrix's 60 full runs. So `review`, `verify`, `refute` and `default` stand at level 4 beside the hard evals, `implement` at 3 and `medium` at 2: at level 3 the reviewer, the refuter and the verifier have no measurement yet. The state files of `review` and `verify` say medium, so that is the level their role reads.
+- **The interval** (Wilson) does not count every run as new evidence: five runs of one defect are alike, and what a rate must speak of is other defects. How alike they are is estimated over the whole table (the intraclass correlation), and the runs count for that much less. When every answer is right it cannot be estimated, and each case counts once. With fewer than three cases the runs are counted, and the table says that it speaks of those cases alone.
+- **What it recommends**: the cheapest configuration shown to be at most 5 points behind the best (Newcombe's interval of the difference). When none is, it says so, and how far behind the cheapest one that cannot be told apart may be. "Lost nothing" alone would punish more runs: a model right 98% of the time misses at least one of 50 about 64% of the time.
+
+Times come from Linux containers running several at a time: compare them within the table, never with this README's other times.
 
 ### The model grid
 

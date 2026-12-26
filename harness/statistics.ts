@@ -33,6 +33,46 @@ export function distinct(a: { hits: number; total: number }, b: { hits: number; 
   return low > 0 || high < 0;
 }
 
+export interface Count {
+  hits: number;
+  total: number;
+}
+
+/**
+ * How alike the answers within one cluster are, from 0 (as independent as answers of different clusters) to 1 (one answer
+ * said many times): the analysis-of-variance estimate, pooled over the configurations. Five runs of one defect are not five
+ * defects. When nothing varies — every answer right — it cannot be known, and 1 is the careful reading.
+ */
+export function intraclass(configs: Count[][]): number {
+  let [between, within, dfBetween, dfWithin, sizes] = [0, 0, 0, 0, 0];
+  for (const clusters of configs) {
+    const used = clusters.filter((c) => c.total > 0);
+    const n = used.reduce((sum, c) => sum + c.total, 0);
+    if (used.length < 2) continue;
+    const p = used.reduce((sum, c) => sum + c.hits, 0) / n;
+    for (const c of used) {
+      const q = c.hits / c.total;
+      between += c.total * (q - p) ** 2;
+      within += c.total * q * (1 - q);
+    }
+    dfBetween += used.length - 1;
+    dfWithin += n - used.length;
+    sizes += n - used.reduce((sum, c) => sum + c.total ** 2, 0) / n;
+  }
+  if (!dfBetween || !dfWithin) return 1;
+  const [msb, msw, size] = [between / dfBetween, within / dfWithin, sizes / dfBetween];
+  const spread = msb + (size - 1) * msw;
+  return spread > 0 ? Math.min(1, Math.max(0, (msb - msw) / spread)) : 1;
+}
+
+/** The independent answers a configuration's clusters are worth, at its own rate: what the intervals are worked out on. */
+export function effective(clusters: Count[], icc: number): Count {
+  const { hits, total } = sumScores(clusters);
+  if (!total) return { hits: 0, total: 0 };
+  const worth = clusters.reduce((sum, c) => sum + (c.total ? c.total / (1 + (c.total - 1) * icc) : 0), 0);
+  return { hits: (hits / total) * worth, total: worth };
+}
+
 export function sumScores(scores: Array<{ hits: number; total: number }>): { hits: number; total: number } {
   return scores.reduce((sum, s) => ({ hits: sum.hits + s.hits, total: sum.total + s.total }), { hits: 0, total: 0 });
 }

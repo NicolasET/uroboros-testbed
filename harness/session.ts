@@ -1,7 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { query, type ModelUsage, type SettingSource } from '@anthropic-ai/claude-agent-sdk';
+import { query, type ModelUsage, type Options, type SettingSource } from '@anthropic-ai/claude-agent-sdk';
 import { IDLE_CLOSE_MS, ROOT, SESSION_TIMEOUT_MS, WORKSPACES_ROOT, type Mode } from './config.ts';
 import type { RoleProfile } from './model-profile.ts';
 import type { AskedQuestion, Oracle } from './oracle.ts';
@@ -59,6 +59,8 @@ export interface SessionRequest {
    * session with no plugin may end a turn on a question written in its text, which no tool call carries to the oracle).
    */
   followUp?: (finalText: string) => Promise<string | undefined>;
+  /** Hooks of the harness itself, which the session neither sees nor hears from (the matrix's copy of the first build). */
+  hooks?: Options['hooks'];
 }
 
 /** The measured hook's rules, or none when no plugin loads or it has no question hook to read. */
@@ -126,6 +128,7 @@ export async function runSession(req: SessionRequest): Promise<SessionOutcome> {
         // Not bypassPermissions: that mode approves calls before canUseTool runs, and the oracle lives
         // in canUseTool. Every other tool is approved there instead.
         permissionMode: 'default',
+        ...(req.hooks ? { hooks: req.hooks } : {}),
         abortController,
         // The model a session runs a command with can read this environment: `redact` keeps the credential out of what is written.
         env: { ...process.env, ...tempEnv(tmp) },
