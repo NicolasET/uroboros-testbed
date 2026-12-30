@@ -32,8 +32,11 @@ export interface MatrixCase {
   case: string;
 }
 
-/** `control`: a configuration measured before, run again to tell whether what was stored still holds. */
-export type Purpose = 'measure' | 'control';
+/**
+ * `control`: a configuration measured before, run again to tell whether what was stored still holds. `without`: a run of the
+ * plugin with one rule taken out (rule.ts), stored beside the runs with it and never in the matrix.
+ */
+export type Purpose = 'measure' | 'control' | 'without';
 
 export interface MatrixUnit extends MatrixConfig, MatrixCase {
   /** 1 to the matrix's runs per case. */
@@ -103,4 +106,4 @@ export interface UnitRequest {
 
 export const configKey = (c: MatrixConfig): string => `${c.role}/${c.modelId}/${c.effort}`;
 export const caseKey = (c: MatrixCase): string => `${c.mode}/${c.case}`;
-export const unitId = (u: MatrixUnit): string => [u.purpose === 'control' ? 'control' : 'run', u.role, u.modelId, u.effort, u.mode, u.case.replace(/[^\w-]/g, '_'), u.rep].join('.');
+export const unitId = (u: MatrixUnit): string => [u.purpose === 'measure' ? 'run' : u.purpose, u.role, u.modelId, u.effort, u.mode, u.case.replace(/[^\w-]/g, '_'), u.rep].join('.');
