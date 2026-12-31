@@ -81,10 +81,12 @@ export interface Comparison {
   verdict: Verdict;
   /** One sentence: what the runs show. */
   says: string;
-  /** The points the rule may still be adding at 95%, as a share. */
+  /** The points the rule may still be adding at 95%, as a share: in defects caught, or in clean copies kept quiet, whichever is more. */
   hidden: number;
   /** Undecided only: runs per case on each side that would settle it if nothing changes; undefined when no reasonable number would. */
   toSettle?: number;
+  /** Undecided only: what is open is for a person to weigh, and no number of runs like these settles it. */
+  toWeigh?: true;
 }
 
 /** Past this many runs per case, more runs are not the way to decide. */
@@ -92,34 +94,59 @@ const MOST_RUNS = 200;
 const points = (share: number): number => Math.ceil(share * 100 - 1e-9);
 const of = ({ hits, total }: Count): string => `${hits} of ${total}`;
 
-/** The runs per case after which two sides that go on as they are would be shown to differ by at most `margin`. */
-function runsToSettle(a: SideCounts, b: SideCounts, planted: number, margin: number): number | undefined {
-  const rate = (a.right.hits + b.right.hits) / (a.right.total + b.right.total);
-  for (let runs = Math.min(a.runs, b.runs) + 1; runs <= MOST_RUNS; runs++) {
-    const same = { hits: rate * runs * planted, total: runs * planted };
-    if (difference(same, same).high <= margin) return runs;
-  }
+/** The runs per case after which two sides that go on as they are would be shown to differ by at most `margin`, in what they catch and in their noise. */
+function runsToSettle(a: SideCounts, b: SideCounts, margin: number): number | undefined {
+  const have = Math.min(a.runs, b.runs);
+  const alike = (x: Count, y: Count, runs: number): boolean => {
+    if (!x.total || !y.total) return true;
+    const total = (runs * Math.min(x.total, y.total)) / have;
+    const same = { hits: ((x.hits + y.hits) / (x.total + y.total)) * total, total };
+    return difference(same, same).high <= margin + 1e-9;
+  };
+  for (let runs = have + 1; runs <= MOST_RUNS; runs++) if (alike(a.right, b.right, runs) && alike(a.noisy, b.noisy, runs)) return runs;
   return undefined;
+}
+
+/** The cases with a defect that came out right less often without the rule by more than `margin`: added to the others, one such drop can stay hidden. */
+function dropsOf(withIt: StoredRun[], without: StoredRun[], cases: RuleCase[], margin: number): string[] {
+  const rate = (runs: StoredRun[], c: RuleCase): number => {
+    const mine = runs.filter((r) => caseKey(r) === caseKey(c));
+    return mine.filter((r) => r.score!.hits === r.score!.total).length / mine.length;
+  };
+  return cases.filter((c) => c.planted && rate(withIt, c) - rate(without, c) > margin + 1e-9).map(caseKey);
 }
 
 /** `margin`: the share the rule may still be adding, unseen, for it to count as adding nothing. */
 export function compareRule(input: RuleInput, margin: number): Comparison {
-  const [a, b] = SIDES.map((side) => countsOf(runsOf(side, input), input.cases)) as [SideCounts, SideCounts];
+  const [withIt, without] = SIDES.map((side) => runsOf(side, input)) as [StoredRun[], StoredRun[]];
+  const [a, b] = [countsOf(withIt, input.cases), countsOf(without, input.cases)];
   const adds = difference(a.right, b.right);
-  // Fewer noisy copies with the rule is something it adds too.
-  const quiets = a.noisy.total && b.noisy.total ? difference(b.noisy, a.noisy) : { low: -1, high: 1 };
-  const base = { with: a, without: b, hidden: Math.max(0, adds.high) };
+  // Fewer noisy copies with the rule is something it adds too. With no clean copy that counts, noise decides nothing.
+  const quiets = a.noisy.total && b.noisy.total ? difference(b.noisy, a.noisy) : { low: 0, high: 0 };
+  const base = { with: a, without: b, hidden: Math.max(0, adds.high, quiets.high) };
   const found = `right in ${of(a.right)} runs with it and ${of(b.right)} without`;
   const noise = `noise on ${of(a.noisy)} clean copies with it and ${of(b.noisy)} without`;
   if (Math.min(a.runs, b.runs) < 1) return { ...base, verdict: 'unfinished', says: 'a case has no run yet on one of the two sides' };
   if (adds.low > 0) return { ...base, verdict: 'keep', says: `the rule works: ${found}${quiets.high < 0 ? `; but it makes ${noise}` : ''}` };
+  if (adds.high < 0 && quiets.low > 0) return { ...base, verdict: 'undecided', toWeigh: true, says: `it is a trade, and more runs do not settle it: the role does worse with the rule (${found}) and reports less of what is not there (${noise})` };
   if (quiets.low > 0) return { ...base, verdict: 'keep', says: `the rule keeps the role from reporting what is not there: ${noise}` };
   if (adds.high < 0) return { ...base, verdict: 'delete', says: `the role does worse with the rule: ${found}` };
-  if (quiets.high < 0) return { ...base, verdict: 'delete', says: `the rule finds no more and makes noise: ${found}; ${noise}` };
   if (!a.right.hits && !b.right.hits) return { ...base, verdict: 'blind', says: `these cases say nothing of the rule: ${found}. It needs a case the rule makes the role get right, or another model` };
-  if (adds.high <= margin + 1e-9) return { ...base, verdict: 'delete', says: `the same with and without it: ${found}. On these cases it adds ${points(adds.high)} points at most` };
-  const toSettle = runsToSettle(a, b, input.cases.filter((c) => c.planted).length, margin);
-  return { ...base, verdict: 'undecided', says: `${a.right.hits / a.right.total === b.right.hits / b.right.total ? 'the same so far' : 'no difference shown yet'}: ${found}. It could still be adding up to ${points(adds.high)} points`, ...(toSettle ? { toSettle } : {}) };
+  const drops = dropsOf(withIt, without, input.cases, margin);
+  const noMore = adds.high <= margin + 1e-9;
+  if (noMore && !drops.length) {
+    if (quiets.high < 0) return { ...base, verdict: 'delete', says: `the rule finds no more and makes noise: ${found}; ${noise}` };
+    if (quiets.high <= margin + 1e-9) return { ...base, verdict: 'delete', says: `the same with and without it: ${found}${a.noisy.total ? `; ${noise}` : ''}. On these cases it adds ${points(base.hidden)} points at most` };
+  }
+  const could = [
+    ...(noMore ? [] : [`be adding up to ${points(adds.high)} points`]),
+    ...(quiets.high > margin + 1e-9 ? [`be keeping up to ${points(quiets.high)} points of noise away (${noise})`] : []),
+    ...(drops.length ? [`matter in ${drops.join(', ')}, right less often without it: read those runs`] : []),
+  ].join('; and ');
+  // Everything but such a case is settled: more runs that go on alike would only repeat it.
+  const toWeigh = noMore && quiets.high <= margin + 1e-9;
+  const toSettle = toWeigh ? undefined : runsToSettle(a, b, margin);
+  return { ...base, verdict: 'undecided', says: `${a.right.hits / a.right.total === b.right.hits / b.right.total ? 'the same so far' : 'no difference shown yet'}: ${found}. It could still ${could}`, ...(toSettle ? { toSettle } : {}), ...(toWeigh ? { toWeigh } : {}) };
 }
 
 export const VERDICT: Record<Verdict, string> = {
@@ -142,7 +169,10 @@ export interface RuleReport {
   margin: number;
 }
 
-/** `results/rules/<rule>/summary.md`: the verdict first, then every case on both sides. */
+/** The summary's file, in `results/rules/<rule>/`: one per measurement, so that one on another model, effort, version or margin leaves it as it is. */
+export const summaryFile = (uroboros: string, { modelId, effort }: MatrixConfig, margin: number): string => `summary-${uroboros}-${modelId}-${effort}-${points(margin)}.md`;
+
+/** What that file says: the verdict first, then every case on both sides. */
 export function renderRule({ name, why, words, uroboros, config, cases, runs, comparison, margin }: RuleReport): string {
   const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
   const cell = (side: Side, c: RuleCase): string => {

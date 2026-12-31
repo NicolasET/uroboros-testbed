@@ -1,16 +1,16 @@
 // Measuring one rule, without a model: what is cut from the plugin and what makes a cut fail, what a plan asks for on each
 // side, and what the runs are taken to show.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, it } from 'node:test';
 import type { StoredConfig, StoredRun } from './matrix-store.ts';
 import { unitId, type Fingerprint, type MatrixCase, type MatrixConfig, type MatrixUnit } from './matrix-unit.ts';
 import { parseRuleArgs } from './rule-args.ts';
-import { compareRule, planRule, PURPOSE, renderRule, runsOf, type RuleInput, type Side } from './rule-compare.ts';
+import { compareRule, planRule, PURPOSE, renderRule, runsOf, summaryFile, type RuleInput, type Side } from './rule-compare.ts';
 import { markIn } from './rule-mark.ts';
-import { casesOfRule, cutText, parseRules, readRules, withoutRule, type RuleCase, type RuleSpec } from './rule-spec.ts';
+import { casesOfRule, cutText, parseRules, readRules, ruleWords, withoutRule, type RuleCase, type RuleSpec } from './rule-spec.ts';
 import { containerName } from './unit-container.ts';
 
 const config: MatrixConfig = { role: 'reviewer', family: 'sonnet', modelId: 'claude-sonnet-5-6', effort: 'high' };
@@ -42,6 +42,10 @@ describe('the text of a rule', () => {
     assert.throws(() => cutText('nothing of it', cut), /0 times, not once/);
     assert.throws(() => cutText('**Gate:** read, the check. **Gate:** read', cut), /2 times, not once/);
     assert.throws(() => cutText('**Gate:** read and stop', cut), /no "the check\."/);
+    assert.throws(() => cutText('**Gate:** read the check. Then the check.', cut), /2 times, not once: the cut could end at another one/);
+  });
+  it('can be one phrase', () => {
+    assert.equal(cutText('each guarantee, and each edge case, error or input it names', { file: 'r.md', from: 'and each edge case,' }).left, 'each guarantee, error or input it names');
   });
 
   const made: string[] = [];
@@ -61,6 +65,15 @@ describe('the text of a rule', () => {
     assert.deepEqual([words, named], [5, ['references/loop.md']]);
     assert.ok(existsSync(join(dir, 'hooks/h.js')));
     assert.equal(readFileSync(join(plugin, 'references/r.md'), 'utf8'), files['references/r.md']);
+    // A copy that is there may be mounted by another measurement: it is used and never written again, and a list makes none.
+    writeFileSync(join(dir, 'mounted'), '');
+    assert.equal(withoutRule(plugin, rule).dir, dir);
+    assert.ok(existsSync(join(dir, 'mounted')));
+    const longer = { ...rule, cut: [{ file: 'references/r.md', from: '**Gate integrity:**', to: 'B.' }] };
+    assert.equal(ruleWords(plugin, longer), 6);
+    assert.deepEqual(readdirSync(root).length, 2);
+    assert.notEqual(withoutRule(plugin, longer).dir, dir);
+    assert.throws(() => withoutRule(plugin, { ...rule, gone: ['B.'] }), /still says "B\." without gate/);
   });
 });
 
@@ -112,18 +125,39 @@ describe('what the runs show', () => {
   it('the same in a few runs decides nothing, and says how many would', () => {
     const c = verdict(stored(5, { with: 5, without: 5 }));
     assert.equal(c.verdict, 'undecided');
-    assert.match(c.says, /^the same so far: .* up to 28 points$/);
-    assert.equal(c.toSettle, 18);
-    assert.equal(verdict(stored(18, { with: 18, without: 18 })).verdict, 'delete');
-    assert.equal(verdict(stored(17, { with: 17, without: 17 })).verdict, 'undecided');
+    assert.match(c.says, /^the same so far: .* up to 28 points; and be keeping up to 44 points of noise away/);
+    assert.equal(c.toSettle, 35);
+    assert.equal(verdict(stored(35, { with: 35, without: 35 })).verdict, 'delete');
+    // The two cases with a defect are settled at 18 runs; the one clean copy is not, and the rule may be keeping it quiet.
+    const half = verdict(stored(18, { with: 18, without: 18 }));
+    assert.equal(half.verdict, 'undecided');
+    assert.match(half.says, /It could still be keeping up to 18 points of noise away/);
+    assert.doesNotMatch(half.says, /be adding up to/);
+    const planted = { ...input(stored(18, { with: 18, without: 18 })), cases: CASES.filter((one) => one.planted) };
+    assert.equal(compareRule(planted, 0.1).verdict, 'delete');
+    assert.equal(compareRule({ ...planted, stored: stored(17, { with: 17, without: 17 }) }, 0.1).toSettle, 18);
+  });
+  it('a case the role gets right less often without the rule is not hidden by the others', () => {
+    const many: RuleCase[] = Array.from({ length: 10 }, (_, i) => ({ mode: 'review', case: `c${i}`, planted: true }));
+    const runs = (['with', 'without'] as const).flatMap((side) => many.flatMap((c, n) => Array.from({ length: 10 }, (_, i) => run(side, c, i + 1, { hits: side === 'without' && n === 3 && i < 2 ? 0 : 1, total: 1, falsePositives: 0 }))));
+    const c = compareRule({ config, cases: many, fingerprint, stored: [{ ...config, runs }], runs: 10 }, 0.1);
+    assert.deepEqual([c.verdict, c.toWeigh, c.toSettle], ['undecided', true, undefined]);
+    assert.match(c.says, /It could still matter in review\/c3, right less often without it/);
   });
   it('a small difference is not called the same', () => {
     assert.match(verdict(stored(5, { with: 5, without: 4 })).says, /^no difference shown yet/);
   });
   it('a rule the role does better without, or that only makes noise, is deleted', () => {
     assert.match(verdict(stored(10, { with: 2, without: 10 })).says, /does worse with the rule/);
-    const noisy = verdict(stored(10, { with: 10, without: 10 }, { with: 8, without: 0 }));
+    const noisy = verdict(stored(18, { with: 18, without: 18 }, { with: 14, without: 0 }));
     assert.deepEqual([noisy.verdict, /makes noise/.test(noisy.says)], ['delete', true]);
+    // Noise alone does not delete a rule that may still be catching something.
+    const early = verdict(stored(10, { with: 10, without: 10 }, { with: 8, without: 0 }));
+    assert.deepEqual([early.verdict, /be adding up to 17 points/.test(early.says)], ['undecided', true]);
+  });
+  it('a rule that makes the role miss more and report less is a trade nobody settles with runs', () => {
+    const c = verdict(stored(10, { with: 2, without: 10 }, { with: 0, without: 8 }));
+    assert.deepEqual([c.verdict, c.toWeigh, /^it is a trade/.test(c.says)], ['undecided', true, true]);
   });
   it('a rule that keeps the role quiet on a clean copy is kept', () => {
     assert.match(verdict(stored(10, { with: 10, without: 10 }, { with: 0, without: 8 })).says, /from reporting what is not there/);
@@ -139,6 +173,11 @@ describe('what the runs show', () => {
     const [s] = stored(5, { with: 5, without: 5 });
     s!.runs.forEach((r) => { if (r.purpose === 'without' && r.case === 'skip') r.score = { hits: 7, total: 8, falsePositives: 0, detail: '' }; });
     assert.equal(compareRule(input([s!]), 0.1).without.right.hits, 5);
+  });
+  it('each measurement has a summary of its own', () => {
+    const names = [summaryFile('1.21.0', config, 0.1), summaryFile('1.22.0', config, 0.1), summaryFile('1.21.0', { ...config, effort: 'low' }, 0.1), summaryFile('1.21.0', config, 0.05)];
+    assert.equal(names[0], 'summary-1.21.0-claude-sonnet-5-6-high-10.md');
+    assert.equal(new Set(names).size, names.length);
   });
   it('the summary opens with the verdict and shows both sides of every case', () => {
     const s = input(stored(5, { with: 5, without: 0 }));
