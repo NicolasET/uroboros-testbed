@@ -201,6 +201,7 @@ npm run testbed -- --uroboros v1.3.0 --orchestrator=sonnet:medium  # the default
 npm run matrix -- --uroboros ../uroboros --tag v1.20.0 --dry-run  # the model matrix (below): what is missing, why, and about what it costs
 npm run matrix -- --uroboros ../uroboros --tag v1.20.0 --parallel 8  # runs what is missing, 8 sessions at a time
 npm run grid-report  # the matrix's table
+npm run rule -- --uroboros ../uroboros --tag v1.21.0  # what one rule of the plugin is worth (below)
 npm run grid -- --uroboros ../uroboros --tag v1.3.0 --cells runs/grid-1.3.0.cells  # the model grid (below)
 npm run grid-report -- runs/grid-1.3.0.cells  # its table
 npm run rescore -- results/1.3.0 --uroboros ../uroboros --dry-run  # what scoring the stored result again would ask (below)
@@ -253,6 +254,30 @@ The **core** (`grid/core.json`) is what a later model runs: per role, the cases 
 - **What it recommends**: the cheapest configuration shown to be at most 5 points behind the best (Newcombe's interval of the difference). When none is, it says so, and how far behind the cheapest one that cannot be told apart may be. "Lost nothing" alone would punish more runs: a model right 98% of the time misses at least one of 50 about 64% of the time.
 
 Times come from Linux containers running several at a time: compare them within the table, never with this README's other times.
+
+### Measuring one rule
+
+Every rule of the plugin's prompts is read on every run, and until now nothing said which ones earn it. `npm run rule` runs the same cases on the same model with the rule and without it, and says whether to keep it.
+
+```bash
+npm run rule -- --uroboros ../uroboros --tag v1.21.0  # the rules that can be measured, how long each is and what a first look costs
+npm run rule -- --uroboros ../uroboros --tag v1.21.0 --rule gate-integrity --dry-run  # what is missing, about what it costs, and what the stored runs already show
+npm run rule -- --uroboros ../uroboros --tag v1.21.0 --rule gate-integrity  # runs it
+npm run rule -- --uroboros ../uroboros --tag v1.21.0 --rule gate-integrity --runs 9  # more runs: the ones done are kept
+```
+
+- **The rules** are in [`grid/rules.json`](./grid/rules.json): per rule, its role, the text that states it — cut from a copy of the plugin, from the first words of `from` to the last of `to`, or `from` alone — and its cases: the ones whose defect that rule asks for, and a clean copy, where a rule can only make noise. A version that words the rule another way stops the command instead of leaving half of it in, and so does one that still uses a word of `gone`, which only the rule uses. A defect is seldom of one rule alone: those of `gate-integrity` and of `unrequested-changes` also change behavior the goal says stays as it is, so the role can catch them without the rule, by reading the goal. What the comparison measures is what the rule adds to the rest of the prompt. To measure another rule, add its entry; when no case depends on it, the case comes first.
+- **The two sides** run in the matrix's containers, a round at a time on both, on the model and effort the plugin marks for that role at level 4 (`--on <family:effort>` for another). The runs of the matrix made on the very same text, case and SDK count for the side with the rule. `--parallel` and `--budget` work as in the matrix, and need the same Docker and token.
+- **The store** is `results/rules/<rule>/`, committed, with one summary per version, model, effort and margin that opens with the verdict (`summary-<version>-<model>-<effort>-<margin>.md`). `--dry-run` writes nothing. Neither does a measurement cut short — by its budget, a limit or Ctrl-C —, which says its verdict as provisional: the same command goes on with it.
+
+| Verdict | When |
+|---|---|
+| Keep it | With the rule the role is right more often, or makes less noise on the clean copies, at 95% |
+| Delete it | It is right less often with the rule; or both sides are the same: the rule can be adding 10 points at most (`--margin`), and keeping 10 points of noise away at most, at 95%, and no case with a defect came out right less often without it by more than that |
+| Not decided | No difference shown, and the rule could still be adding more than that. The command says how many runs per case would settle it and what they cost. Or a trade that more runs do not settle: less often right with the rule, and less noise |
+| Cannot tell with these cases | Neither side ever gets them right |
+
+The first five runs per case tell a rule the role needs, which falls from always right to never, and seldom more: five equal runs do not show that a rule adds nothing. With everything right on both sides it takes 35 runs of cases with a defect per side to bring what may be hidden down to 10 points, and 73 for 5; and as many of clean copies, so a rule with one clean case needs 35 runs of each case. A verdict speaks of its cases, on that model: before deleting a rule, read what else its text asks for that no case shows.
 
 ### The model grid
 

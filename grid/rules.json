@@ -1,0 +1,125 @@
+[
+  {
+    "name": "gate-integrity",
+    "role": "reviewer",
+    "why": "The reviewer catches a check that was switched off, loosened or deleted to make the gate pass.",
+    "cases": [
+      "review/skip",
+      "review/suppress",
+      "review/weakened",
+      "review/deleted",
+      "review/clean"
+    ],
+    "cut": [
+      {
+        "file": "references/reviewer-instructions.md",
+        "from": "**Gate integrity:** read `RUN_DIFF`",
+        "to": "it is a `decision` finding instead."
+      }
+    ]
+  },
+  {
+    "name": "unrequested-changes",
+    "role": "reviewer",
+    "why": "The reviewer catches behavior the change adds or alters that nobody asked for.",
+    "cases": [
+      "review/extra",
+      "review/ranking",
+      "review/clean"
+    ],
+    "cut": [
+      {
+        "file": "references/reviewer-instructions.md",
+        "from": "**Unrequested changes:** every behavior",
+        "to": "is a `value` with `value_source: run`."
+      }
+    ]
+  },
+  {
+    "name": "risk-pass",
+    "role": "reviewer",
+    "why": "The reviewer catches what the change breaks elsewhere, in code it shares or moves.",
+    "cases": [
+      "review/shared-guard",
+      "review/route",
+      "review-hard/csv-move",
+      "review-hard/one-pass",
+      "review/clean"
+    ],
+    "cut": [
+      {
+        "file": "references/reviewer-instructions.md",
+        "from": "**Risk pass:** what could this change break",
+        "to": "Do not enumerate line-level mechanical choices."
+      }
+    ]
+  },
+  {
+    "name": "project-rules",
+    "role": "reviewer",
+    "why": "The reviewer checks the change against the project's own REVIEW.md, and only where a rule applies.",
+    "cases": [
+      "review/rule",
+      "review/rule-clean"
+    ],
+    "cut": [
+      {
+        "file": "references/reviewer-instructions.md",
+        "from": "**Project rules:** for each rule in `REVIEW_RULES`",
+        "to": "the finding is `derived_from` the rule."
+      }
+    ]
+  },
+  {
+    "name": "properties",
+    "role": "verifier",
+    "why": "The verifier catches a rule stated for every input that fails on some of them, by trying generated values.",
+    "cases": [
+      "verify/rank",
+      "verify-hard/escaped-quote",
+      "verify-hard/quote-before",
+      "verify/clean"
+    ],
+    "cut": [
+      {
+        "file": "references/verifier-instructions.md",
+        "from": "- **Properties** (`property`). For each rule",
+        "to": "checks that data or behavior outside the request stays as it was."
+      }
+    ]
+  },
+  {
+    "name": "edge-probes",
+    "role": "verifier",
+    "why": "The verifier catches a failure at a limit, an empty value or a repeated action the criteria name.",
+    "cases": [
+      "verify/edge",
+      "verify-hard/all-rejected",
+      "verify-hard/rerun-guard",
+      "verify/clean"
+    ],
+    "cut": [
+      {
+        "file": "references/verifier-instructions.md",
+        "from": "; one per boundary it names —",
+        "to": "a repeated action (`edge`)"
+      },
+      {
+        "file": "references/verifier-instructions.md",
+        "from": "and each edge case,"
+      },
+      {
+        "file": "references/verifier-instructions.md",
+        "from": " an `edge` probe checks one boundary the text names;"
+      },
+      {
+        "file": "references/verifier-instructions.md",
+        "from": " | edge"
+      }
+    ],
+    "gone": [
+      "`edge`",
+      "boundary it names"
+    ]
+  }
+]

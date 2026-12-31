@@ -39,7 +39,7 @@ export const ACCEPTANCE_TESTS_FROM = '1.18.0';
 export const RUN_TEMP_FROM = '1.19.0';
 
 /** The first uroboros version whose dispatches to the reviewer, the refuter and the verifier nobody has compared with the prompts this harness builds: read its protocols, extend the prompts, then raise this. */
-export const DISPATCHES_UNKNOWN_FROM = '1.21.0';
+export const DISPATCHES_UNKNOWN_FROM = '1.22.0';
 
 /** How a dispatch names a role's agent for the measured version: the agent type and the model, and from 0.32.0 the effort on the call. */
 export function agentCall(role: 'reviewer' | 'implementer' | 'verifier', profile: { alias: string; effort: string }, version: string): string {
